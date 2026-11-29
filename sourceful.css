@@ -31,7 +31,7 @@ body {
 
 a { color: inherit; }
 p { text-wrap: pretty; }
-code, pre, .nav-links, .brand-name, .project-state, .section-kicker,
+code, pre, .nav-links, .project-state, .section-kicker,
 .project-facts dt, .mobile-nav, .cap-number, .panel-tag, .map-label,
 .license-line, .footer-links > div > span {
   font-family: "JetBrains Mono", ui-monospace, monospace;
@@ -50,9 +50,9 @@ code, pre, .nav-links, .brand-name, .project-state, .section-kicker,
   border-bottom: 1px solid var(--line-dark);
 }
 .nav { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand img { display: block; width: 34px; height: 34px; }
-.brand-name { color: var(--signal); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.brand { display: flex; align-items: center; text-decoration: none; }
+/* The mark, brand/svg/ftw-mark.svg: 312 × 168, so the word stands about 18 px at 30 px. */
+.brand-mark { display: block; width: auto; height: 30px; }
 .nav-links { display: flex; align-items: center; gap: 26px; font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
 .nav-links a { color: var(--cream); text-decoration: none; opacity: 0.68; }
 .nav-links a:hover { opacity: 1; }
@@ -266,7 +266,7 @@ footer { padding: 62px 0 26px; background: var(--ink); color: var(--cream); }
 
 @media (max-width: 600px) {
   .nav { min-height: 62px; gap: 12px; }
-  .brand-name { font-size: 17px; }
+  .brand-mark { height: 26px; }
   .nav-links .nav-cta { min-height: 44px; padding-inline: 11px; }
   .hero-layout { padding-block: 54px 66px; }
   .project-state { align-items: flex-start; line-height: 1.5; }

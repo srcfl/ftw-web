@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FTW's mark, Planbandet, drawn by brand/make.py in srcfl/ftw-web. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="52dp"
+    android:height="52dp"
+    android:viewportWidth="52"
+    android:viewportHeight="52">
+    <path
+        android:pathData="M12,0H40A12,12 0 0,1 52,12V40A12,12 0 0,1 40,52H12A12,12 0 0,1 0,40V12A12,12 0 0,1 12,0Z"
+        android:fillColor="@color/mark_ground" />
+    <path
+        android:pathData="M8.73,17.02H16.33V19.32H11.27V21.74H15.41V24.04H11.27V28.53H8.73ZM17.48,17.02H26.46V19.32H23.24V28.53H20.71V19.32H17.48ZM27.15,17.02H29.8L31.84,24.01L33.89,17.02H36.53L38.58,24.01L40.62,17.02H43.27L39.9,28.53H37.25L35.21,21.55L33.17,28.53H30.52Z"
+        android:fillColor="@color/mark_word" />
+    <path
+        android:pathData="M10.59,31.99H21.27A1.5,1.5 0 0,1 21.27,34.98H10.59A1.5,1.5 0 0,1 10.59,31.99Z"
+        android:fillColor="@color/mark_gives" />
+    <path
+        android:pathData="M30.73,31.99H41.41A1.5,1.5 0 0,1 41.41,34.98H30.73A1.5,1.5 0 0,1 30.73,31.99Z"
+        android:fillColor="@color/mark_stores" />
+</vector>
