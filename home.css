@@ -64,9 +64,9 @@ h3 { margin-bottom: 8px; font-size: 21px; font-weight: 500; line-height: 1.25; l
 /* Header and menu */
 .site-header { position: sticky; top: 0; z-index: 30; background: var(--ground); border-bottom: 1px solid var(--hairline); }
 .nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand img { width: 30px; height: 30px; }
-.brand-name { font: 700 20px/1 var(--sans); letter-spacing: -0.02em; }
+.brand { display: flex; align-items: center; text-decoration: none; }
+/* The mark, brand/svg/ftw-mark.svg: 312 × 168, so the word stands about 18 px at 30 px. */
+.brand-mark { display: block; width: auto; height: 30px; }
 .nav-links { display: flex; align-items: center; gap: 24px; font-size: 11px; }
 .nav-links a { color: var(--ink2); text-decoration: none; }
 .nav-links a:hover { color: var(--ink); }
@@ -369,9 +369,7 @@ h3 { margin-bottom: 8px; font-size: 21px; font-weight: 500; line-height: 1.25; l
 /* Footer */
 footer { padding: 64px 0 28px; border-top: 1px solid var(--hairline); background: var(--ground); }
 .footer-main { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; padding-bottom: 56px; }
-.footer-brand { display: flex; align-items: flex-start; gap: 14px; }
-.footer-brand strong, .footer-brand span { display: block; }
-.footer-brand strong { margin-bottom: 4px; font-size: 18px; }
+.footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .footer-brand span { color: var(--ink3); font-size: 14px; }
 .footer-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .footer-links div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -410,6 +408,7 @@ footer { padding: 64px 0 28px; border-top: 1px solid var(--hairline); background
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 32px); }
   body { font-size: 16px; }
+  .brand-mark { height: 26px; }
   .nav-links .nav-cta { padding: 0 10px; }
   .project-facts { grid-template-columns: 1fr 1fr; row-gap: 16px; }
   .project-facts div:nth-child(3) { padding-left: 0; border-left: 0; }

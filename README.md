@@ -68,6 +68,20 @@ short Markdown proposal or a focused fix with relevant evidence. Work is
 agentic first; see [CONTRIBUTING.md](CONTRIBUTING.md). Keep existing license
 and attribution intact. Inspect rendered copy before publishing.
 
+## The mark
+
+FTW's mark, Planbandet, is the word FTW over a band of the next twelve hours.
+This repository is its home: `brand/make.py` draws every file in `brand/`.
+To change the mark, change the numbers there, run
+`uv run --with pillow python brand/make.py` and commit the output. Other
+repositories copy these files and never draw the mark by hand.
+`brand/README.md` lists the files and the rules.
+
+Every header here is dark and shows `brand/svg/ftw-mark.svg`; a light header
+would take `ftw-mark-paper.svg`. `favicon.svg` is a copy of
+`brand/svg/ftw-icon-tiny.svg`. Keep its name: the device catalog loads it
+too. `tests/brand.test.mjs` checks both.
+
 ## The start page
 
 `/start` (`start.html`) and `/sv/start` are the one way in: what a home
