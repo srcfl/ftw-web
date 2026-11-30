@@ -1,3 +1,13 @@
 /.well-known/openai-apps-challenge
   Content-Type: text/plain; charset=utf-8
   Cache-Control: no-store
+
+# Pages and their scripts and styles change together, so a browser asks again on each
+# visit rather than keeping an old copy for hours beside a new page. Unchanged files
+# answer 304 from their ETag.
+/*.mjs
+  Cache-Control: public, max-age=0, must-revalidate
+/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+/*.css
+  Cache-Control: public, max-age=0, must-revalidate
