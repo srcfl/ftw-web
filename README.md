@@ -110,6 +110,27 @@ the install line, the Home Assistant button and the MCP address on each page.
 Pages would serve the home page with a 200. Every internal link must point at
 a page that exists; the test checks them.
 
+## Works with
+
+`/devices` and `/sv/devices` list every make FTW works with, by kind, with
+what FTW does with each (controls or reads) and whether control is confirmed
+on real hardware. The home page's section 03 shows the same makes as a wall,
+with three steps to start. `devices/make.mjs` draws all three from
+`devices/catalog.json`, a snapshot of the
+[device catalog](https://srcfl.github.io/device-drivers/drivers.json) that keeps
+only what the pages show. To take a new snapshot and redraw:
+
+```bash
+curl -fsSL https://srcfl.github.io/device-drivers/drivers.json -o /tmp/drivers.json
+node devices/make.mjs /tmp/drivers.json
+```
+
+Then set the `data-catalog` counts on every page to the snapshot's totals;
+`tests/devices.test.mjs` holds the pages to the snapshot and the counts to its
+totals. The script files the Zap as a meter, since Core uses it as the site
+meter only, and leaves out a driver that names no maker. Any charger that
+speaks OCPP 1.6J or 2.0.1 needs no driver; the pages say so.
+
 ## Installation copy
 
 Section 05 of the home page gives two paths first: the Home Assistant button

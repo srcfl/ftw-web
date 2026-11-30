@@ -250,6 +250,24 @@ h3 { margin-bottom: 8px; font-size: 21px; font-weight: 500; line-height: 1.25; l
 .js .receipt.in span:nth-child(4) { animation-name: receipt-confirmed; animation-delay: 1.8s; }
 @keyframes receipt { 0% { color: var(--ink3); border-color: var(--rule); } 8%, 82% { color: var(--ink); border-color: var(--ink); } 100% { color: var(--ink3); border-color: var(--rule); } }
 @keyframes receipt-confirmed { 0% { color: var(--ink3); border-color: var(--rule); } 8%, 82% { color: var(--live); border-color: var(--live); } 100% { color: var(--ink3); border-color: var(--rule); } }
+/* Works with: the makers by kind, from the device catalog (devices/make.mjs). Bright is
+   what FTW controls, grey what it reads; the check is control confirmed on hardware. */
+.wall { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr; grid-template-areas: "energy chargers meters" "cars heat meters"; gap: 0 40px; border-top: 1px solid var(--ink2); }
+.wall-kind { padding: 22px 0 26px; border-bottom: 1px solid var(--hairline); }
+.wall-kind:nth-child(1) { grid-area: energy; } .wall-kind:nth-child(2) { grid-area: chargers; } .wall-kind:nth-child(3) { grid-area: cars; }
+.wall-kind:nth-child(4) { grid-area: heat; } .wall-kind:nth-child(5) { grid-area: meters; }
+.wall-kind .meta { margin-bottom: 14px; color: var(--ink2); }
+.wall-kind ul { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.5; }
+.wall-kind li.controls { color: var(--ink); }
+.wall-kind li.reads { color: var(--ink3); }
+.wall-kind b, .wall-key b { margin-left: 4px; color: var(--live); font-weight: 500; }
+.wall-key .key-controls { color: var(--ink); }
+.wall-key .key-reads { color: var(--ink3); }
+.wall-key a { color: var(--ink); }
+.easy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin: 56px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink2); }
+.easy li { padding: 26px 0 8px; }
+.easy span { display: block; margin-bottom: 14px; color: var(--ink3); font: 500 13px/1 var(--mono); }
+.easy p { max-width: 40ch; margin: 0; color: var(--ink2); }
 .points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; margin-top: 64px; border-top: 1px solid var(--ink2); }
 .points > div { padding: 26px 0; border-bottom: 1px solid var(--hairline); }
 .points p { max-width: 52ch; margin: 0; color: var(--ink2); }
@@ -403,6 +421,8 @@ footer { padding: 64px 0 28px; border-top: 1px solid var(--hairline); background
   .readout { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--rule); }
   .ai-layout, .app-layout, .news-layout, .community-layout, .footer-main { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .points { grid-template-columns: minmax(0, 1fr); }
+  .wall { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "energy chargers" "cars heat" "meters meters"; }
+  .easy { grid-template-columns: minmax(0, 1fr); }
   .tour { width: min(300px, 78vw); }
 }
 @media (max-width: 600px) {
@@ -428,6 +448,7 @@ footer { padding: 64px 0 28px; border-top: 1px solid var(--hairline); background
   .plot .tag { display: none; }
   .readout-cost { font-size: 64px; }
   .pipeline, .paths { grid-template-columns: minmax(0, 1fr); }
+  .wall { grid-template-columns: minmax(0, 1fr); grid-template-areas: "energy" "chargers" "cars" "heat" "meters"; }
   .stage { padding: 24px 20px; }
   /* The address breaks onto a second line rather than hide its end. */
   .address code { white-space: normal; overflow-wrap: anywhere; }

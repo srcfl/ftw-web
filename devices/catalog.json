@@ -1,0 +1,1787 @@
+{
+ "source": {
+  "commit": "f7102be049ef52a24b71d9ccbce77ed625f385ea",
+  "commit_date": "2026-11-30",
+  "commit_short": "f7102be",
+  "repository": "https://github.com/srcfl/device-drivers"
+ },
+ "totals": {
+  "control": 39,
+  "drivers": 91,
+  "hardware_verified": 6,
+  "manufacturers": 75,
+  "model_families": 178,
+  "reads_only": 25,
+  "variants": 668
+ },
+ "drivers": [
+  {
+   "id": "50-125k-svk-ac-slew",
+   "title": "Solis S6 50-125 kW C&I hybrid (SvK, AC-stage slew-limited)",
+   "makers": [
+    "Solis"
+   ],
+   "ders": [
+    "battery"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "S6-GC3P 50-125K"
+   ]
+  },
+  {
+   "id": "50-125k-svk-slew",
+   "title": "Solis S6 50-125 kW C&I hybrid (SvK, slew-limited)",
+   "makers": [
+    "Solis"
+   ],
+   "ders": [
+    "battery"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "S6-GC3P 50-125K"
+   ]
+  },
+  {
+   "id": "50-125k-svk",
+   "title": "Solis S6 50-125 kW C&I hybrid (SvK)",
+   "makers": [
+    "Solis"
+   ],
+   "ders": [
+    "battery"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "S6-GC3P 50-125K"
+   ]
+  },
+  {
+   "id": "abb_meter",
+   "title": "ABB B23/B24/M4M Three-Phase Meter",
+   "makers": [
+    "ABB"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "B Series / M4M"
+   ]
+  },
+  {
+   "id": "abb_terra",
+   "title": "ABB Terra AC",
+   "makers": [
+    "ABB"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "vendor_app"
+   ],
+   "families": [
+    "Terra AC"
+   ]
+  },
+  {
+   "id": "acrel",
+   "title": "Acrel DTSD1352 Three-Phase Meter",
+   "makers": [
+    "Acrel"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "DTSD Series"
+   ]
+  },
+  {
+   "id": "acuvim",
+   "title": "Accuenergy Acuvim II meter",
+   "makers": [
+    "Accuenergy"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Acuvim II"
+   ]
+  },
+  {
+   "id": "alfen",
+   "title": "Alfen Eve (NG9xx)",
+   "makers": [
+    "Alfen"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "installer"
+   ],
+   "families": [
+    "Eve Series (NG9xx)"
+   ]
+  },
+  {
+   "id": "alphaess",
+   "title": "AlphaESS inverter",
+   "makers": [
+    "AlphaESS"
+   ],
+   "ders": [
+    "pv",
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Smile Series",
+    "G2 Series"
+   ]
+  },
+  {
+   "id": "ambibox",
+   "title": "Ambibox V2X Charger MQTT",
+   "makers": [
+    "Ambibox"
+   ],
+   "ders": [
+    "battery",
+    "meter",
+    "v2x_charger"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "V2X Charger"
+   ]
+  },
+  {
+   "id": "ambibox_v2x",
+   "title": "Ambibox V2X",
+   "makers": [
+    "Ambibox"
+   ],
+   "ders": [
+    "v2x_charger"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Ambibox V2X"
+   ]
+  },
+  {
+   "id": "atmoce",
+   "title": "ATMOCE Gateway Driver (MC100-T / MC100 / MG100)",
+   "makers": [
+    "ATMOCE"
+   ],
+   "ders": [
+    "battery",
+    "meter",
+    "pv"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "MC100-T Three-Phase M-Combiner",
+    "MC100 M-Combiner",
+    "MG100 M-Gateway"
+   ]
+  },
+  {
+   "id": "carlo_gavazzi",
+   "title": "Carlo Gavazzi EM24/EM340 Three-Phase Meter",
+   "makers": [
+    "Carlo Gavazzi"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "EM Series"
+   ]
+  },
+  {
+   "id": "chint",
+   "title": "Chint DDSU666/DTSU666 Meter",
+   "makers": [
+    "Chint"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "DSU Series"
+   ]
+  },
+  {
+   "id": "circutor",
+   "title": "Circutor CEM-C/CVM Three-Phase Meter",
+   "makers": [
+    "Circutor"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "CEM / CVM"
+   ]
+  },
+  {
+   "id": "ctek",
+   "title": "CTEK Chargestorm (API v1)",
+   "makers": [
+    "CTEK"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "device_ui"
+   ],
+   "families": [
+    "CTEK Chargestorm (API v1)"
+   ]
+  },
+  {
+   "id": "ctek_hybrid",
+   "title": "CTEK Chargestorm (Modbus + MQTT)",
+   "makers": [
+    "CTEK"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "device_ui"
+   ],
+   "families": [
+    "CTEK Chargestorm (Modbus + MQTT)"
+   ]
+  },
+  {
+   "id": "ctek_v2",
+   "title": "CTEK Chargestorm (API v2)",
+   "makers": [
+    "CTEK"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "device_ui"
+   ],
+   "families": [
+    "CTEK Chargestorm (API v2)"
+   ]
+  },
+  {
+   "id": "deye-svk",
+   "title": "Deye SUN hybrid — lean SvK fast-poll variant",
+   "makers": [
+    "Deye"
+   ],
+   "ders": [
+    "battery"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "SUN-xK-SG0xLP3 / HP3 hybrid"
+   ]
+  },
+  {
+   "id": "deye",
+   "title": "Deye hybrid inverter",
+   "makers": [
+    "Deye"
+   ],
+   "ders": [
+    "battery",
+    "meter",
+    "pv"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "SUN Single-Phase Hybrid (LV)",
+    "SUN Three-Phase Hybrid",
+    "SUN Three-Phase HV Hybrid",
+    "SUN String (Grid-Tie)"
+   ]
+  },
+  {
+   "id": "easee_cloud",
+   "title": "Easee Cloud",
+   "makers": [
+    "Easee"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": true,
+   "cloud": true,
+   "setup": [
+    "vendor_portal"
+   ],
+   "families": [
+    "Easee Cloud"
+   ]
+  },
+  {
+   "id": "esphome_dsmr",
+   "title": "ESPHome DSMR (P1)",
+   "makers": [
+    "ESPHome"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "bridge"
+   ],
+   "families": [
+    "DSMR web_server v3 P1 reader"
+   ]
+  },
+  {
+   "id": "etrel",
+   "title": "Etrel INCH",
+   "makers": [
+    "Etrel"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "device_ui"
+   ],
+   "families": [
+    "INCH"
+   ]
+  },
+  {
+   "id": "ferroamp",
+   "title": "Ferroamp EnergyHub",
+   "makers": [
+    "Ferroamp"
+   ],
+   "ders": [
+    "battery",
+    "meter",
+    "pv"
+   ],
+   "controls": true,
+   "verified": true,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "EnergyHub"
+   ]
+  },
+  {
+   "id": "ferroamp_dc2_v2x",
+   "title": "Ferroamp DC2 V2X",
+   "makers": [
+    "Ferroamp"
+   ],
+   "ders": [
+    "v2x_charger"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "DC2 V2X"
+   ]
+  },
+  {
+   "id": "ferroamp_modbus",
+   "title": "Ferroamp EnergyHub (Modbus)",
+   "makers": [
+    "Ferroamp"
+   ],
+   "ders": [
+    "battery",
+    "meter",
+    "pv"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "EnergyHub"
+   ]
+  },
+  {
+   "id": "foxess_h3_smart",
+   "title": "FoxESS H3-Smart / 1K5",
+   "makers": [
+    "Fox ESS"
+   ],
+   "ders": [
+    "pv",
+    "battery",
+    "meter"
+   ],
+   "controls": true,
+   "verified": true,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "1K5 (Three-Phase Hybrid)",
+    "H3-Smart"
+   ]
+  },
+  {
+   "id": "fronius",
+   "title": "Fronius GEN24",
+   "makers": [
+    "Fronius"
+   ],
+   "ders": [
+    "battery",
+    "meter",
+    "pv"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Primo GEN24",
+    "Symo GEN24",
+    "Fronius Verto",
+    "Fronius Tauro",
+    "Fronius Symo (Classic)",
+    "Fronius Primo (Classic)"
+   ]
+  },
+  {
+   "id": "fronius_api",
+   "title": "Fronius Solar API HTTP",
+   "makers": [
+    "Fronius"
+   ],
+   "ders": [
+    "pv",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Solar API (All Models)"
+   ]
+  },
+  {
+   "id": "fronius_smart_meter",
+   "title": "Fronius Smart Meter",
+   "makers": [
+    "Fronius"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Smart Meter TS"
+   ]
+  },
+  {
+   "id": "goe",
+   "title": "go-e Charger (Modbus TCP)",
+   "makers": [
+    "go-e"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "vendor_app"
+   ],
+   "families": [
+    "go-e Charger (Modbus TCP)"
+   ]
+  },
+  {
+   "id": "goe_http",
+   "title": "go-e Charger (HTTP API v2)",
+   "makers": [
+    "go-e"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "vendor_app"
+   ],
+   "families": [
+    "go-e Charger (HTTP API v2)"
+   ]
+  },
+  {
+   "id": "goodwe",
+   "title": "GoodWe hybrid inverter",
+   "makers": [
+    "GoodWe"
+   ],
+   "ders": [
+    "pv",
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "bridge"
+   ],
+   "families": []
+  },
+  {
+   "id": "growatt",
+   "title": "Growatt hybrid inverter",
+   "makers": [
+    "Growatt"
+   ],
+   "ders": [
+    "pv",
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "SPH Series (Single-Phase Hybrid)",
+    "SPH-TL3 Series (Three-Phase Hybrid)",
+    "MIN Series (Single-Phase String)",
+    "MIC Series (Micro)",
+    "MOD Series (Three-Phase String)",
+    "MAX Series (Three-Phase Commercial)"
+   ]
+  },
+  {
+   "id": "hardybarth",
+   "title": "Hardy Barth / eCharge",
+   "makers": [
+    "HardyBarth"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "device_ui"
+   ],
+   "families": [
+    "eCB1 and Salia controllers"
+   ]
+  },
+  {
+   "id": "heishamon",
+   "title": "Panasonic Aquarea (Heishamon)",
+   "makers": [
+    "Panasonic"
+   ],
+   "ders": [
+    "heatpump"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "bridge"
+   ],
+   "families": [
+    "Panasonic Aquarea (Heishamon)"
+   ]
+  },
+  {
+   "id": "home_assistant_vehicle",
+   "title": "Vehicle (Home Assistant MQTT)",
+   "makers": [
+    "Any car through Home Assistant"
+   ],
+   "ders": [
+    "vehicle"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "bridge"
+   ],
+   "families": [
+    "Vehicle (Home Assistant MQTT)"
+   ]
+  },
+  {
+   "id": "huawei",
+   "title": "Huawei SUN2000 Hybrid Inverter",
+   "makers": [
+    "Huawei"
+   ],
+   "ders": [
+    "battery",
+    "meter",
+    "pv"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "SUN2000 (Single-Phase)",
+    "SUN2000 (Three-Phase Residential)",
+    "SUN2000 (Three-Phase Commercial)",
+    "LUNA2000 (Battery)",
+    "SmartLogger"
+   ]
+  },
+  {
+   "id": "janitza",
+   "title": "Janitza UMG 96/604/806 Three-Phase Meter",
+   "makers": [
+    "Janitza"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "UMG Series"
+   ]
+  },
+  {
+   "id": "keba",
+   "title": "KEBA KeContact P30",
+   "makers": [
+    "KEBA"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "installer"
+   ],
+   "families": [
+    "KeContact P30"
+   ]
+  },
+  {
+   "id": "konja-261-svk",
+   "title": "Konja MG 261 kWh / 125 kW C&I BESS (SvK)",
+   "makers": [
+    "Konja"
+   ],
+   "ders": [
+    "battery",
+    "meter"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "MG series"
+   ]
+  },
+  {
+   "id": "kostal",
+   "title": "Kostal Plenticore",
+   "makers": [
+    "Kostal"
+   ],
+   "ders": [
+    "pv",
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Plenticore Plus",
+    "Plenticore BI",
+    "PIKO MP Plus",
+    "PIKO IQ"
+   ]
+  },
+  {
+   "id": "kstar",
+   "title": "KSTAR inverter",
+   "makers": [
+    "KSTAR"
+   ],
+   "ders": [
+    "pv",
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "KSE (Hybrid)",
+    "BluE-S Series"
+   ]
+  },
+  {
+   "id": "mennekes",
+   "title": "Mennekes AMTRON",
+   "makers": [
+    "Mennekes"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "device_ui"
+   ],
+   "families": [
+    "AMTRON / AMEDIO with ECU charge controller",
+    "AMTRON with HCC3 controller"
+   ]
+  },
+  {
+   "id": "myuplink",
+   "title": "MyUplink Heat Pump (telemetry)",
+   "makers": [
+    "myUplink"
+   ],
+   "ders": [
+    "heatpump"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": true,
+   "setup": [
+    "vendor_portal"
+   ],
+   "families": [
+    "MyUplink Heat Pump (telemetry)"
+   ]
+  },
+  {
+   "id": "nibe_local",
+   "title": "NIBE REST API S-series",
+   "makers": [
+    "NIBE"
+   ],
+   "ders": [
+    "heatpump"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "device_screen"
+   ],
+   "families": [
+    "NIBE REST API S-series"
+   ]
+  },
+  {
+   "id": "opendtu",
+   "title": "Hoymiles via OpenDTU HTTP",
+   "makers": [
+    "Hoymiles"
+   ],
+   "ders": [
+    "pv",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "bridge"
+   ],
+   "families": [
+    "HM Series",
+    "HMS Series (WiFi)",
+    "HMT Series (Three-Phase)"
+   ]
+  },
+  {
+   "id": "opendtu_mqtt",
+   "title": "Hoymiles via OpenDTU MQTT",
+   "makers": [
+    "Hoymiles"
+   ],
+   "ders": [
+    "pv",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "bridge"
+   ],
+   "families": [
+    "HM Series",
+    "HMS Series",
+    "HMT Series"
+   ]
+  },
+  {
+   "id": "openevse",
+   "title": "OpenEVSE",
+   "makers": [
+    "OpenEVSE"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "OpenEVSE WiFi"
+   ]
+  },
+  {
+   "id": "p1_dsmr",
+   "title": "P1 DSMR Smart Meter",
+   "makers": [
+    "Dutch smart meters (P1)"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "DSMR v2.2/v4/v5"
+   ]
+  },
+  {
+   "id": "p1_encrypted",
+   "title": "P1 Encrypted Smart Meter Driver (GCM)",
+   "makers": [
+    "Belgian smart meters",
+    "Austrian smart meters"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Belgian e-MUCS/SMR5",
+    "Austrian Smart Meter"
+   ]
+  },
+  {
+   "id": "p1_hdlc",
+   "title": "P1 HDLC/DLMS Smart Meter",
+   "makers": [
+    "Aidon",
+    "Kaifa"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "RJ45 HAN/NVE",
+    "MA Series HAN"
+   ]
+  },
+  {
+   "id": "p1_meter",
+   "title": "P1/HAN Smart Meter Driver — Full Protocol Parser",
+   "makers": [
+    "Aidon",
+    "Iskraemeco",
+    "Kaifa",
+    "Kamstrup",
+    "Landis+Gyr",
+    "NES",
+    "Sagemcom",
+    "Sanxing",
+    "Dutch smart meters (P1)",
+    "Belgian smart meters",
+    "Austrian smart meters"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "RJ11 P1/DSMR",
+    "RJ45 HAN/NVE",
+    "AM550",
+    "MA Series HAN",
+    "MA Series DLMS (AT)",
+    "Omnia",
+    "Omnipower HAN",
+    "E350",
+    "E360",
+    "E450",
+    "G5",
+    "S/T211 P1",
+    "T210-D/S210 DLMS",
+    "S34U18",
+    "DSMR v2.2",
+    "DSMR v4.x",
+    "DSMR v5.0",
+    "Belgian e-MUCS/SMR5",
+    "Austrian Smart Meter"
+   ]
+  },
+  {
+   "id": "pixii",
+   "title": "Pixii PowerShaper",
+   "makers": [
+    "Pixii"
+   ],
+   "ders": [
+    "battery",
+    "meter"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "PowerShaper"
+   ]
+  },
+  {
+   "id": "pixii_pv",
+   "title": "Pixii PowerShaper (PV + meter)",
+   "makers": [
+    "Pixii"
+   ],
+   "ders": [
+    "pv",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Pixii PowerShaper (PV + meter)"
+   ]
+  },
+  {
+   "id": "remne_p1ib",
+   "title": "Remne P1IB",
+   "makers": [
+    "Remne Technologies"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "bridge",
+    "device_ui"
+   ],
+   "families": [
+    "P1IB P1 Interface Bridge"
+   ]
+  },
+  {
+   "id": "saj-emanager",
+   "title": "SAJ eManager C1 Pro",
+   "makers": [
+    "SAJ"
+   ],
+   "ders": [
+    "pv",
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "eManager C1 Pro"
+   ]
+  },
+  {
+   "id": "saj",
+   "title": "SAJ H2/HS2 hybrid inverter",
+   "makers": [
+    "SAJ"
+   ],
+   "ders": [
+    "pv",
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "device_ui"
+   ],
+   "families": [
+    "H2 (Three-Phase Hybrid)",
+    "HS2 (Single-Phase Hybrid)",
+    "AS2 (Three-Phase String)"
+   ]
+  },
+  {
+   "id": "schneider_meter",
+   "title": "Schneider Electric iEM3xxx/PM5xxx Meter",
+   "makers": [
+    "Schneider Electric"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "iEM3xxx/PM5xxx"
+   ]
+  },
+  {
+   "id": "schrack_ev",
+   "title": "Schrack i-CHARGE CION",
+   "makers": [
+    "Schrack"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "bridge",
+    "installer"
+   ],
+   "families": [
+    "i-CHARGE CION"
+   ]
+  },
+  {
+   "id": "sdm630",
+   "title": "Eastron SDM630 meter",
+   "makers": [
+    "Eastron"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "SDM630"
+   ]
+  },
+  {
+   "id": "shelly",
+   "title": "Shelly Gen2/Gen3/Gen4 Family HTTP",
+   "makers": [
+    "Shelly"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Pro 3EM",
+    "3EM Gen3",
+    "Pro EM-50",
+    "EM Gen3",
+    "Mini PM Gen3",
+    "Plus 1PM",
+    "1PM Gen3",
+    "Plus 2PM",
+    "2PM Gen3",
+    "Pro 4PM",
+    "Plus Plug S",
+    "Plug S Gen3"
+   ]
+  },
+  {
+   "id": "siemens_pac",
+   "title": "Siemens PAC2200/PAC3200 Three-Phase Meter",
+   "makers": [
+    "Siemens"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "PAC Series"
+   ]
+  },
+  {
+   "id": "sigenergy",
+   "title": "Sigenergy Hybrid Inverter",
+   "makers": [
+    "Sigenergy"
+   ],
+   "ders": [
+    "battery",
+    "meter",
+    "pv"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "SigenStor EC Single-Phase (3-12kW)",
+    "Sigen Hybrid Single-Phase (3-6kW)",
+    "Sigen Hybrid Three-Phase (5-30kW)",
+    "SigenStor EC Three-Phase (5-30kW)"
+   ]
+  },
+  {
+   "id": "sma",
+   "title": "SMA hybrid inverter",
+   "makers": [
+    "SMA"
+   ],
+   "ders": [
+    "battery",
+    "meter",
+    "pv"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Sunny Tripower X",
+    "Sunny Tripower",
+    "Sunny Tripower CORE1",
+    "Sunny Tripower CORE2",
+    "Sunny Boy",
+    "Sunny Island",
+    "SMA Home Manager 2.0"
+   ]
+  },
+  {
+   "id": "sma_pv",
+   "title": "SMA PV inverter (non-hybrid)",
+   "makers": [
+    "SMA"
+   ],
+   "ders": [
+    "pv",
+    "meter"
+   ],
+   "controls": true,
+   "verified": true,
+   "cloud": false,
+   "setup": [
+    "installer"
+   ],
+   "families": [
+    "SMA PV inverter (non-hybrid)"
+   ]
+  },
+  {
+   "id": "socomec",
+   "title": "Socomec Diris A-10/A-20/A-40 Three-Phase Meter",
+   "makers": [
+    "Socomec"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Diris / countis"
+   ]
+  },
+  {
+   "id": "sofar",
+   "title": "Sofar hybrid inverter",
+   "makers": [
+    "Sofar Solar"
+   ],
+   "ders": [
+    "pv",
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "HYD Series (Three-Phase Hybrid)",
+    "ME Series (Single-Phase Hybrid)",
+    "HYD-ES (Single-Phase Hybrid)"
+   ]
+  },
+  {
+   "id": "solaredge",
+   "title": "SolarEdge inverter + meter",
+   "makers": [
+    "SolarEdge"
+   ],
+   "ders": [
+    "meter",
+    "pv"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "SE Series (Single-Phase)",
+    "SE Series (Three-Phase)",
+    "StorEdge",
+    "SolarEdge Home"
+   ]
+  },
+  {
+   "id": "solaredge_legacy",
+   "title": "SolarEdge legacy (K-series with display)",
+   "makers": [
+    "SolarEdge"
+   ],
+   "ders": [
+    "pv"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "SolarEdge legacy (K-series with display)"
+   ]
+  },
+  {
+   "id": "solaredge_pv",
+   "title": "SolarEdge inverter (PV only)",
+   "makers": [
+    "SolarEdge"
+   ],
+   "ders": [
+    "pv"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "SolarEdge inverter (PV only)"
+   ]
+  },
+  {
+   "id": "solax",
+   "title": "SolaX X1/X3 inverter",
+   "makers": [
+    "SolaX"
+   ],
+   "ders": [
+    "pv",
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "X1 Hybrid G4",
+    "X3 Hybrid G4",
+    "X3 Hybrid G4 PRO",
+    "X3 MIC/PRO G2 (String)"
+   ]
+  },
+  {
+   "id": "solinteg",
+   "title": "Solinteg Hybrid Inverter",
+   "makers": [
+    "Solinteg"
+   ],
+   "ders": [
+    "battery",
+    "meter",
+    "pv"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "MHT Gen1 Three-Phase 2-MPPT (4-20kW)",
+    "MHT Gen1 Three-Phase 4-MPPT (25-50kW)",
+    "MHS Gen1 Single-Phase",
+    "M2HT Gen2 Three-Phase (25-50kW)",
+    "M2HS Gen2 Single-Phase"
+   ]
+  },
+  {
+   "id": "solis",
+   "title": "Solis hybrid inverter",
+   "makers": [
+    "Solis"
+   ],
+   "ders": [
+    "battery",
+    "meter",
+    "pv"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "S6-EH3P (Three-Phase Hybrid)",
+    "S6-EH1P (Single-Phase Hybrid)",
+    "S5-GR3P (Three-Phase String)",
+    "S6-GR3P (Three-Phase String)",
+    "Solis C&I (Commercial)"
+   ]
+  },
+  {
+   "id": "solis_string",
+   "title": "Solis string inverter",
+   "makers": [
+    "Solis"
+   ],
+   "ders": [
+    "pv"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Solis string inverter"
+   ]
+  },
+  {
+   "id": "sonnen",
+   "title": "sonnenBatterie (local API)",
+   "makers": [
+    "sonnen"
+   ],
+   "ders": [
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "device_ui"
+   ],
+   "families": [
+    "sonnenBatterie"
+   ]
+  },
+  {
+   "id": "sungrow",
+   "title": "Sungrow SH Hybrid Inverter",
+   "makers": [
+    "Sungrow"
+   ],
+   "ders": [
+    "battery",
+    "meter",
+    "pv"
+   ],
+   "controls": true,
+   "verified": true,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "SH-RT (Three-Phase Hybrid)",
+    "SH-RS (Single-Phase Hybrid)",
+    "SH-T (Three-Phase Hybrid High-Power)",
+    "SG-RT (Three-Phase String)",
+    "SG-CX (Three-Phase Commercial)"
+   ]
+  },
+  {
+   "id": "tesla_cloud",
+   "title": "Tesla Vehicle (Fleet API)",
+   "makers": [
+    "Tesla"
+   ],
+   "ders": [
+    "vehicle"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": true,
+   "setup": [
+    "vendor_portal"
+   ],
+   "families": [
+    "Tesla Vehicle (Fleet API)"
+   ]
+  },
+  {
+   "id": "tesla_vehicle",
+   "title": "Tesla Vehicle (BLE Proxy)",
+   "makers": [
+    "Tesla"
+   ],
+   "ders": [
+    "vehicle"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "bridge"
+   ],
+   "families": [
+    "Tesla Vehicle (BLE Proxy)"
+   ]
+  },
+  {
+   "id": "tesla_wall_connector",
+   "title": "Tesla Wall Connector",
+   "makers": [
+    "Tesla"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Tesla Wall Connector"
+   ]
+  },
+  {
+   "id": "teslamate_vehicle",
+   "title": "Tesla Vehicle (TeslaMate)",
+   "makers": [
+    "Tesla"
+   ],
+   "ders": [
+    "vehicle"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "bridge"
+   ],
+   "families": [
+    "Tesla Vehicle (TeslaMate)"
+   ]
+  },
+  {
+   "id": "tibber",
+   "title": "Tibber Pulse",
+   "makers": [
+    "Tibber"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": true,
+   "setup": [
+    "vendor_portal"
+   ],
+   "families": [
+    "Tibber Pulse"
+   ]
+  },
+  {
+   "id": "vag_vehicle",
+   "title": "VAG Vehicle (EU Data Act)",
+   "makers": [
+    "Volkswagen Group"
+   ],
+   "ders": [
+    "vehicle"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": true,
+   "setup": [
+    "vendor_portal"
+   ],
+   "families": [
+    "VAG Vehicle (EU Data Act)"
+   ]
+  },
+  {
+   "id": "varta",
+   "title": "VARTA storage",
+   "makers": [
+    "VARTA"
+   ],
+   "ders": [
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "pulse neo",
+    "element",
+    "link"
+   ]
+  },
+  {
+   "id": "victron",
+   "title": "Victron Energy GX",
+   "makers": [
+    "Victron Energy"
+   ],
+   "ders": [
+    "pv",
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "GX Devices",
+    "MultiPlus-II",
+    "Quattro-II",
+    "SmartSolar MPPT",
+    "SmartShunt"
+   ]
+  },
+  {
+   "id": "victron_mqtt",
+   "title": "Victron Energy Venus OS MQTT",
+   "makers": [
+    "Victron Energy"
+   ],
+   "ders": [
+    "pv",
+    "battery",
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "GX Devices",
+    "MultiPlus-II",
+    "Quattro-II",
+    "SmartSolar MPPT",
+    "SmartShunt"
+   ]
+  },
+  {
+   "id": "wallbox",
+   "title": "Wallbox (Modbus, reads only)",
+   "makers": [
+    "Wallbox"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Commander/Pulsar"
+   ]
+  },
+  {
+   "id": "zap",
+   "title": "Sourceful Zap (P1/HAN meter)",
+   "makers": [
+    "Sourceful Zap"
+   ],
+   "ders": [
+    "meter",
+    "pv",
+    "battery"
+   ],
+   "controls": false,
+   "verified": true,
+   "cloud": false,
+   "setup": [],
+   "families": [
+    "Sourceful Zap"
+   ]
+  },
+  {
+   "id": "zaptec_cloud",
+   "title": "Zaptec Cloud",
+   "makers": [
+    "Zaptec"
+   ],
+   "ders": [
+    "ev"
+   ],
+   "controls": true,
+   "verified": false,
+   "cloud": true,
+   "setup": [
+    "vendor_portal"
+   ],
+   "families": [
+    "Zaptec Cloud"
+   ]
+  },
+  {
+   "id": "zuidwijk_p1",
+   "title": "Zuidwijk P1 Reader Ethernet",
+   "makers": [
+    "Zuidwijk"
+   ],
+   "ders": [
+    "meter"
+   ],
+   "controls": false,
+   "verified": false,
+   "cloud": false,
+   "setup": [
+    "bridge"
+   ],
+   "families": [
+    "Zuidwijk P1 Reader Ethernet"
+   ]
+  }
+ ]
+}
