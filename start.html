@@ -36,73 +36,83 @@
   <main id="content" class="doc"><div class="wrap">
     <p class="section-kicker">FTW · Public beta</p>
     <h1>Get started with FTW</h1>
-    <p class="doc-lede">FTW runs on a computer in your home. It plans your battery, car and solar around prices and the weather, then runs them. Here is what you need, and four ways to start.</p>
+    <p class="doc-lede">FTW runs on a computer in your home. It plans your battery, car and solar from prices and weather, and controls them. Here is what you need, and four ways to start.</p>
 
     <h2 id="need">What you need</h2>
     <ul>
       <li><strong>A computer at home that stays on.</strong> Home Assistant OS, or any 64-bit Linux computer with systemd: a Raspberry Pi 3 or newer, a mini PC or an old laptop.</li>
-      <li><strong>Equipment FTW supports</strong>, on your home network: an inverter, battery, EV charger or meter. Search yours by brand in the <a href="https://srcfl.github.io/device-drivers/">device catalog</a>. <!-- Read from the catalog's counts, generated from device-drivers 77cfcda on 28 Nov 2026. --><span data-catalog>6 of 91</span> drivers are confirmed on real hardware so far.</li>
+      <li><strong>Equipment FTW supports</strong>, on your home network: an inverter, battery, EV charger or meter. Search yours by brand in the <a href="https://srcfl.github.io/device-drivers/">device catalog</a>. <!-- Read from the catalog's counts, generated from device-drivers 77cfcda on 28 Nov 2026. --><span data-catalog>6 of 91</span> drivers are confirmed on real hardware so far, and some only read a device. Not sure about yours? Ask in the Discord before you buy.</li>
     </ul>
-    <p class="note"><strong>FTW is in public beta.</strong> There is no stable release yet, and it changes often. Tell us in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a> what works and what breaks.</p>
+    <p class="note"><strong>FTW is in public beta.</strong> There is no stable release yet, and new betas come several times a week. Home Assistant offers them under <strong>Settings → Updates</strong>; on Linux run <code>ftw update</code>. Tell us in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a> what works and what breaks.</p>
 
     <h2 id="ways">Four ways to start</h2>
 
     <section class="way" id="home-assistant" aria-labelledby="ha-title">
       <h3 id="ha-title"><span>1</span> Home Assistant</h3>
       <ol>
-        <li>Choose the button. It adds the FTW repository to your Home Assistant.<br><a class="btn btn-primary" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsrcfl%2Fhome-assistant-addons">Add to Home Assistant <span aria-hidden="true">↗</span></a></li>
+        <li>Choose the button to add the FTW repository to Home Assistant.<br><a class="btn btn-primary" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsrcfl%2Fhome-assistant-addons">Add to Home Assistant <span aria-hidden="true">↗</span></a></li>
         <li>Install <strong>FTW (beta)</strong>.</li>
-        <li>Choose <strong>Start</strong>.</li>
-        <li>Choose <strong>Open Web UI</strong>. FTW opens inside Home Assistant. To keep it in the sidebar, turn on <strong>Show in sidebar</strong>.</li>
+        <li>Turn on <strong>Watchdog</strong>, then choose <strong>Start</strong>.</li>
+        <li>Choose <strong>Open Web UI</strong>. FTW opens inside Home Assistant, signed in as you (an administrator). To keep it in the sidebar, turn on <strong>Show in sidebar</strong>.</li>
       </ol>
-      <p class="note">Needs Home Assistant OS. <a href="https://github.com/srcfl/ftw/blob/master/docs/home-assistant-app.md">Step by step</a></p>
+      <p class="note">Needs Home Assistant OS. Home Assistant Container and Core have no apps: use <a href="#linux">a Linux computer</a> instead. Button does nothing? Open <strong>Settings → Apps → Install app → ⋮ → Repositories</strong> and add <code>https://github.com/srcfl/home-assistant-addons</code>. <a href="https://github.com/srcfl/ftw/blob/master/docs/home-assistant-app.md">Step by step</a></p>
     </section>
 
     <section class="way" id="linux" aria-labelledby="linux-title">
       <h3 id="linux-title"><span>2</span> A Linux computer</h3>
-      <p>Any 64-bit Linux computer with systemd: a Raspberry Pi 3 or newer with Raspberry Pi OS Lite (64-bit), a mini PC or an old laptop.</p>
+      <p>Any 64-bit Linux computer with systemd: a Raspberry Pi 3 or newer with Raspberry Pi OS Lite (64-bit), a mini PC or an old laptop. Never set up a Pi? <a href="https://github.com/srcfl/ftw/blob/master/docs/setup-guide/en.md">The Pi guide</a> shows each step with pictures.</p>
       <ol>
-        <li>Run this line on that computer:
+        <li>Log in to the computer, over SSH or at its keyboard, and run this line. If sudo asks for a password, type your own:
           <div class="cmd"><code id="install-line"><span>curl -fsSL</span> <span>https://ftw.energy/install.sh</span> <span>| bash -s --</span> <span>--fresh-host</span></code><button type="button" class="copy" data-copy="#install-line" hidden>Copy</button></div></li>
-        <li>Open the address it prints, such as <code>http://192.168.1.23:8080/setup</code>, in a browser on the same network.</li>
+        <li>Open an address it prints, such as <code>http://192.168.1.23:8080/setup</code> or <code>http://ftw.local:8080/setup</code>, in a browser on the same network. If it prints no address, find the computer in your router's device list.</li>
       </ol>
-      <p class="note">It installs the newest release on a computer with no FTW yet. <a href="https://github.com/srcfl/ftw/blob/master/docs/install.md">Step by step</a>. Already running FTW? <a href="https://github.com/srcfl/ftw/blob/master/docs/native-beta.md">Switch or update</a>.</p>
+      <p class="note">It installs the newest release on a computer with no FTW yet. <strong>If it stops with an error, stop there.</strong> Do not try another way to install. Look the message up in <a href="https://github.com/srcfl/ftw/blob/master/docs/native-beta.md#if-you-already-got-an-error">the error table</a> or ask in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a>. <a href="https://github.com/srcfl/ftw/blob/master/docs/install.md">Step by step</a></p>
+      <p class="note">Already ran FTW? <a href="https://github.com/srcfl/ftw/blob/master/docs/before.md">Read this first</a>. Only one FTW may control a home. FTW 2.x and 3.x get no more updates. Moving to the new line is a new setup: old settings and history do not move yet.</p>
     </section>
 
     <section class="way" id="box" aria-labelledby="box-title">
-      <h3 id="box-title"><span>3</span> A ready box</h3>
-      <p>A small computer set up for FTW, ready to plug in. It is not on sale yet. <a href="/#box">Join the waitlist</a> and we'll email you when orders open.</p>
+      <h3 id="box-title"><span>3</span> A ready box (not on sale yet)</h3>
+      <p>A small computer set up for FTW, ready to plug in. <a href="/#box">Join the waitlist</a> and we will email you when you can order.</p>
     </section>
 
     <section class="way" id="assistant" aria-labelledby="assistant-title">
-      <h3 id="assistant-title"><span>4</span> Start from an AI assistant</h3>
+      <h3 id="assistant-title"><span>4</span> Set up with an AI assistant</h3>
       <p>Claude or ChatGPT can set up your home with you, once FTW runs on your computer.</p>
       <ol>
         <li>Install FTW first, with way <a href="#home-assistant">1</a> or <a href="#linux">2</a>.</li>
-        <li>Finish the setup guide, then connect the assistant under <strong>Settings → Access</strong>. On a new box from the next beta, you can also choose <strong>Set up with ChatGPT or Claude instead</strong> on the first page.</li>
+        <li>Finish the setup guide, then connect the assistant under <strong>Settings → Access</strong>. On a new box you can also choose <strong>Set up with ChatGPT or Claude instead</strong> on the first page. Assistants reach your home through FTW Cloud, so accept its terms there. Sign in with the house password if the box asks.</li>
         <li>Add FTW to your assistant with this address:
           <div class="cmd"><code id="mcp-url">https://cloud.ftw.energy/mcp?profile=public</code><button type="button" class="copy" data-copy="#mcp-url" hidden>Copy</button></div>
           <ul>
-            <li><strong>Claude</strong>, on claude.ai or in the desktop app: open <strong>Customize → Connectors</strong>, choose <strong>+</strong>, then <strong>Add custom connector</strong>. Give it a name, paste the address and keep the recommended sign-in, Claude's published identity. On a Team or Enterprise plan, an owner adds it under <strong>Organization settings → Connectors</strong>, and then you connect.</li>
+            <li><strong>Claude</strong>, on claude.ai or in the desktop app: open <strong>Customize → Connectors</strong>, choose <strong>+</strong>, then <strong>Add custom connector</strong>. Name it, paste the address and keep the recommended sign-in. On a Team or Enterprise plan, an owner first adds it under <strong>Organization settings → Connectors</strong>.</li>
             <li><strong>ChatGPT</strong>, on the web: FTW is not in ChatGPT's plugin directory yet; it waits for OpenAI's review. Until then, open <strong>Plugins</strong>, choose <strong>+</strong>, then <strong>Add custom MCP server</strong>, and paste the address. In a Business workspace, an admin adds it. On a Pro plan, ChatGPT can read your home but cannot control it or set it up. <a href="/chatgpt">More about FTW for ChatGPT</a></li>
           </ul></li>
         <li>The assistant opens an FTW Cloud page with a code. Type the code on the box under <strong>Settings → Access</strong>, or approve it in the FTW app.</li>
         <li>Ask the assistant to set up your home. It reads only what you allow. Control and setup are separate grants, and the box checks every step.</li>
       </ol>
-      <p class="note">Need help with the install itself? Give any assistant this page, <code>https://ftw.energy/start</code>, and ask it to help you step by step. Grok, Cursor, Claude Code and Codex connect the same way: <a href="/#ai">see the steps</a>. <a href="/privacy#assistants">How access and privacy work</a></p>
+      <p class="note">Need help with the install itself? Give any assistant this page, <code>https://ftw.energy/start</code>, and ask it to help you step by step. Grok, Cursor, Claude Code and Codex use the same address: <a href="/#ai">see the steps</a>. <a href="/privacy#assistants">How access and privacy work</a></p>
     </section>
+
+    <h2 id="setup">Set up your home</h2>
+    <p>Open the address, choose <strong>Get started</strong> and answer the setup guide:</p>
+    <ul>
+      <li>Your country, price zone and main fuse (for example 16, 20 or 25 A, as on your grid contract).</li>
+      <li>Your devices. The guide looks for them on your network and tests each one. If it finds nothing, type the device's address. If a device does not answer, the guide may say what to switch on in it, such as <strong>Modbus TCP</strong> on an inverter. Fix that, or choose <strong>Add anyway</strong>.</li>
+      <li>A house password. Other devices on your Wi-Fi need it to change settings. In Home Assistant its login does this, so the guide skips the step.</li>
+    </ul>
+    <p>Then choose <strong>Start FTW</strong>. In your router, give the FTW computer a fixed address, so your devices and the app keep finding it. Keep each device's own app: it lets you take control back.</p>
 
     <h2 id="phone">Add your phone</h2>
     <ul>
-      <li><strong>iPhone:</strong> the FTW app, <a href="https://apps.apple.com/app/ftw-energy/id6822024949">FTW Energy in the App Store</a>. Free, iOS 26 or later. On the box, open <strong>Settings → FTW app</strong>, choose <strong>Show pairing code</strong> and scan it with the app. <a href="/support">App support</a></li>
+      <li><strong>iPhone:</strong> the FTW app, <a href="https://apps.apple.com/app/ftw-energy/id6822024949">FTW Energy in the App Store</a>. Free, iOS 26 or later. On the box, open <strong>Settings → FTW app</strong>, choose <strong>Show pairing code</strong> and scan it with the app. Pairing accepts the <a href="/privacy">FTW Cloud terms</a>: the app reaches your box through FTW Cloud. <a href="/support">App support</a></li>
       <li><strong>Android:</strong> an early test build. Ask for it in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a>.</li>
-      <li><strong>No FTW yet?</strong> <a href="https://app.ftw.energy/">Try the demo</a>. It shows a simulated home, and so does the app until you pair it.</li>
+      <li><strong>No FTW yet?</strong> <a href="https://app.ftw.energy/">Try the demo</a>. It shows a simulated home. The app has the same demo: choose <strong>Try the live demo</strong> on its first screen.</li>
     </ul>
 
     <h2 id="help">Get help</h2>
     <ul>
       <li>Ask other owners and the people who build FTW in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a>, or in <a href="https://discord.gg/25xcBzQaux" hreflang="sv" lang="sv">Discord på svenska</a>.</li>
-      <li>Email <a href="mailto:support@sourceful.energy">support@sourceful.energy</a>. Help is best effort, as the <a href="https://github.com/srcfl/ftw/blob/master/SUPPORT.md">support policy</a> says.</li>
+      <li>Email <a href="mailto:support@sourceful.energy">support@sourceful.energy</a>. We and other owners help when we can. See the <a href="https://github.com/srcfl/ftw/blob/master/SUPPORT.md">support policy</a>.</li>
     </ul>
   </div></main>
 

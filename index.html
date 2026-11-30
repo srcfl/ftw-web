@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>FTW | Your home's energy, planned to cost less</title>
-  <meta name="description" content="FTW plans your battery, car and solar around prices and the weather, then runs them from a small computer in your home. Open-source core. Free iPhone app in the App Store. Ask Claude, ChatGPT or Grok why.">
+  <meta name="description" content="FTW plans your battery, car and solar around prices and the weather, and runs them from a small computer at home. Open-source core, free iPhone app.">
   <meta name="apple-itunes-app" content="app-id=6822024949">
   <meta name="keywords" content="FTW, home energy management, HEMS, energy planner, Energyplan, save on electricity, EV charging, home battery, solar, open source, Raspberry Pi, Home Assistant, iPhone, MCP, Claude, ChatGPT, Grok, Cursor, Codex">
   <meta name="robots" content="index,follow">
@@ -72,7 +72,7 @@
         <div class="hero-copy">
           <p class="project-state">FTW · Open-source core · Now in the App Store</p>
           <h1>Your home's energy, planned to cost less.</h1>
-          <p class="hero-lede">FTW runs on a small computer in your home. It plans your battery, car and solar around prices and the weather, then runs them. Follow it live on your phone. Ask your AI why.</p>
+          <p class="hero-lede">FTW runs on a small computer in your home, the box. It plans your battery, car and solar around prices and the weather, then runs them. Follow it live on your phone. Ask your AI why.</p>
           <p class="hero-need"><span>You need</span>Home Assistant OS or a 64-bit Linux computer that stays on, and <a href="/start#need">equipment FTW supports</a>.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://app.ftw.energy/">Try the live demo <span aria-hidden="true">↗</span></a>
@@ -82,7 +82,7 @@
             <div><dt>Runs</dt><dd>At home, offline too</dd></div>
             <div><dt>Plans</dt><dd>Battery, car, solar</dd></div>
             <div><dt>Core</dt><dd>Open, AGPLv3</dd></div>
-            <div><dt>Works with</dt><dd>Claude, ChatGPT, Grok</dd></div>
+            <div><dt>Works with</dt><dd>Home Assistant, Claude, ChatGPT</dd></div>
           </dl>
         </div>
         <figure class="hero-shot">
@@ -137,12 +137,12 @@
         </div>
 
         <div class="ledger">
-          <div><p class="meta"><i class="k-car"></i>Car</p><div><h3>It charges when power is cheap.</h3><p>Plug in and set 80 % by 07:00. FTW picks the cheapest hours before then. In the example, that alone saves most of the money.</p></div></div>
-          <div><p class="meta"><i class="k-stores"></i>Battery</p><div><h3>It buys low and covers the peaks.</h3><p>A 20 kWh battery covers the house all evening, stores cheap night power or spare sun, and gives it back when prices climb. Losses count, so it only cycles when the gap pays.</p></div></div>
-          <div><p class="meta"><i class="k-sun"></i>Sun</p><div><h3>Your solar stays at home.</h3><p>FTW uses it in the house, the car and the battery before it sells it cheap and buys it back dear.</p></div></div>
-          <div><p class="meta"><i class="k-buy"></i>Limits</p><div><h3>No hour runs over your limit.</h3><p>Set a main fuse and an hourly import limit. FTW keeps every hour under it, so a peak fee or a tripped fuse does not eat the gain.</p></div></div>
+          <div><p class="meta"><i class="k-car"></i>Car</p><div><h3>It charges when power is cheap.</h3><p>Set 80 % by 07:00 and plug in. FTW picks the cheapest hours before then. In the example, that alone saves most of the money.</p></div></div>
+          <div><p class="meta"><i class="k-stores"></i>Battery</p><div><h3>It buys low and covers the peaks.</h3><p>A 20 kWh battery runs the house all evening. It charges on cheap night power or spare sun and discharges when prices climb. Losses count, so it charges only when the price gap pays for them.</p></div></div>
+          <div><p class="meta"><i class="k-sun"></i>Sun</p><div><h3>Your solar stays at home.</h3><p>FTW uses it in the house, the car and the battery first, rather than sell it cheap and buy it back at a higher price.</p></div></div>
+          <div><p class="meta"><i class="k-buy"></i>Limits</p><div><h3>No hour runs over your limit.</h3><p>Set a main fuse and an hourly import limit, and FTW keeps every hour under them. With a peak-power tariff, it plans around the hours your fee rests on.</p></div></div>
         </div>
-        <p class="fine">The example uses made-up but typical Swedish prices, a 20 kWh battery, an 11 kW charger and a car that needs 22 kWh by 07:00. Buying adds 90 öre/kWh in tax and fees; selling earns the spot price. Both runs start with the battery half full and end with it about half full. It is not a measured result: what you save depends on your tariff, equipment and habits. In the app, History shows what each of your days cost.</p>
+        <p class="fine">The example uses made-up but typical Swedish prices, a 20 kWh battery, an 11 kW charger and a car that needs 22 kWh by 07:00. Buying adds 90 öre/kWh in tax and fees; selling earns the spot price. Both runs start and end with the battery about half full. It is not a measured result: what you save depends on your tariff, equipment and habits. In the app, History shows what each of your days cost, and what it saved against a home with no solar or battery.</p>
       </div>
     </section>
 
@@ -189,9 +189,9 @@
         </div>
         <div class="points">
           <div><h3>Learns your home.</h3><p>Solar and usage forecasts start from day one and improve with your own readings. No roof drawings needed.</p></div>
-          <div><h3>Plans again on every change.</h3><p>New prices, a cloud, the car plugged in or a new goal. The plan follows within minutes.</p></div>
+          <div><h3>Plans again on every change.</h3><p>New prices, a cloud, a car plugged in or a new goal: the new plan follows within minutes.</p></div>
           <div><h3>Says when it can't.</h3><p>If the fuse or the hour limit puts a car goal out of reach, the plan shows how much is missing.</p></div>
-          <div><h3>You choose the style.</h3><p>From Careful to Bold: how much FTW should trust the forecast. Charge now is one tap; the rest of the home adapts.</p></div>
+          <div><h3>You choose the style.</h3><p>From Careful to Bold: how far FTW trusts the forecast. Charge now takes one tap, and the plan adapts.</p></div>
         </div>
         <p class="links"><a class="text-link" href="https://github.com/srcfl/ftw/blob/master/VISION.md">Read the product vision ↗</a><a class="text-link" href="https://srcfl.github.io/device-drivers/">Check your equipment ↗</a></p>
       </div>
@@ -219,8 +219,8 @@
               <button type="button" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1">Codex</button>
             </div>
             <div class="panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude"><ol><li>On claude.ai or in the desktop app, open <b>Customize → Connectors</b>.</li><li>Choose <b>+</b>, then <b>Add custom connector</b>. Paste the address and keep the recommended sign-in. On Team or Enterprise, an owner adds it under <b>Organization settings</b>.</li><li>Sign in to FTW Cloud, then approve Claude in FTW.</li></ol></div>
-            <div class="panel" role="tabpanel" id="panel-chatgpt" aria-labelledby="tab-chatgpt" hidden><ol><li>FTW is waiting for its listing in ChatGPT's plugin directory.</li><li>Until then, on the web, open <b>Plugins</b>, choose <b>+</b>, then <b>Add custom MCP server</b> and paste the address. In a Business workspace, an admin adds it. On Pro, ChatGPT can read but not control.</li><li>Sign in to FTW Cloud, then approve ChatGPT in FTW.</li></ol><p class="small-note"><a href="/chatgpt">More about FTW for ChatGPT →</a></p></div>
-            <div class="panel" role="tabpanel" id="panel-grok" aria-labelledby="tab-grok" hidden><ol><li>Ask Grok to connect FTW at the address.</li><li>Approve the connect card Grok shows you.</li><li>Sign in to FTW Cloud, then approve Grok in FTW.</li></ol></div>
+            <div class="panel" role="tabpanel" id="panel-chatgpt" aria-labelledby="tab-chatgpt" hidden><ol><li>FTW is not in ChatGPT's plugin directory yet.</li><li>Until then, on the web, open <b>Plugins</b>, choose <b>+</b>, then <b>Add custom MCP server</b> and paste the address. In a Business workspace, an admin adds it. On Pro, ChatGPT can read but not control.</li><li>Sign in to FTW Cloud, then approve ChatGPT in FTW.</li></ol><p class="small-note"><a href="/chatgpt">More about FTW for ChatGPT →</a></p></div>
+            <div class="panel" role="tabpanel" id="panel-grok" aria-labelledby="tab-grok" hidden><ol><li>On grok.com, open <b>Connectors</b>, choose <b>New Connector</b>, then <b>Custom</b>, and paste the address. In Grok Bot, ask it to connect FTW at the address and approve its card.</li><li>Sign in to FTW Cloud, then approve Grok in FTW.</li></ol></div>
             <div class="panel" role="tabpanel" id="panel-cursor" aria-labelledby="tab-cursor" hidden><ol><li>Add the address as an MCP server in Cursor's settings.</li><li>Or copy the <a href="https://github.com/srcfl/ftw-plugin">plugin</a> to <code>~/.cursor/plugins/local/ftw</code> and reload the window.</li><li>Sign in to FTW Cloud, then approve Cursor in FTW.</li></ol></div>
             <div class="panel" role="tabpanel" id="panel-claude-code" aria-labelledby="tab-claude-code" hidden><ol><li>Add the plugin, with its setup and energy skills:<div class="cmd"><code id="cc-1">/plugin marketplace add srcfl/ftw-plugin</code><button type="button" class="copy" data-copy="#cc-1">Copy</button></div><div class="cmd"><code id="cc-2">/plugin install ftw@ftw</code><button type="button" class="copy" data-copy="#cc-2">Copy</button></div></li><li>Or the server alone:<div class="cmd"><code id="cc-3">claude mcp add --transport http -s user ftw "https://cloud.ftw.energy/mcp?profile=public"</code><button type="button" class="copy" data-copy="#cc-3">Copy</button></div></li><li>Approve Claude Code in FTW.</li></ol></div>
             <div class="panel" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" hidden><ol><li>Add the plugin:<div class="cmd"><code id="cx-1">codex plugin marketplace add srcfl/ftw-plugin</code><button type="button" class="copy" data-copy="#cx-1">Copy</button></div><div class="cmd"><code id="cx-2">codex plugin add ftw@ftw</code><button type="button" class="copy" data-copy="#cx-2">Copy</button></div></li><li>Or the server alone: <code>codex mcp add ftw --url "https://cloud.ftw.energy/mcp?profile=public"</code>, then <code>codex mcp login ftw</code>.</li><li>Approve Codex in FTW.</li></ol></div>
@@ -263,9 +263,9 @@
         <div class="app-copy">
           <p class="section-kicker">04 · The app</p>
           <h2>Light means <em>live.</em></h2>
-          <p class="section-intro">FTW Energy for iPhone opens on your home at once, from its own copy. Only what is live right now glows. The past and the plan hold still, so you never mistake an old number for a new one.</p>
+          <p class="section-intro">FTW Energy for iPhone opens on your home at once. Only what is live right now glows. The past and the plan hold still, so you never mistake an old number for a new one.</p>
           <ol class="tour-steps" aria-label="App screens">
-            <li><button type="button" data-slide="0" aria-pressed="true"><span>Now</span>A ring of light shows where power flows, this second.</button></li>
+            <li><button type="button" data-slide="0" aria-pressed="true"><span>Now</span>A ring of light shows where power flows, this second. One line says whether FTW is in control.</button></li>
             <li><button type="button" data-slide="1" aria-pressed="false"><span>Plan</span>The next twelve hours as a clock: price, sun, battery and car.</button></li>
             <li><button type="button" data-slide="2" aria-pressed="false"><span>Car</span>Set a level and a time. Or tap Charge now.</button></li>
             <li><button type="button" data-slide="3" aria-pressed="false"><span>History</span>Day, week, month and year: what your home made, used and saved.</button></li>
@@ -275,8 +275,9 @@
             <a class="btn btn-primary" href="https://apps.apple.com/app/ftw-energy/id6822024949">Get it in the App Store <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="https://app.ftw.energy/">Open the webapp <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="small-note">Free. iOS 26 or later, with an Apple Watch app, widgets and a Live Activity. To show your home, it needs <a href="#start">FTW running there</a>. Until then, the app and the webapp show a simulated home. Android is an early test build: ask for it in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a>.</p>
-          <p class="small-note">Want new app versions first? Ask in <a href="https://discord.gg/UK2ygPBu8N">Discord</a> to join the app beta.</p>
+          <p class="small-note">Free. iOS 26 or later, with an Apple Watch app, widgets and a Live Activity. Update your box from the app; nothing updates by itself. To show your home, it needs <a href="#start">FTW running there</a>. Until then, the app and the webapp show a simulated home. Android is an early test build: ask for it in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a>.</p>
+          <p class="small-note">FTW Cloud carries the app's connection to your box, encrypted end to end. While FTW Cloud is on, your box also sends it a readable copy of your home, for quicker views, widgets and notifications. Your box runs without it. <a href="/privacy">Privacy</a></p>
+          <p class="small-note">The screens show version 1.1, which adds Year and peak hours to History. It is in beta now: ask in <a href="https://discord.gg/UK2ygPBu8N">Discord</a> to join.</p>
         </div>
       </div>
     </section>
@@ -288,8 +289,8 @@
           <div class="body">
             <h2>Run it on what you <em>have.</em></h2>
             <p class="section-intro">Runs on Home Assistant OS or any 64-bit Linux computer: a Raspberry Pi 3 or newer, a mini PC, an old laptop.</p>
-            <p class="need">You need supported equipment on your home network and a computer that stays on. Search your inverter, battery, charger or meter by brand in the <a href="https://srcfl.github.io/device-drivers/">device catalog</a>. <!-- Read from the catalog's counts, generated from device-drivers 77cfcda on 28 Nov 2026. --><span data-catalog>6 of 91</span> drivers are confirmed on real hardware so far.</p>
-            <p class="need beta"><strong>FTW is in public beta.</strong> There is no stable release yet, and it changes often. <a href="/start">Every way to start, on one page →</a></p>
+            <p class="need">You need supported equipment on your home network and a computer that stays on. Search your inverter, battery, charger or meter by brand in the <a href="https://srcfl.github.io/device-drivers/">device catalog</a>. <!-- Read from the catalog's counts, generated from device-drivers 77cfcda on 28 Nov 2026. -->It lists 91 drivers for 75 makers, and 39 of them can control a device. <span data-catalog>6 of 91</span> are confirmed on real hardware so far: Sungrow, Fox ESS, Ferroamp and SMA inverters, Easee chargers and the Sourceful Zap meter.</p>
+            <p class="need beta"><strong>FTW is in public beta.</strong> A new release comes several times a week. There is no stable release yet. <a href="/start">Every way to start, on one page →</a></p>
           </div>
         </div>
         <div class="paths">
@@ -298,7 +299,7 @@
             <h3>Home Assistant</h3>
             <p>The button adds the FTW repository to your Home Assistant. Install <strong>FTW (beta)</strong> and start it. It opens inside Home Assistant, from <strong>Open Web UI</strong> or the sidebar.</p>
             <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsrcfl%2Fhome-assistant-addons">Add to Home Assistant <span aria-hidden="true">↗</span></a>
-            <p class="small-note">Needs Home Assistant OS. <a href="https://github.com/srcfl/ftw/blob/master/docs/home-assistant-app.md">Step by step</a></p>
+            <p class="small-note">Needs Home Assistant OS. FTW's power, energy and plan show up as Home Assistant entities, with lifetime totals for the Energy dashboard. <a href="https://github.com/srcfl/ftw/blob/master/docs/home-assistant-app.md">Step by step</a></p>
           </article>
           <article id="linux">
             <span class="cap-number">Path 02</span>
@@ -329,7 +330,7 @@
         </div>
         <div class="install-notes">
           <p>Already running FTW? <a href="https://github.com/srcfl/ftw/blob/master/docs/native-beta.md">Follow the switch or update guide</a>. The retired 2.x and 3.x lines get no more updates.</p>
-          <details><summary>Moving an older installation?</summary><p>Keep a full backup and your old data. On a Raspberry Pi, keep the old SD card and use a second card. Guided transfer of old settings and history is not ready. Stop old Core and its autostart before another Core controls the same equipment. If an install refuses the old layout, follow the guide before you try another path.</p></details>
+          <details><summary>Moving an older installation?</summary><p>Keep a full backup and your old data. On a Raspberry Pi, keep the old SD card and use a second card. Guided transfer of old settings and history is not ready. Stop the old FTW, and keep it from starting again, before a new one controls the same equipment. If the install refuses the old files, follow the guide before you try anything else.</p></details>
         </div>
       </div>
     </section>
@@ -340,12 +341,11 @@
           <p class="section-kicker">06 · News</p>
           <h2>What's <em>new.</em></h2>
           <ul class="news">
-            <li><time datetime="2026-11-28">28 Nov</time><p><strong>FTW 0.170 beta</strong> installs with one line that picks the newest release and prints the address to open. The setup guide tests each device as you add it, the plan is on from the start, and FTW opens inside Home Assistant, with a sidebar entry if you want one. <a href="https://github.com/srcfl/ftw/releases/tag/v0.170.0-beta.1">Release notes ↗</a></p></li>
-            <li><time datetime="2026-11-22">22 Nov</time><p><strong>FTW Energy 1.0</strong> is out in the App Store, free for iPhone and Apple Watch. Want betas first? Ask in Discord. <a href="https://apps.apple.com/app/ftw-energy/id6822024949">App Store ↗</a></p></li>
-            <li><time datetime="2026-10-29">29 Oct</time><p><strong>iPhone 0.6</strong> shows what each day cost in History, and the whole plan in lanes with a marked scale.</p></li>
-            <li><time datetime="2026-10-26">26 Oct</time><p><strong>The FTW plugin</strong> now works in Claude, ChatGPT, Grok, Cursor and Codex, through one MCP address. <a href="#ai">Connect yours ↓</a></p></li>
-            <li><time datetime="2026-10-25">25 Oct</time><p><strong>Energyplan 0.6</strong> keeps every clock hour under your hourly import limit, and shows a car goal it cannot reach as short. <a href="https://github.com/srcfl/ftw/releases/tag/v0.157.0-beta.1">Release notes ↗</a></p></li>
-            <li><time datetime="2026-10-25">25 Oct</time><p><strong>No terminal needed</strong> to connect an assistant: set a house password on the box's Access page and approve it there. <a href="https://github.com/srcfl/ftw/releases/tag/v0.157.0-beta.1">Release notes ↗</a></p></li>
+            <li><time datetime="2026-11-29">29 Nov</time><p><strong>FTW 0.174 beta</strong> says where today's saving will land at midnight if the plan holds. History adds the year and each day's peak hour; with a peak-power tariff it marks the hours your fee rests on. <a href="https://github.com/srcfl/ftw/releases/tag/v0.174.0-beta.1">Release notes ↗</a></p></li>
+            <li><time datetime="2026-11-28">28 Nov</time><p><strong>FTW 0.171 beta</strong> installs with one line, tests each device as you add it and turns the plan on from the start. In Home Assistant, its entities appear on their own, with lifetime totals for the Energy dashboard. <a href="https://github.com/srcfl/ftw/releases/tag/v0.171.0-beta.1">Release notes ↗</a></p></li>
+            <li><time datetime="2026-11-22">22 Nov</time><p><strong>FTW Energy 1.0</strong> is out in the App Store, free for iPhone and Apple Watch. <a href="https://apps.apple.com/app/ftw-energy/id6822024949">App Store ↗</a></p></li>
+            <li><time datetime="2026-11-17">17 Nov</time><p><strong>Update from your phone.</strong> The app shows when a newer FTW is ready, what it brings, and updates the box with one tap. <a href="https://github.com/srcfl/ftw/releases/tag/v0.165.0-beta.1">Release notes ↗</a></p></li>
+            <li><time datetime="2026-10-26">26 Oct</time><p><strong>The FTW plugin</strong> works in Claude, ChatGPT, Grok, Cursor and Codex, through one MCP address. <a href="#ai">Connect yours ↓</a></p></li>
           </ul>
           <p class="links"><a class="text-link" href="https://github.com/srcfl/ftw/releases">All releases ↗</a><a class="text-link" href="https://github.com/srcfl/ftw/blob/master/docs/roadmap.md">Roadmap ↗</a></p>
         </div>
@@ -371,7 +371,6 @@
           <p class="section-kicker">07 · Community</p>
           <h2>Talk to the people who <em>build</em> FTW.</h2>
           <p>Ask for help, share your setup and tell us what to build next. Owners and developers are in the same Discord, in English and Swedish.</p>
-          <p>Want to try new versions of the app before they reach the App Store? Say so in the Discord and we'll add you to the app beta.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://discord.gg/UK2ygPBu8N">Join the Discord <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="https://discord.gg/25xcBzQaux" hreflang="sv" lang="sv">Discord på svenska <span aria-hidden="true">↗</span></a>
@@ -382,7 +381,7 @@
             <li><a href="https://github.com/srcfl/ftw"><strong>GitHub</strong><span>Code, issues and releases ↗</span></a></li>
             <li><a href="https://srcfl.github.io/device-drivers/"><strong>Device catalog</strong><span>Find your equipment ↗</span></a></li>
             <li><a href="https://github.com/srcfl/ftw/blob/master/CONTRIBUTING.md"><strong>Contribute</strong><span>Fix a driver, send a PR ↗</span></a></li>
-            <li><a href="https://stats.ftw.energy/"><strong>Project statistics</strong><span>Anonymous totals, public ↗</span></a></li>
+            <li><a href="https://stats.ftw.energy/"><strong>Project statistics</strong><span>Anonymous totals from boxes with FTW Cloud ↗</span></a></li>
           </ul>
           <p class="small-note">FTW code uses AGPLv3 with the Energyplan permission. The separate Energyplan worker is free for private household use; commercial worker use needs a Sourceful license. <a href="https://github.com/srcfl/ftw/blob/master/LICENSING.md">Licensing</a> · <a href="https://github.com/srcfl/ftw/blob/master/SUPPORT.md">Community and commercial support</a></p>
         </div>

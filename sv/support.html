@@ -44,42 +44,52 @@
       <p class="section-kicker">FTW-appen för iPhone</p>
       <h1>Support för appen</h1>
 
-      <p class="doc-lede">FTW-appen visar FTW-boxen i ditt hem och låter dig styra bilens laddning. Här står hur du kommer i gång, vad appens meddelanden betyder och hur du når oss.</p>
+      <p class="doc-lede">FTW-appen visar hemmet live och planen för de närmaste tolv timmarna, låter dig styra bilens laddning och fungerar på Apple Watch och som widgetar. Här står hur du kommer igång, vad appens meddelanden betyder och hur du når oss.</p>
 
       <h2>Det här behöver du</h2>
       <ul>
         <li>En iPhone med iOS 26 eller senare, och appen FTW Energy, gratis i <a href="https://apps.apple.com/se/app/ftw-energy/id6822024949">App Store</a>.</li>
-        <li>En FTW-box hemma: FTW på en Linux-dator, eller <strong>FTW (beta)</strong> i Home Assistant, med FTW-appen påslagen i boxens inställningar. <a href="/#start" hreflang="en">Get FTW</a> (på engelska) visar båda sätten att sätta upp en.</li>
+        <li>En FTW-box hemma: FTW på en Linux-dator, eller <strong>FTW (beta)</strong> i Home Assistant. <a href="/sv/start">Kom igång</a> visar hur.</li>
       </ul>
-      <p>Ingen box än? Tryck på <strong>Try the live demo</strong> på appens första skärm. Den kör ett simulerat hem i appen och sparar ingenting.</p>
+      <p>Ingen box än? Välj <strong>Prova demon</strong> på appens första skärm. Den kör ett simulerat hem i appen och sparar ingenting.</p>
 
       <h2>Parkoppla telefonen</h2>
       <ol>
-        <li>Öppna boxens lokala FTW-panel medan du är på hemmanätverket. I Home Assistant öppnar du FTW från sidofältet eller med <strong>Öppna webbgränssnittet</strong> (Open Web UI).</li>
+        <li>Öppna boxens sida i en webbläsare medan du är på hemmanätverket. Använd adressen som installationen skrev ut, till exempel <code>http://192.168.1.23:8080</code>. I Home Assistant öppnar du FTW från sidofältet eller med <strong>Öppna webbgränssnittet</strong>. Boxens egna sidor är på engelska; knapparna heter som här.</li>
         <li>Gå till <strong>Settings → FTW app</strong>.</li>
-        <li>Välj <strong>Show pairing code</strong> och skanna QR-koden med FTW-appen eller iPhones kamera.</li>
-        <li>Bekräfta med Face ID eller Touch ID om telefonen frågar. Då skapas en lösenordsnyckel för app.ftw.energy.</li>
+        <li>Välj <strong>Show pairing code</strong> och skanna QR-koden med FTW-appen eller iPhones kamera. Parkopplingen godkänner <a href="/sv/privacy">villkoren för FTW Cloud</a>: appen når boxen genom FTW Cloud.</li>
+        <li>Bekräfta med Face ID eller Touch ID om telefonen frågar. Då skapas en passkey (lösenordsnyckel) för app.ftw.energy.</li>
       </ol>
+      <p>Bara den här iPhonen? Välj <strong>Show pairing code</strong> och sedan <strong>Open in FTW on this phone</strong>. Eller välj <strong>Use a pairing code</strong> och skriv koden under <strong>Ange parkod</strong> i appen (finns inte i Home Assistant). Har boxen ett huslösenord frågar appen efter det. Ser du inte <strong>Show pairing code</strong>? Slå på <strong>Let the FTW app connect to this box</strong>, välj <strong>Save and restart FTW</strong> och vänta tills sidan kommer tillbaka. FTW pausar styrningen medan den startar om.</p>
 
       <h2>Vad appens meddelanden betyder</h2>
       <dl class="doc-terms">
-        <div><dt>Når inte din box</dt><dd>Boxen är avstängd eller saknar internet, eller så har telefonen ingen anslutning. Appen fortsätter försöka av sig själv, och det finns ingen knapp för att ansluta igen. Under tiden visar den de senaste värdena och hur gamla de är.</dd></div>
-        <div><dt>FTW är upptaget</dt><dd>Högst fyra telefoner eller webbläsare kan visa samma hem samtidigt. Stäng FTW på en annan enhet och försök igen.</dd></div>
+        <div><dt>Når inte din box</dt><dd>Boxen är avstängd eller saknar internet, eller så har telefonen ingen anslutning. Appen fortsätter försöka på egen hand och visar de senaste värdena och hur gamla de är. Kontrollera att boxen har ström och internet. Står det <strong>Inget från din box än</strong>, välj <strong>Försök igen</strong>. Hjälper det inte, välj <strong>Släpper boxen inte in telefonen?</strong> och parkoppla igen.</dd></div>
+        <div><dt>Din box startar</dt><dd>Boxen startar om efter en uppdatering. Det tar några minuter. Appen ansluter igen på egen hand.</dd></div>
+        <div><dt>FTW är upptaget</dt><dd>Hemmet betjänar redan så många telefoner och webbläsare det kan. Stäng FTW på en av dem och försök igen.</dd></div>
         <div><dt>Ett värde med en tid eller ålder bredvid</dt><dd>Varje värde visar hur gammalt det är. Grå värden med tid kommer från telefonen medan appen ansluter igen.</dd></div>
         <div><dt>Öppna FTW för att se priser</dt><dd>Priswidgetarna visar det appen senast läste från boxen. Öppna appen när den når boxen, så kommer widgetarna i kapp.</dd></div>
-        <div><dt>Åtkomsten är avslutad</dt><dd>Den som äger boxen har dragit in telefonens åtkomst. Be om en ny parkopplingskod.</dd></div>
+        <div><dt>Åtkomsten är avslutad</dt><dd>Den som äger boxen har dragit in telefonens åtkomst. Be om en ny parkopplingskod, eller välj <strong>Släpper boxen inte in telefonen?</strong> om du äger boxen.</dd></div>
+        <div><dt>Telefonen hittade ingen passkey för FTW</dt><dd>Telefonen har tappat sin nyckel. Öppna <strong>Settings → FTW app</strong> på boxens sida, välj <strong>Show pairing code</strong> och parkoppla igen. Behåll den passkey som skapas.</dd></div>
       </dl>
+
+      <h2>Hantera telefonen och boxen</h2>
+      <ul>
+        <li><strong>Ta bort parkopplingen:</strong> i appen, <strong>Inställningar → Den här telefonen → Ta bort den här telefonen</strong>.</li>
+        <li><strong>Stoppa FTW Clouds läsbara kopia:</strong> stäng av FTW Cloud i appen på ägarens telefon (<strong>Om FTW → FTW Cloud</strong>) eller på boxen (<strong>Turn FTW Cloud off</strong>). <a href="/sv/privacy">Integritet</a> säger vad som sparas.</li>
+        <li><strong>Uppdatera boxen:</strong> öppna <strong>Inställningar</strong> i appen, sedan <strong>FTW på boxen</strong>, läs vad som är nytt och välj <strong>Uppdatera FTW</strong>. Inget uppdateras av sig självt.</li>
+      </ul>
 
       <h2>Få hjälp</h2>
       <ul>
-        <li>Rapportera fel, önska funktioner eller fråga andra användare i <a href="https://discord.gg/25xcBzQaux">FTW:s Discord</a>. Skriv vilken iPhone och vilken iOS-version du har.</li>
-        <li>Vill du prova nya versioner innan de kommer till App Store? Fråga i <a href="https://discord.gg/25xcBzQaux">FTW:s Discord</a> om att gå med i appens beta.</li>
+        <li>Rapportera fel, önska funktioner eller fråga andra användare i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a>. Skriv vilken iPhone och vilken iOS-version du har.</li>
+        <li>Vill du prova nya versioner innan de kommer till App Store? Fråga i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a> om att gå med i appens beta.</li>
         <li>Mejla Sourceful på <a href="mailto:support@sourceful.energy">support@sourceful.energy</a>.</li>
       </ul>
-      <p>Hjälp från användare och utvecklare ges när de kan, som <a href="https://github.com/srcfl/ftw/blob/master/SUPPORT.md">FTW:s supportpolicy</a> beskriver. Lägg aldrig ut en parkopplingskod, en bild av parkopplings-QR:en eller en nyckel i en öppen kanal.</p>
+      <p>Andra användare och de som bygger FTW hjälper till när de kan. <a href="https://github.com/srcfl/ftw/blob/master/SUPPORT.md">FTW:s supportpolicy</a> säger vad du kan vänta dig. Lägg aldrig ut en parkopplingskod, en bild av parkopplings-QR:en eller en nyckel i en öppen kanal.</p>
 
       <h2>Vem som gör appen</h2>
-      <p>Sourceful Labs AB (org.nr 559382-0458), Kalmar. <a href="https://www.sourceful.energy/contact">Kontakta Sourceful</a>.</p>
+      <p>Sourceful Labs AB (org.nr 559382-0458), Kalmar, Sverige. <a href="https://www.sourceful.energy/contact">Kontakta Sourceful</a>.</p>
       <p>Läs hur appen hanterar dina data under <a href="/sv/privacy">Integritet</a>.</p>
     </div>
   </main>
