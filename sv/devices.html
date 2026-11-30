@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fungerar med | FTW</title>
+  <meta name="description" content="Alla växelriktare, batterier, laddboxar, bilar, värmepumpar och elmätare som FTW fungerar med, per märke och modell: vad FTW styr, vad den läser och vad som är bekräftat på riktig hårdvara.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://ftw.energy/sv/devices">
+  <link rel="alternate" hreflang="en" href="https://ftw.energy/devices">
+  <link rel="alternate" hreflang="sv" href="https://ftw.energy/sv/devices">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sourceful.css?v=devices-1">
+</head>
+<body>
+  <a class="skip-link" href="#content">Hoppa till innehållet</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="FTW start"><img src="/brand/svg/ftw-mark.svg" alt="FTW" class="brand-mark" width="56" height="30"></a>
+      <nav class="nav-links" aria-label="Huvudmeny">
+        <a href="/sv/start">Kom igång</a>
+        <a href="/sv/devices" aria-current="page">Fungerar med</a>
+        <a href="/devices" hreflang="en" lang="en">English</a>
+        <a class="nav-cta" href="https://app.ftw.energy/">Prova demon <span aria-hidden="true">↗</span></a>
+      </nav>
+      <details class="mobile-nav"><summary>Meny</summary><nav aria-label="Mobilmeny">
+        <a href="/">FTW</a>
+        <a href="/sv/start">Kom igång</a>
+        <a href="/sv/devices" aria-current="page">Fungerar med</a>
+        <a href="/devices" hreflang="en" lang="en">English</a>
+      </nav></details>
+    </div>
+  </header>
+
+  <main id="content" class="doc devices"><div class="wrap">
+    <p class="section-kicker">FTW · Utrustning</p>
+    <h1>Fungerar med din utrustning</h1>
+    <p class="doc-lede">FTW läser och styr växelriktare, batterier, laddboxar, bilar, värmepumpar och elmätare, de flesta på ditt eget nätverk. Blanda märken och årsmodeller: en plan styr dem tillsammans.</p>
+
+    <h2 id="easy">Tre steg</h2>
+    <ol class="steps">
+      <li><strong>Installera FTW.</strong> En knapp i Home Assistant, eller en rad på en Linux-dator.</li>
+      <li><strong>Låt den hitta dina enheter.</strong> Installationsguiden letar på ditt nätverk och testar varje enhet. Behöver en enhet något påslaget, som Modbus TCP, säger guiden det.</li>
+      <li><strong>Skanna, så kör den.</strong> Skanna parkopplingskoden med FTW-appen. Planen är på från start.</li>
+    </ol>
+    <p class="note"><a href="/sv/start">Alla steg på en sida →</a></p>
+
+    <h2 id="list">Märken och modeller</h2>
+    <p><strong>Styr</strong>: FTW styr den som en del av planen. <strong>Läser</strong>: FTW läser av den och planerar efter den. <strong>✓ Bekräftad på hårdvara</strong>: någon kör den med FTW och har bekräftat styrningen. <span data-catalog>6 av 91</span> drivrutiner är bekräftade hittills; för resten väntar styrningen på en rapport från någon som kör den. Berätta i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a> hur din fungerar.</p>
+    <p class="find"><label for="find">Hitta ditt märke eller din modell</label><input id="find" type="search" autocomplete="off" placeholder="Sungrow, Easee, P1 …"><span class="find-none" hidden>Inget här med det namnet. Fråga i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a>.</span></p>
+
+    <!-- devices:list -->
+    <section class="kind" id="energy">
+      <h2>Växelriktare och batterier <span class="count">26 tillverkare</span></h2>
+      
+      <ul class="makers">
+        <li data-find="alphaess smile series g2 series"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-alphaess">AlphaESS</a><span class="state reads">Läser</span><span class="families">Smile Series, G2 Series</span></li>
+        <li data-find="atmoce mc100-t three-phase m-combiner mc100 m-combiner mg100 m-gateway"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-atmoce">ATMOCE</a><span class="state controls">Styr</span><span class="families">MC100-T Three-Phase M-Combiner, MC100 M-Combiner, MG100 M-Gateway</span></li>
+        <li data-find="deye sun-xk-sg0xlp3 / hp3 hybrid sun single-phase hybrid (lv) sun three-phase hybrid sun three-phase hv hybrid sun string (grid-tie)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-deye-svk">Deye</a><span class="state controls">Styr</span><span class="families">SUN-xK-SG0xLP3 / HP3 hybrid, SUN Single-Phase Hybrid (LV), SUN Three-Phase Hybrid, SUN Three-Phase HV Hybrid, SUN String (Grid-Tie)</span></li>
+        <li data-find="ferroamp energyhub"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-ferroamp">Ferroamp</a><span class="state controls">Styr</span><span class="state verified">✓ Bekräftad på hårdvara</span><span class="families">EnergyHub</span></li>
+        <li data-find="fox ess 1k5 (three-phase hybrid) h3-smart"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-foxess_h3_smart">Fox ESS</a><span class="state controls">Styr</span><span class="state verified">✓ Bekräftad på hårdvara</span><span class="families">1K5 (Three-Phase Hybrid), H3-Smart</span></li>
+        <li data-find="fronius primo gen24 symo gen24 fronius verto fronius tauro fronius symo (classic) fronius primo (classic) solar api (all models)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-fronius">Fronius</a><span class="state reads">Läser</span><span class="families">Primo GEN24, Symo GEN24, Fronius Verto, Fronius Tauro, Fronius Symo (Classic), Fronius Primo (Classic) och 1 till</span></li>
+        <li data-find="goodwe "><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-goodwe">GoodWe</a><span class="state reads">Läser</span><span class="setup">Kräver en brygga</span></li>
+        <li data-find="growatt sph series (single-phase hybrid) sph-tl3 series (three-phase hybrid) min series (single-phase string) mic series (micro) mod series (three-phase string) max series (three-phase commercial)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-growatt">Growatt</a><span class="state reads">Läser</span><span class="families">SPH Series (Single-Phase Hybrid), SPH-TL3 Series (Three-Phase Hybrid), MIN Series (Single-Phase String), MIC Series (Micro), MOD Series (Three-Phase String), MAX Series (Three-Phase Commercial)</span></li>
+        <li data-find="hoymiles hm series hms series (wifi) hmt series (three-phase) hms series hmt series"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-opendtu">Hoymiles</a><span class="state reads">Läser</span><span class="families">HM Series, HMS Series (WiFi), HMT Series (Three-Phase), HMS Series, HMT Series</span><span class="setup">Kräver en brygga</span></li>
+        <li data-find="huawei sun2000 (single-phase) sun2000 (three-phase residential) sun2000 (three-phase commercial) luna2000 (battery) smartlogger"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-huawei">Huawei</a><span class="state reads">Läser</span><span class="families">SUN2000 (Single-Phase), SUN2000 (Three-Phase Residential), SUN2000 (Three-Phase Commercial), LUNA2000 (Battery), SmartLogger</span></li>
+        <li data-find="konja mg series"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-konja-261-svk">Konja</a><span class="state controls">Styr</span><span class="families">MG series</span></li>
+        <li data-find="kostal plenticore plus plenticore bi piko mp plus piko iq"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-kostal">Kostal</a><span class="state reads">Läser</span><span class="families">Plenticore Plus, Plenticore BI, PIKO MP Plus, PIKO IQ</span></li>
+        <li data-find="kstar kse (hybrid) blue-s series"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-kstar">KSTAR</a><span class="state reads">Läser</span><span class="families">KSE (Hybrid), BluE-S Series</span></li>
+        <li data-find="pixii powershaper pixii powershaper (pv + meter)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-pixii">Pixii</a><span class="state controls">Styr</span><span class="families">PowerShaper, Pixii PowerShaper (PV + meter)</span></li>
+        <li data-find="saj emanager c1 pro h2 (three-phase hybrid) hs2 (single-phase hybrid) as2 (three-phase string)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-saj-emanager">SAJ</a><span class="state reads">Läser</span><span class="families">eManager C1 Pro, H2 (Three-Phase Hybrid), HS2 (Single-Phase Hybrid), AS2 (Three-Phase String)</span><span class="setup">Slå på det i enhetens webbsida</span></li>
+        <li data-find="sigenergy sigenstor ec single-phase (3-12kw) sigen hybrid single-phase (3-6kw) sigen hybrid three-phase (5-30kw) sigenstor ec three-phase (5-30kw)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-sigenergy">Sigenergy</a><span class="state controls">Styr</span><span class="families">SigenStor EC Single-Phase (3-12kW), Sigen Hybrid Single-Phase (3-6kW), Sigen Hybrid Three-Phase (5-30kW), SigenStor EC Three-Phase (5-30kW)</span></li>
+        <li data-find="sma sunny tripower x sunny tripower sunny tripower core1 sunny tripower core2 sunny boy sunny island sma home manager 2.0 sma pv inverter (non-hybrid)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-sma">SMA</a><span class="state controls">Styr</span><span class="state verified">✓ Bekräftad på hårdvara</span><span class="families">Sunny Tripower X, Sunny Tripower, Sunny Tripower CORE1, Sunny Tripower CORE2, Sunny Boy, Sunny Island och 2 till</span><span class="setup">Installatören slår på det</span></li>
+        <li data-find="sofar solar hyd series (three-phase hybrid) me series (single-phase hybrid) hyd-es (single-phase hybrid)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-sofar">Sofar Solar</a><span class="state reads">Läser</span><span class="families">HYD Series (Three-Phase Hybrid), ME Series (Single-Phase Hybrid), HYD-ES (Single-Phase Hybrid)</span></li>
+        <li data-find="solaredge se series (single-phase) se series (three-phase) storedge solaredge home solaredge legacy (k-series with display) solaredge inverter (pv only)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-solaredge">SolarEdge</a><span class="state controls">Styr</span><span class="families">SE Series (Single-Phase), SE Series (Three-Phase), StorEdge, SolarEdge Home, SolarEdge legacy (K-series with display), SolarEdge inverter (PV only)</span></li>
+        <li data-find="solax x1 hybrid g4 x3 hybrid g4 x3 hybrid g4 pro x3 mic/pro g2 (string)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-solax">SolaX</a><span class="state reads">Läser</span><span class="families">X1 Hybrid G4, X3 Hybrid G4, X3 Hybrid G4 PRO, X3 MIC/PRO G2 (String)</span></li>
+        <li data-find="solinteg mht gen1 three-phase 2-mppt (4-20kw) mht gen1 three-phase 4-mppt (25-50kw) mhs gen1 single-phase m2ht gen2 three-phase (25-50kw) m2hs gen2 single-phase"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-solinteg">Solinteg</a><span class="state controls">Styr</span><span class="families">MHT Gen1 Three-Phase 2-MPPT (4-20kW), MHT Gen1 Three-Phase 4-MPPT (25-50kW), MHS Gen1 Single-Phase, M2HT Gen2 Three-Phase (25-50kW), M2HS Gen2 Single-Phase</span></li>
+        <li data-find="solis s6-gc3p 50-125k s6-eh3p (three-phase hybrid) s6-eh1p (single-phase hybrid) s5-gr3p (three-phase string) s6-gr3p (three-phase string) solis c&amp;i (commercial) solis string inverter"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-50-125k-svk-ac-slew">Solis</a><span class="state controls">Styr</span><span class="families">S6-GC3P 50-125K, S6-EH3P (Three-Phase Hybrid), S6-EH1P (Single-Phase Hybrid), S5-GR3P (Three-Phase String), S6-GR3P (Three-Phase String), Solis C&amp;I (Commercial) och 1 till</span></li>
+        <li data-find="sonnen sonnenbatterie"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-sonnen">sonnen</a><span class="state reads">Läser</span><span class="families">sonnenBatterie</span><span class="setup">Slå på det i enhetens webbsida</span></li>
+        <li data-find="sungrow sh-rt (three-phase hybrid) sh-rs (single-phase hybrid) sh-t (three-phase hybrid high-power) sg-rt (three-phase string) sg-cx (three-phase commercial)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-sungrow">Sungrow</a><span class="state controls">Styr</span><span class="state verified">✓ Bekräftad på hårdvara</span><span class="families">SH-RT (Three-Phase Hybrid), SH-RS (Single-Phase Hybrid), SH-T (Three-Phase Hybrid High-Power), SG-RT (Three-Phase String), SG-CX (Three-Phase Commercial)</span></li>
+        <li data-find="varta pulse neo element link"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-varta">VARTA</a><span class="state reads">Läser</span><span class="families">pulse neo, element, link</span></li>
+        <li data-find="victron energy gx devices multiplus-ii quattro-ii smartsolar mppt smartshunt"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-victron">Victron Energy</a><span class="state reads">Läser</span><span class="families">GX Devices, MultiPlus-II, Quattro-II, SmartSolar MPPT, SmartShunt</span></li>
+      </ul>
+    </section>
+    <section class="kind" id="chargers">
+      <h2>Laddboxar <span class="count">16 tillverkare</span></h2>
+      <p class="note">Alla laddboxar som talar OCPP 1.6J eller 2.0.1 ansluter också direkt till FTW, utan drivrutin.</p>
+      <ul class="makers">
+        <li data-find="abb terra ac"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-abb_terra">ABB</a><span class="state controls">Styr</span><span class="families">Terra AC</span><span class="setup">Slå på det i tillverkarens app</span></li>
+        <li data-find="alfen eve series (ng9xx)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-alfen">Alfen</a><span class="state controls">Styr</span><span class="families">Eve Series (NG9xx)</span><span class="setup">Installatören slår på det</span></li>
+        <li data-find="ambibox v2x charger ambibox v2x"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-ambibox">Ambibox</a><span class="state controls">Styr</span><span class="families">V2X Charger, Ambibox V2X</span></li>
+        <li data-find="ctek ctek chargestorm (api v1) ctek chargestorm (modbus + mqtt) ctek chargestorm (api v2)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-ctek">CTEK</a><span class="state controls">Styr</span><span class="families">CTEK Chargestorm (API v1), CTEK Chargestorm (Modbus + MQTT), CTEK Chargestorm (API v2)</span><span class="setup">Slå på det i enhetens webbsida</span></li>
+        <li data-find="easee easee cloud"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-easee_cloud">Easee</a><span class="state controls">Styr</span><span class="state verified">✓ Bekräftad på hårdvara</span><span class="families">Easee Cloud</span><span class="setup">Via tillverkarens moln · kräver ditt konto hos tillverkaren</span></li>
+        <li data-find="etrel inch"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-etrel">Etrel</a><span class="state controls">Styr</span><span class="families">INCH</span><span class="setup">Slå på det i enhetens webbsida</span></li>
+        <li data-find="ferroamp dc2 v2x"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-ferroamp_dc2_v2x">Ferroamp</a><span class="state controls">Styr</span><span class="families">DC2 V2X</span></li>
+        <li data-find="go-e go-e charger (modbus tcp) go-e charger (http api v2)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-goe">go-e</a><span class="state controls">Styr</span><span class="families">go-e Charger (Modbus TCP), go-e Charger (HTTP API v2)</span><span class="setup">Slå på det i tillverkarens app</span></li>
+        <li data-find="hardybarth ecb1 and salia controllers"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-hardybarth">HardyBarth</a><span class="state controls">Styr</span><span class="families">eCB1 and Salia controllers</span><span class="setup">Slå på det i enhetens webbsida</span></li>
+        <li data-find="keba kecontact p30"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-keba">KEBA</a><span class="state controls">Styr</span><span class="families">KeContact P30</span><span class="setup">Installatören slår på det</span></li>
+        <li data-find="mennekes amtron / amedio with ecu charge controller amtron with hcc3 controller"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-mennekes">Mennekes</a><span class="state controls">Styr</span><span class="families">AMTRON / AMEDIO with ECU charge controller, AMTRON with HCC3 controller</span><span class="setup">Slå på det i enhetens webbsida</span></li>
+        <li data-find="openevse openevse wifi"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-openevse">OpenEVSE</a><span class="state controls">Styr</span><span class="families">OpenEVSE WiFi</span></li>
+        <li data-find="schrack i-charge cion"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-schrack_ev">Schrack</a><span class="state controls">Styr</span><span class="families">i-CHARGE CION</span><span class="setup">Kräver en brygga · installatören slår på det</span></li>
+        <li data-find="tesla tesla wall connector"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-tesla_wall_connector">Tesla</a><span class="state reads">Läser</span><span class="families">Tesla Wall Connector</span></li>
+        <li data-find="wallbox commander/pulsar"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-wallbox">Wallbox</a><span class="state reads">Läser</span><span class="families">Commander/Pulsar</span></li>
+        <li data-find="zaptec zaptec cloud"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-zaptec_cloud">Zaptec</a><span class="state controls">Styr</span><span class="families">Zaptec Cloud</span><span class="setup">Via tillverkarens moln · kräver ditt konto hos tillverkaren</span></li>
+      </ul>
+    </section>
+    <section class="kind" id="cars">
+      <h2>Bilar <span class="count">3 tillverkare</span></h2>
+      <p class="note">En bil utan uppkoppling fungerar också: FTW antar dess nivå när den kopplas in, och du kan ställa den i appen.</p>
+      <ul class="makers">
+        <li data-find="valfri bil via home assistant vehicle (home assistant mqtt)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-home_assistant_vehicle">Valfri bil via Home Assistant</a><span class="state reads">Läser</span><span class="families">Vehicle (Home Assistant MQTT)</span><span class="setup">Kräver en brygga</span></li>
+        <li data-find="tesla tesla vehicle (fleet api) tesla vehicle (ble proxy) tesla vehicle (teslamate)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-tesla_cloud">Tesla</a><span class="state controls">Styr</span><span class="families">Tesla Vehicle (Fleet API), Tesla Vehicle (BLE Proxy), Tesla Vehicle (TeslaMate)</span><span class="setup">Kräver ditt konto hos tillverkaren · kräver en brygga</span></li>
+        <li data-find="volkswagen group vag vehicle (eu data act)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-vag_vehicle">Volkswagen Group</a><span class="state reads">Läser</span><span class="families">VAG Vehicle (EU Data Act)</span><span class="setup">Via tillverkarens moln · kräver ditt konto hos tillverkaren</span></li>
+      </ul>
+    </section>
+    <section class="kind" id="heat">
+      <h2>Värmepumpar <span class="count">3 tillverkare</span></h2>
+      <p class="note">FTW använder värmepumpens värden för att planera hemmet. Komforten sköter värmepumpen själv.</p>
+      <ul class="makers">
+        <li data-find="myuplink myuplink heat pump (telemetry)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-myuplink">myUplink</a><span class="state reads">Läser</span><span class="families">MyUplink Heat Pump (telemetry)</span><span class="setup">Via tillverkarens moln · kräver ditt konto hos tillverkaren</span></li>
+        <li data-find="nibe nibe rest api s-series"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-nibe_local">NIBE</a><span class="state controls">Styr</span><span class="families">NIBE REST API S-series</span><span class="setup">Slå på det i enhetens skärm</span></li>
+        <li data-find="panasonic panasonic aquarea (heishamon)"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-heishamon">Panasonic</a><span class="state controls">Styr</span><span class="families">Panasonic Aquarea (Heishamon)</span><span class="setup">Kräver en brygga</span></li>
+      </ul>
+    </section>
+    <section class="kind" id="meters">
+      <h2>Elmätare <span class="count">29 tillverkare</span></h2>
+      <p class="note">FTW behöver en mätare där hemmet möter elnätet. En P1- eller HAN-läsare på elbolagets mätare fungerar, och så gör växelriktarens egen mätare.</p>
+      <ul class="makers">
+        <li data-find="abb b series / m4m"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-abb_meter">ABB</a><span class="state reads">Läser</span><span class="families">B Series / M4M</span></li>
+        <li data-find="accuenergy acuvim ii"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-acuvim">Accuenergy</a><span class="state reads">Läser</span><span class="families">Acuvim II</span></li>
+        <li data-find="acrel dtsd series"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-acrel">Acrel</a><span class="state reads">Läser</span><span class="families">DTSD Series</span></li>
+        <li data-find="aidon rj45 han/nve ma series han rj11 p1/dsmr am550 ma series dlms (at) omnia omnipower han e350 e360 e450 g5 s/t211 p1 t210-d/s210 dlms s34u18 dsmr v2.2 dsmr v4.x dsmr v5.0 belgian e-mucs/smr5 austrian smart meter"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-p1_hdlc">Aidon</a><span class="state reads">Läser</span><span class="families">RJ45 HAN/NVE, MA Series HAN, RJ11 P1/DSMR, AM550, MA Series DLMS (AT), Omnia och 13 till</span></li>
+        <li data-find="österrikiska elmätare belgian e-mucs/smr5 austrian smart meter rj11 p1/dsmr rj45 han/nve am550 ma series han ma series dlms (at) omnia omnipower han e350 e360 e450 g5 s/t211 p1 t210-d/s210 dlms s34u18 dsmr v2.2 dsmr v4.x dsmr v5.0"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-p1_encrypted">Österrikiska elmätare</a><span class="state reads">Läser</span><span class="families">Belgian e-MUCS/SMR5, Austrian Smart Meter, RJ11 P1/DSMR, RJ45 HAN/NVE, AM550, MA Series HAN och 13 till</span></li>
+        <li data-find="belgiska elmätare belgian e-mucs/smr5 austrian smart meter rj11 p1/dsmr rj45 han/nve am550 ma series han ma series dlms (at) omnia omnipower han e350 e360 e450 g5 s/t211 p1 t210-d/s210 dlms s34u18 dsmr v2.2 dsmr v4.x dsmr v5.0"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-p1_encrypted">Belgiska elmätare</a><span class="state reads">Läser</span><span class="families">Belgian e-MUCS/SMR5, Austrian Smart Meter, RJ11 P1/DSMR, RJ45 HAN/NVE, AM550, MA Series HAN och 13 till</span></li>
+        <li data-find="carlo gavazzi em series"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-carlo_gavazzi">Carlo Gavazzi</a><span class="state reads">Läser</span><span class="families">EM Series</span></li>
+        <li data-find="chint dsu series"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-chint">Chint</a><span class="state reads">Läser</span><span class="families">DSU Series</span></li>
+        <li data-find="circutor cem / cvm"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-circutor">Circutor</a><span class="state reads">Läser</span><span class="families">CEM / CVM</span></li>
+        <li data-find="nederländska elmätare (p1) dsmr v2.2/v4/v5 rj11 p1/dsmr rj45 han/nve am550 ma series han ma series dlms (at) omnia omnipower han e350 e360 e450 g5 s/t211 p1 t210-d/s210 dlms s34u18 dsmr v2.2 dsmr v4.x dsmr v5.0 belgian e-mucs/smr5 austrian smart meter"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-p1_dsmr">Nederländska elmätare (P1)</a><span class="state reads">Läser</span><span class="families">DSMR v2.2/v4/v5, RJ11 P1/DSMR, RJ45 HAN/NVE, AM550, MA Series HAN, MA Series DLMS (AT) och 14 till</span></li>
+        <li data-find="eastron sdm630"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-sdm630">Eastron</a><span class="state reads">Läser</span><span class="families">SDM630</span></li>
+        <li data-find="esphome dsmr web_server v3 p1 reader"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-esphome_dsmr">ESPHome</a><span class="state reads">Läser</span><span class="families">DSMR web_server v3 P1 reader</span><span class="setup">Kräver en brygga</span></li>
+        <li data-find="fronius smart meter ts"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-fronius_smart_meter">Fronius</a><span class="state reads">Läser</span><span class="families">Smart Meter TS</span></li>
+        <li data-find="iskraemeco rj11 p1/dsmr rj45 han/nve am550 ma series han ma series dlms (at) omnia omnipower han e350 e360 e450 g5 s/t211 p1 t210-d/s210 dlms s34u18 dsmr v2.2 dsmr v4.x dsmr v5.0 belgian e-mucs/smr5 austrian smart meter"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-p1_meter">Iskraemeco</a><span class="state reads">Läser</span><span class="families">RJ11 P1/DSMR, RJ45 HAN/NVE, AM550, MA Series HAN, MA Series DLMS (AT), Omnia och 13 till</span></li>
+        <li data-find="janitza umg series"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-janitza">Janitza</a><span class="state reads">Läser</span><span class="families">UMG Series</span></li>
+        <li data-find="kaifa rj45 han/nve ma series han rj11 p1/dsmr am550 ma series dlms (at) omnia omnipower han e350 e360 e450 g5 s/t211 p1 t210-d/s210 dlms s34u18 dsmr v2.2 dsmr v4.x dsmr v5.0 belgian e-mucs/smr5 austrian smart meter"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-p1_hdlc">Kaifa</a><span class="state reads">Läser</span><span class="families">RJ45 HAN/NVE, MA Series HAN, RJ11 P1/DSMR, AM550, MA Series DLMS (AT), Omnia och 13 till</span></li>
+        <li data-find="kamstrup rj11 p1/dsmr rj45 han/nve am550 ma series han ma series dlms (at) omnia omnipower han e350 e360 e450 g5 s/t211 p1 t210-d/s210 dlms s34u18 dsmr v2.2 dsmr v4.x dsmr v5.0 belgian e-mucs/smr5 austrian smart meter"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-p1_meter">Kamstrup</a><span class="state reads">Läser</span><span class="families">RJ11 P1/DSMR, RJ45 HAN/NVE, AM550, MA Series HAN, MA Series DLMS (AT), Omnia och 13 till</span></li>
+        <li data-find="landis+gyr rj11 p1/dsmr rj45 han/nve am550 ma series han ma series dlms (at) omnia omnipower han e350 e360 e450 g5 s/t211 p1 t210-d/s210 dlms s34u18 dsmr v2.2 dsmr v4.x dsmr v5.0 belgian e-mucs/smr5 austrian smart meter"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-p1_meter">Landis+Gyr</a><span class="state reads">Läser</span><span class="families">RJ11 P1/DSMR, RJ45 HAN/NVE, AM550, MA Series HAN, MA Series DLMS (AT), Omnia och 13 till</span></li>
+        <li data-find="nes rj11 p1/dsmr rj45 han/nve am550 ma series han ma series dlms (at) omnia omnipower han e350 e360 e450 g5 s/t211 p1 t210-d/s210 dlms s34u18 dsmr v2.2 dsmr v4.x dsmr v5.0 belgian e-mucs/smr5 austrian smart meter"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-p1_meter">NES</a><span class="state reads">Läser</span><span class="families">RJ11 P1/DSMR, RJ45 HAN/NVE, AM550, MA Series HAN, MA Series DLMS (AT), Omnia och 13 till</span></li>
+        <li data-find="remne technologies p1ib p1 interface bridge"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-remne_p1ib">Remne Technologies</a><span class="state reads">Läser</span><span class="families">P1IB P1 Interface Bridge</span><span class="setup">Kräver en brygga · slå på det i enhetens webbsida</span></li>
+        <li data-find="sagemcom rj11 p1/dsmr rj45 han/nve am550 ma series han ma series dlms (at) omnia omnipower han e350 e360 e450 g5 s/t211 p1 t210-d/s210 dlms s34u18 dsmr v2.2 dsmr v4.x dsmr v5.0 belgian e-mucs/smr5 austrian smart meter"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-p1_meter">Sagemcom</a><span class="state reads">Läser</span><span class="families">RJ11 P1/DSMR, RJ45 HAN/NVE, AM550, MA Series HAN, MA Series DLMS (AT), Omnia och 13 till</span></li>
+        <li data-find="sanxing rj11 p1/dsmr rj45 han/nve am550 ma series han ma series dlms (at) omnia omnipower han e350 e360 e450 g5 s/t211 p1 t210-d/s210 dlms s34u18 dsmr v2.2 dsmr v4.x dsmr v5.0 belgian e-mucs/smr5 austrian smart meter"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-p1_meter">Sanxing</a><span class="state reads">Läser</span><span class="families">RJ11 P1/DSMR, RJ45 HAN/NVE, AM550, MA Series HAN, MA Series DLMS (AT), Omnia och 13 till</span></li>
+        <li data-find="schneider electric iem3xxx/pm5xxx"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-schneider_meter">Schneider Electric</a><span class="state reads">Läser</span><span class="families">iEM3xxx/PM5xxx</span></li>
+        <li data-find="shelly pro 3em 3em gen3 pro em-50 em gen3 mini pm gen3 plus 1pm 1pm gen3 plus 2pm 2pm gen3 pro 4pm plus plug s plug s gen3"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-shelly">Shelly</a><span class="state reads">Läser</span><span class="families">Pro 3EM, 3EM Gen3, Pro EM-50, EM Gen3, Mini PM Gen3, Plus 1PM och 6 till</span></li>
+        <li data-find="siemens pac series"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-siemens_pac">Siemens</a><span class="state reads">Läser</span><span class="families">PAC Series</span></li>
+        <li data-find="socomec diris / countis"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-socomec">Socomec</a><span class="state reads">Läser</span><span class="families">Diris / countis</span></li>
+        <li data-find="sourceful zap sourceful zap"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-zap">Sourceful Zap</a><span class="state reads">Läser</span><span class="state verified">✓ Bekräftad på hårdvara</span><span class="families">Sourceful Zap</span></li>
+        <li data-find="tibber tibber pulse"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-tibber">Tibber</a><span class="state reads">Läser</span><span class="families">Tibber Pulse</span><span class="setup">Via tillverkarens moln · kräver ditt konto hos tillverkaren</span></li>
+        <li data-find="zuidwijk zuidwijk p1 reader ethernet"><a class="maker" href="https://srcfl.github.io/device-drivers/#driver-zuidwijk_p1">Zuidwijk</a><span class="state reads">Läser</span><span class="families">Zuidwijk P1 Reader Ethernet</span><span class="setup">Kräver en brygga</span></li>
+      </ul>
+    </section>
+    <!-- /devices:list -->
+
+    <h2 id="missing">Saknas din?</h2>
+    <p>Fråga i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a>: någon kanske redan kör den. Eller <a href="https://github.com/srcfl/device-drivers/blob/main/docs/WRITING-A-DRIVER.md" hreflang="en">skriv en drivrutin</a> (på engelska): drivrutiner är korta Lua-filer, och <a href="https://srcfl.github.io/device-drivers/" hreflang="en">enhetskatalogen</a> visar vad varje drivrutin läser, vad den styr och hur den har testats.</p>
+  </div></main>
+
+  <footer><div class="wrap footer-bottom"><span>© Sourceful Labs AB och FTW:s bidragsgivare</span><a href="https://www.sourceful.energy/">sourceful.energy <span aria-hidden="true">↗</span></a></div></footer>
+  <script src="/navigation.js?v=1" defer></script>
+  <script src="/devices/find.js?v=1" defer></script>
+</body>
+</html>

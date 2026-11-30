@@ -34,18 +34,28 @@ demo. Label simulated homes. These show the interface, not measured savings
 or a worker benchmark. Keep HTML dimensions in step with the image files.
 
 Current images come from the iPhone app's built-in demo on an iPhone 17 Pro
-simulator (iOS 26.5), at 600 px wide. `ftw-ios-plan`, `-car`, `-history` and
-`-price.webp` come from `srcfl/ftw-app` commit `95af454` with `-FTWDemo YES
--FTWTab plan|car|history|price`. `ftw-ios-now-ring.webp` is a frame of Now
-with the steady-flow ring from `srcfl/ftw-app#132`. All use simulated data.
+simulator (iOS 27.0), at 600 px wide, in English and dark. All five come from
+the app's commit `8d31ca7` (1.1) with `-FTWDemo YES -FTWTab
+now|plan|car|history|price -FTWHistorySpan today -AppleLanguages (en)`.
+`ftw-ios-now-ring.webp` is also the page's preview image. All use simulated
+data.
 
 Now on the home page is not a recording. `phone.mjs` draws it live in a
 drawn iPhone 17 Pro, in the app's points, with the app's ring rules ported to
-`ring.mjs` from `Flow.swift` and `FlowDiagram.swift` (`srcfl/ftw-app`
-`44efeac`). Its simulated home in `demo-home.mjs` is the savings example's
-plan at four moments of the day, and `tests/ring.test.mjs` holds both to the
-app's rules and the example. Label it as drawn and simulated. When the app's
-ring changes, port the change and its tests.
+`ring.mjs` from `Flow.swift` and `FlowDiagram.swift`. The layout, the strip
+and the pass under it follow the app at `8d31ca7` (`RingGeometry`,
+`PlanStripDrawing.swift`, `PlanPass.swift`). Its simulated home in
+`demo-home.mjs` is the savings example's plan at four moments of the day, and
+`tests/ring.test.mjs` holds both to the app's rules and the example. Label it
+as drawn and simulated. When the app's Now changes, port the change and its
+tests.
+
+The plan dial in the planner section is the app's clock (`PlanDial.swift`,
+`PlanDialFace.swift`): twelve hours a turn, the battery's band, a grey price
+ring, the sun with its orb and the car's dots. `dial.mjs` holds its numbers
+and words from the same example day, `home.js` draws it, and
+`tests/dial.test.mjs` holds it to the app's rules. Its words stand at 11 px
+or more, so its stage is the widest of the four.
 
 The home page uses the iPhone app's dark palette and its colour per kind of
 energy (`ftw-app`, `Theme.xcassets`), set in Satoshi with JetBrains Mono
@@ -99,6 +109,27 @@ the install line, the Home Assistant button and the MCP address on each page.
 `404.html` answers every unknown path with a 404. Without it, Cloudflare
 Pages would serve the home page with a 200. Every internal link must point at
 a page that exists; the test checks them.
+
+## Works with
+
+`/devices` and `/sv/devices` list every make FTW works with, by kind, with
+what FTW does with each (controls or reads) and whether control is confirmed
+on real hardware. The home page's section 03 shows the same makes as a wall,
+with three steps to start. `devices/make.mjs` draws all three from
+`devices/catalog.json`, a snapshot of the
+[device catalog](https://srcfl.github.io/device-drivers/drivers.json) that keeps
+only what the pages show. To take a new snapshot and redraw:
+
+```bash
+curl -fsSL https://srcfl.github.io/device-drivers/drivers.json -o /tmp/drivers.json
+node devices/make.mjs /tmp/drivers.json
+```
+
+Then set the `data-catalog` counts on every page to the snapshot's totals;
+`tests/devices.test.mjs` holds the pages to the snapshot and the counts to its
+totals. The script files the Zap as a meter, since Core uses it as the site
+meter only, and leaves out a driver that names no maker. Any charger that
+speaks OCPP 1.6J or 2.0.1 needs no driver; the pages say so.
 
 ## Installation copy
 

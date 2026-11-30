@@ -41,72 +41,82 @@
     <h2 id="need">Det här behöver du</h2>
     <ul>
       <li><strong>En dator hemma som alltid är på.</strong> Home Assistant OS, eller en 64-bitars Linux-dator med systemd: en Raspberry Pi 3 eller nyare, en minidator eller en gammal bärbar dator.</li>
-      <li><strong>Utrustning som FTW stöder</strong>, på hemmanätverket: växelriktare, batteri, laddbox eller elmätare. Sök efter din på märke i <a href="https://srcfl.github.io/device-drivers/" hreflang="en">enhetskatalogen</a> (på engelska). <!-- Läst ur katalogens siffror, byggd från device-drivers 77cfcda den 28 nov 2026. --><span data-catalog>6 av 91</span> drivrutiner är bekräftade på riktig hårdvara hittills.</li>
+      <li><strong>Utrustning som FTW stöder</strong>, på hemmanätverket: växelriktare, batteri, laddbox eller elmätare. Se <a href="/sv/devices">alla märken FTW fungerar med</a>, eller sök efter din i <a href="https://srcfl.github.io/device-drivers/" hreflang="en">enhetskatalogen</a> (på engelska). <!-- Läst ur katalogens siffror, byggd från device-drivers 77cfcda den 28 nov 2026. --><span data-catalog>6 av 91</span> drivrutiner är bekräftade på riktig hårdvara hittills, och några läser bara av en enhet. Osäker på din? Fråga i Discord innan du köper.</li>
     </ul>
-    <p class="note"><strong>FTW är i öppen beta.</strong> Det finns ingen stabil version än, och FTW ändras ofta. Berätta i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a> vad som fungerar och vad som går sönder.</p>
+    <p class="note"><strong>FTW är i öppen beta.</strong> Det finns ingen stabil version än, och nya betor kommer flera gånger i veckan. Home Assistant erbjuder dem under <strong>Inställningar → Uppdateringar</strong>; på Linux kör du <code>ftw update</code>. Berätta i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a> vad som fungerar och vad som går sönder.</p>
 
     <h2 id="ways">Fyra sätt att börja</h2>
 
     <section class="way" id="home-assistant" aria-labelledby="ha-title">
       <h3 id="ha-title"><span>1</span> Home Assistant</h3>
       <ol>
-        <li>Välj knappen. Den lägger till FTW i din Home Assistant.<br><a class="btn btn-primary" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsrcfl%2Fhome-assistant-addons">Lägg till i Home Assistant <span aria-hidden="true">↗</span></a></li>
+        <li>Tryck på knappen för att lägga till FTW:s arkiv i Home Assistant.<br><a class="btn btn-primary" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsrcfl%2Fhome-assistant-addons">Lägg till i Home Assistant <span aria-hidden="true">↗</span></a></li>
         <li>Installera <strong>FTW (beta)</strong>.</li>
-        <li>Välj <strong>Starta</strong> (Start).</li>
-        <li>Välj <strong>Öppna webbgränssnittet</strong> (Open Web UI). FTW öppnas inne i Home Assistant. Vill du ha FTW i sidofältet slår du på <strong>Visa i sidofältet</strong> (Show in sidebar).</li>
+        <li>Slå på <strong>Watchdog</strong> och välj sedan <strong>Starta</strong>.</li>
+        <li>Välj <strong>Öppna webbgränssnittet</strong>. FTW öppnas inne i Home Assistant, inloggat som du (en administratör). Vill du ha FTW i sidofältet slår du på <strong>Visa i sidofältet</strong>.</li>
       </ol>
-      <p class="note">Kräver Home Assistant OS. <a href="https://github.com/srcfl/ftw/blob/master/docs/home-assistant-app.md" hreflang="en">Steg för steg</a> (på engelska)</p>
+      <p class="note">Kräver Home Assistant OS. Home Assistant Container och Core har inga appar: använd i stället <a href="#linux">en Linux-dator</a>. Gör knappen ingenting? Öppna <strong>Inställningar → Appar → Installera app → ⋮ → Git-arkiv</strong> och lägg till <code>https://github.com/srcfl/home-assistant-addons</code>. <a href="https://github.com/srcfl/ftw/blob/master/docs/setup-guide/home-assistant-sv.md">Steg för steg</a></p>
     </section>
 
     <section class="way" id="linux" aria-labelledby="linux-title">
       <h3 id="linux-title"><span>2</span> En Linux-dator</h3>
-      <p>En 64-bitars Linux-dator med systemd: en Raspberry Pi 3 eller nyare med Raspberry Pi OS Lite (64-bit), en minidator eller en gammal bärbar dator.</p>
+      <p>En 64-bitars Linux-dator med systemd: en Raspberry Pi 3 eller nyare med Raspberry Pi OS Lite (64-bit), en minidator eller en gammal bärbar dator. Har du aldrig ställt in en Pi? <a href="https://github.com/srcfl/ftw/blob/master/docs/setup-guide/sv.md">Pi-guiden</a> visar varje steg med bilder.</p>
       <ol>
-        <li>Kör den här raden på datorn:
+        <li>Logga in på datorn, över SSH eller vid dess tangentbord, och kör den här raden. Frågar sudo efter ett lösenord, skriv ditt eget:
           <div class="cmd"><code id="install-line"><span>curl -fsSL</span> <span>https://ftw.energy/install.sh</span> <span>| bash -s --</span> <span>--fresh-host</span></code><button type="button" class="copy" data-copy="#install-line" hidden>Kopiera</button></div></li>
-        <li>Öppna adressen som raden skriver ut, till exempel <code>http://192.168.1.23:8080/setup</code>, i en webbläsare på samma nätverk.</li>
+        <li>Öppna en av adresserna som raden skriver ut, till exempel <code>http://192.168.1.23:8080/setup</code> eller <code>http://ftw.local:8080/setup</code>, i en webbläsare på samma nätverk. Skriver den ingen adress, leta upp datorn i routerns lista över enheter.</li>
       </ol>
-      <p class="note">Raden installerar den senaste versionen på en dator som inte har FTW. <a href="https://github.com/srcfl/ftw/blob/master/docs/install.md" hreflang="en">Steg för steg</a> (på engelska). Kör du redan FTW? <a href="https://github.com/srcfl/ftw/blob/master/docs/native-beta.md" hreflang="en">Byt eller uppdatera</a> (på engelska).</p>
+      <p class="note">Raden installerar den senaste versionen på en dator som inte har FTW. <strong>Stannar den med ett fel, stanna där.</strong> Prova inte ett annat sätt att installera. Leta upp felet i <a href="https://github.com/srcfl/ftw/blob/master/docs/setup-guide/update-sv.md#om-du-redan-har-fått-ett-fel">feltabellen</a> eller fråga i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a>. <a href="https://github.com/srcfl/ftw/blob/master/docs/setup-guide/install-sv.md">Steg för steg</a></p>
+      <p class="note">Har du kört FTW förut? <a href="https://github.com/srcfl/ftw/blob/master/docs/setup-guide/update-sv.md">Läs det här först</a>. Bara en FTW får styra ett hem. FTW 2.x och 3.x får inga fler uppdateringar. Att byta till nya FTW är en ny installation: gamla inställningar och historik följer inte med än.</p>
     </section>
 
     <section class="way" id="box" aria-labelledby="box-title">
-      <h3 id="box-title"><span>3</span> En färdig box</h3>
-      <p>En liten dator som är förberedd för FTW och klar att koppla in. Den säljs inte än. <a href="/#box" hreflang="en">Skriv upp dig på väntelistan</a> (på engelska), så mejlar vi när beställningarna öppnar.</p>
+      <h3 id="box-title"><span>3</span> En färdig box (säljs inte än)</h3>
+      <p>En liten dator som är förberedd för FTW och klar att koppla in. <a href="/#box" hreflang="en">Skriv upp dig på väntelistan</a> (på engelska), så mejlar vi när det går att beställa.</p>
     </section>
 
     <section class="way" id="assistant" aria-labelledby="assistant-title">
-      <h3 id="assistant-title"><span>4</span> Börja med en AI-assistent</h3>
-      <p>Claude eller ChatGPT kan sätta upp hemmet tillsammans med dig, när FTW väl körs på din dator.</p>
+      <h3 id="assistant-title"><span>4</span> Ställ in med en AI-assistent</h3>
+      <p>Claude eller ChatGPT kan ställa in hemmet tillsammans med dig, när FTW väl körs på din dator.</p>
       <ol>
         <li>Installera FTW först, med sätt <a href="#home-assistant">1</a> eller <a href="#linux">2</a>.</li>
-        <li>Gör klart installationsguiden och anslut sedan assistenten under <strong>Settings → Access</strong>. På en ny box från nästa beta kan du också välja <strong>Set up with ChatGPT or Claude instead</strong> på första sidan.</li>
+        <li>Gör klart installationsguiden och anslut sedan assistenten under <strong>Settings → Access</strong>. På en ny box kan du också välja <strong>Set up with ChatGPT or Claude instead</strong> på första sidan. Assistenter når hemmet genom FTW Cloud, så godkänn dess villkor där. Logga in med huslösenordet om boxen frågar.</li>
         <li>Lägg till FTW i assistenten med den här adressen:
           <div class="cmd"><code id="mcp-url">https://cloud.ftw.energy/mcp?profile=public</code><button type="button" class="copy" data-copy="#mcp-url" hidden>Kopiera</button></div>
           <ul>
-            <li><strong>Claude</strong>, på claude.ai eller i datorappen: öppna <strong>Customize → Connectors</strong>, välj <strong>+</strong> och sedan <strong>Add custom connector</strong>. Ge kopplingen ett namn, klistra in adressen och behåll den rekommenderade inloggningen, Claude's published identity. Med Team eller Enterprise lägger en ägare till den under <strong>Organization settings → Connectors</strong>, och sedan ansluter du.</li>
-            <li><strong>ChatGPT</strong>, på webben: FTW finns inte i ChatGPT:s katalog för plugin än; den väntar på OpenAI:s granskning. Till dess öppnar du <strong>Plugins</strong>, väljer <strong>+</strong> och sedan <strong>Add custom MCP server</strong>, och klistrar in adressen. I en Business-arbetsyta lägger en administratör till den. Med Pro kan ChatGPT läsa av hemmet men inte styra det eller sätta upp det. <a href="/sv/chatgpt">Mer om FTW för ChatGPT</a></li>
+            <li><strong>Claude</strong>, på claude.ai eller i datorappen: öppna <strong>Customize → Connectors</strong>, välj <strong>+</strong> och sedan <strong>Add custom connector</strong>. Ge den ett namn, klistra in adressen och behåll den rekommenderade inloggningen. Med Team eller Enterprise lägger en ägare först till den under <strong>Organization settings → Connectors</strong>.</li>
+            <li><strong>ChatGPT</strong>, på webben: FTW finns ännu inte i ChatGPT:s plugin-katalog; den väntar på OpenAI:s granskning. Till dess öppnar du <strong>Plugins</strong>, väljer <strong>+</strong> och sedan <strong>Add custom MCP server</strong>, och klistrar in adressen. I en Business-arbetsyta lägger en administratör till den. Med Pro kan ChatGPT läsa av hemmet men inte styra det eller sätta upp det. <a href="/sv/chatgpt">Mer om FTW för ChatGPT</a></li>
           </ul></li>
         <li>Assistenten öppnar en sida hos FTW Cloud med en kod. Skriv koden på boxen under <strong>Settings → Access</strong>, eller godkänn i FTW-appen.</li>
-        <li>Be assistenten att sätta upp ditt hem. Den läser bara det du tillåter. Styrning och installation är separata behörigheter, och boxen kontrollerar varje steg.</li>
+        <li>Be assistenten att sätta upp ditt hem. Den läser bara det du tillåter. Styrning och inställning är separata behörigheter, och boxen kontrollerar varje steg.</li>
       </ol>
-      <p class="note">Behöver du hjälp med själva installationen? Ge valfri assistent den här sidan, <code>https://ftw.energy/sv/start</code>, och be den hjälpa dig steg för steg. Grok, Cursor, Claude Code och Codex ansluts på samma sätt: <a href="/#ai" hreflang="en">se stegen</a> (på engelska). <a href="/sv/privacy#assistants">Så fungerar åtkomst och integritet</a></p>
+      <p class="note">Behöver du hjälp med själva installationen? Ge valfri assistent den här sidan, <code>https://ftw.energy/sv/start</code>, och be den hjälpa dig steg för steg. Grok, Cursor, Claude Code och Codex använder samma adress: <a href="/#ai" hreflang="en">se stegen</a> (på engelska). <a href="/sv/privacy#assistants">Så fungerar åtkomst och integritet</a></p>
     </section>
+
+    <h2 id="setup">Ställ in ditt hem</h2>
+    <p>Öppna adressen, välj <strong>Get started</strong> och svara på installationsguiden. Boxens egna sidor är på engelska; knapparna heter som här.</p>
+    <ul>
+      <li>Land, elområde och huvudsäkring (till exempel 16, 20 eller 25 A, som i ditt elnätsavtal).</li>
+      <li>Dina enheter. Guiden letar efter dem på nätverket och testar varje enhet. Hittar den ingenting, skriv enhetens adress. Svarar en enhet inte, kan guiden säga vad du ska slå på i den, till exempel <strong>Modbus TCP</strong> på en växelriktare. Åtgärda det, eller välj <strong>Add anyway</strong>.</li>
+      <li>Ett huslösenord. Andra enheter på ditt Wi-Fi behöver det för att ändra inställningar. I Home Assistant gör dess inloggning det, så guiden hoppar över steget.</li>
+    </ul>
+    <p>Välj sedan <strong>Start FTW</strong>. Ge FTW-datorn en fast adress i routern, så att dina enheter och appen fortsätter att hitta den. Behåll varje enhets egen app: med den tar du tillbaka styrningen.</p>
 
     <h2 id="phone">Lägg till telefonen</h2>
     <ul>
-      <li><strong>iPhone:</strong> FTW-appen, <a href="https://apps.apple.com/se/app/ftw-energy/id6822024949">FTW Energy i App Store</a>. Gratis, iOS 26 eller senare. Öppna <strong>Settings → FTW app</strong> på boxen, välj <strong>Show pairing code</strong> och skanna koden med appen. <a href="/sv/support">Support för appen</a></li>
+      <li><strong>iPhone:</strong> FTW-appen, <a href="https://apps.apple.com/se/app/ftw-energy/id6822024949">FTW Energy i App Store</a>. Gratis, iOS 26 eller senare. Öppna <strong>Settings → FTW app</strong> på boxen, välj <strong>Show pairing code</strong> och skanna koden med appen. Parkopplingen godkänner <a href="/sv/privacy">villkoren för FTW Cloud</a>: appen når boxen genom FTW Cloud. <a href="/sv/support">Support för appen</a></li>
       <li><strong>Android:</strong> en tidig testversion. Fråga efter den i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a>.</li>
-      <li><strong>Ingen FTW än?</strong> <a href="https://app.ftw.energy/">Prova demon</a>. Den visar ett simulerat hem, och det gör appen också tills du parkopplar den.</li>
+      <li><strong>Ingen FTW än?</strong> <a href="https://app.ftw.energy/">Prova demon</a>. Den visar ett simulerat hem. Appen har samma demo: välj <strong>Prova demon</strong> på dess första skärm.</li>
     </ul>
 
     <h2 id="help">Få hjälp</h2>
     <ul>
-      <li>Fråga andra ägare och dem som bygger FTW i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a>, eller i <a href="https://discord.gg/UK2ygPBu8N" hreflang="en">FTW:s Discord</a> på engelska.</li>
+      <li>Fråga andra ägare och dem som bygger FTW i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a>, eller i <a href="https://discord.gg/UK2ygPBu8N" hreflang="en">FTW:s Discord på engelska</a>.</li>
       <li>Mejla <a href="mailto:support@sourceful.energy">support@sourceful.energy</a>. Vi hjälper till så gott vi kan, enligt <a href="https://github.com/srcfl/ftw/blob/master/SUPPORT.md" hreflang="en">supportpolicyn</a> (på engelska).</li>
     </ul>
   </div></main>
 
-  <footer><div class="wrap footer-bottom"><span>© Sourceful Labs AB and FTW contributors</span><a href="https://www.sourceful.energy/">sourceful.energy <span aria-hidden="true">↗</span></a></div></footer>
+  <footer><div class="wrap footer-bottom"><span>© Sourceful Labs AB och FTW:s bidragsgivare</span><a href="https://www.sourceful.energy/">sourceful.energy <span aria-hidden="true">↗</span></a></div></footer>
   <script src="/navigation.js?v=1" defer></script>
   <script src="/copy.js?v=1" defer></script>
 </body>

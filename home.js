@@ -1,5 +1,6 @@
 import { hours, withoutPlan, withPlan } from '/savings-model.mjs';
 import { mountNow, mountFlow } from '/phone.mjs';
+import * as D from '/dial.mjs';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -92,14 +93,27 @@ if (chart) {
     tween = requestAnimationFrame(step);
   }
 
+  // A run of tall bars side by side carries one figure, on its highest bar, so no two
+  // figures touch.
+  const tagged = rows => rows.map((row, i) => {
+    const tall = r => r && r.grid >= 3;
+    if (!tall(row)) return false;
+    let a = i, b = i;
+    while (tall(rows[a - 1])) a--;
+    while (tall(rows[b + 1])) b++;
+    const top = rows.slice(a, b + 1).reduce((best, r, k) => (r.grid > rows[best].grid ? a + k : best), a);
+    return top === i;
+  });
+
   function show(mode) {
     const run = runs[mode];
+    const tags = tagged(run.rows);
     run.rows.forEach((row, i) => {
       const bought = Math.max(0, row.grid);
       const height = `${(bought / maxBuy) * 100}%`;
       columns[i].buy.style.setProperty('--h', height);
       columns[i].tag.style.setProperty('--h', height);
-      columns[i].tag.textContent = bought >= 3 ? `${bought.toFixed(0)} kWh` : '';
+      columns[i].tag.textContent = tags[i] ? `${bought.toFixed(0)} kWh` : '';
       carCells[i].style.setProperty('--c', 'var(--car)');
       carCells[i].style.setProperty('--o', row.car ? 0.35 + 0.65 * (row.car / 11) : 0);
       carCells[i].classList.toggle('off', !row.car);
@@ -136,69 +150,201 @@ if (glyphs) {
   glyphs.textContent = prices.map(price => '▁▂▃▄▅▆▇█'[Math.round(((price - low) / (high - low)) * 7)]).join('');
 }
 
-/* The plan dial: the example day, drawn the way the app draws it */
+/* The plan dial: the example day, drawn the way the app draws it (dial.mjs) */
 const dial = $('#dial');
 if (dial) {
   const ns = 'http://www.w3.org/2000/svg';
   // Colours and faces go through style, so the panel's custom properties apply in every browser.
-  const styled = new Set(['stroke', 'fill', 'font-family']);
-  const svg = (tag, attrs) => {
+  const styled = new Set(['stroke', 'fill', 'font-family', 'stop-color']);
+  const svg = (tag, attrs = {}, parent) => {
     const node = document.createElementNS(ns, tag);
     for (const [k, v] of Object.entries(attrs)) styled.has(k) ? node.style.setProperty(k, v) : node.setAttribute(k, v);
+    if (parent) parent.append(node);
     return node;
   };
-  const center = 120, rim = 104;
-  // Midnight at the bottom, noon at the top.
-  const angle = hour => ((hour / 24) * 360 + 180) * (Math.PI / 180);
-  const point = (hour, radius) => [center + radius * Math.sin(angle(hour)), center - radius * Math.cos(angle(hour))];
-  const prices = withPlan.rows.map(row => row.price);
-  const low = Math.min(...prices), high = Math.max(...prices);
-  const ticks = svg('g', {});
-  for (let q = 0; q < 96; q++) {
-    const i = Math.floor(q / 4);
-    const row = withPlan.rows[i];
-    const hour = (hours[i] + (q % 4) / 4) % 24;
-    const level = Math.round(((row.price - low) / (high - low)) * 7);
-    const [x1, y1] = point(hour, rim);
-    const [x2, y2] = point(hour, rim - 8 - level * 3.2);
-    const colour = row.battery > 0.05 ? 'var(--stores)' : row.battery < -0.05 ? 'var(--ink)' : 'var(--ink3)';
-    ticks.append(svg('line', { x1, y1, x2, y2, stroke: colour, 'stroke-width': 2.2, 'stroke-linecap': 'round', class: 'tick' }));
+  // Hannes's drawing, 420 units across, as in the app.
+  const C = 210;
+  const R = { label: 190, rim: 168, price: 160, band: 138, bandWidth: 16, car: 120, sun: 108, sunWidth: 3, face: 96, faceInner: 88, handFrom: 100, handTo: 160 };
+  const point = (a, r) => [C + r * Math.sin(a), C - r * Math.cos(a)];
+  const arc = (a, b, r) => {
+    const [x1, y1] = point(a, r), [x2, y2] = point(b, r);
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${b - a > Math.PI ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  };
+  // An annular sector, for a quarter's colour under a run's rounded stroke.
+  const sector = (a, b, r0, r1) => {
+    const [x1, y1] = point(a, r1), [x2, y2] = point(b, r1), [x3, y3] = point(b, r0), [x4, y4] = point(a, r0);
+    return `M ${x1} ${y1} A ${r1} ${r1} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${r0} ${r0} 0 0 0 ${x4} ${y4} Z`;
+  };
+  const along = i => D.span(i);
+  const css = getComputedStyle(dial);
+  const hex = name => css.getPropertyValue(name).trim();
+  const rgb = h => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  // A colour laid over another at a strength, as one solid colour, so quarters that touch
+  // show no seam.
+  const over = (top, under, a) => `rgb(${rgb(top).map((c, k) => Math.round(under[k] + (c - under[k]) * a)).join(',')})`;
+  const ground = rgb(hex('--ground'));
+  const lay = (base, a) => rgb(hex('--ink3')).map((c, k) => Math.round(base[k] + (c - base[k]) * a));
+  const plan = 0.75, sunPlan = 0.9;
+
+  const defs = svg('defs', {}, dial);
+  // A run's stroke, its round ends inside its time, as a mask over its quarters' colours.
+  let masks = 0;
+  const shaded = (runs, radius, width, colour, track) => {
+    const g = svg('g', {}, dial);
+    for (const run of runs) {
+      const [a0] = along(run.first), [, a1] = along(run.last);
+      const from = Math.max(a0, D.GAP), to = Math.min(a1, 2 * Math.PI - D.GAP);
+      const cap = width / 2 / radius, mid = (from + to) / 2;
+      const id = `dial-run-${masks++}`;
+      const mask = svg('mask', { id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 420, height: 420 }, defs);
+      svg('path', { d: arc(D.seam + Math.min(from + cap, mid), D.seam + Math.max(to - cap, mid + 0.0001), radius), fill: 'none', stroke: '#fff', 'stroke-width': width, 'stroke-linecap': 'round' }, mask);
+      const fill = svg('g', { mask: `url(#${id})` }, g);
+      // As the app's shade: each quarter's strength at its middle, running smoothly
+      // between them, in thin slices.
+      const top = hex(colour(D.quarters[run.first], run));
+      const quarter = D.span(0)[1];
+      const at = t => {
+        const k = Math.min(run.last, Math.max(run.first, t / quarter - 0.5));
+        const i = Math.floor(k), f = k - i;
+        const s0 = strength(D.quarters[i]), s1 = strength(D.quarters[Math.min(run.last, i + 1)]);
+        return (s0 + (s1 - s0) * f) * D.fade(t);
+      };
+      const slices = 6;
+      for (let n = run.first * slices; n < (run.last + 1) * slices; n++) {
+        const a = (n / slices) * quarter, b = ((n + 1) / slices) * quarter;
+        svg('path', { d: sector(D.seam + a - 0.003, D.seam + b + 0.003, radius - width, radius + width), fill: over(top, track, at((a + b) / 2)) }, fill);
+      }
+    }
+    return g;
+  };
+  let strength;
+
+  // The rim and the scale outside it, stopping either side of the seam.
+  svg('path', { d: arc(D.seam + D.RIM_GAP, D.seam + 2 * Math.PI - D.RIM_GAP, R.rim), fill: 'none', stroke: 'var(--ink)', 'stroke-opacity': 0.14, 'stroke-width': 1 }, dial);
+  for (const m of D.scale) {
+    const [x1, y1] = point(D.seam + m.along, m.hour ? 170 : 172), [x2, y2] = point(D.seam + m.along, m.hour ? 177 : 175);
+    svg('line', { x1, y1, x2, y2, stroke: 'var(--ink3)', 'stroke-opacity': m.hour ? 1 : 0.5, 'stroke-width': m.hour ? 2 : 1.2, 'stroke-linecap': 'round' }, dial);
   }
-  const arc = (from, to, radius) => {
-    const [x1, y1] = point(from, radius), [x2, y2] = point(to, radius);
-    const sweep = ((to - from + 24) % 24) / 24 * 360;
-    return `M ${x1} ${y1} A ${radius} ${radius} 0 ${sweep > 180 ? 1 : 0} 1 ${x2} ${y2}`;
+  // The hours where a clock has them, and the words at the seam.
+  const word = (text, a, r, size, fill, weight = 500) => {
+    const [x, y] = point(a, r);
+    return svg('text', { x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': size, 'font-weight': weight, 'font-family': 'var(--mono)', fill }, dial);
   };
-  // The example's sun runs from 07:00 to 17:00.
-  const sun = svg('path', { d: arc(7, 17, rim + 9), fill: 'none', stroke: 'var(--solar)', 'stroke-width': 2, 'stroke-dasharray': '2 5', 'stroke-linecap': 'round', opacity: 0.9 });
-  const carRun = svg('path', { d: arc(1, 5, 52), fill: 'none', stroke: 'var(--car)', 'stroke-width': 3, 'stroke-dasharray': '0.1 7', 'stroke-linecap': 'round' });
-  const [gx, gy] = point(7, 52);
-  const goal = svg('circle', { cx: gx, cy: gy, r: 4, fill: 'var(--car)' });
-  const hand = svg('g', { class: 'hand' });
-  hand.append(svg('line', { x1: center, y1: center - 40, x2: center, y2: center - rim - 4, stroke: 'var(--ink)', 'stroke-width': 1.5, 'stroke-linecap': 'round' }));
-  const time = svg('text', { x: center, y: center - 2, 'text-anchor': 'middle', fill: 'var(--ink)', 'font-size': 26, 'font-weight': 700, 'font-family': 'var(--sans)' });
-  // The price and what happens go on two short lines, so the text stays inside the ticks at 11 px or more.
-  const label = y => svg('text', { x: center, y, 'text-anchor': 'middle', fill: 'var(--ink3)', 'font-size': 12, 'font-family': 'var(--mono)', 'letter-spacing': '.02em' });
-  const price = label(center + 15), action = label(center + 28);
-  dial.append(ticks, sun, carRun, goal, hand, time, price, action);
+  for (const f of D.figures) word(f.text, f.angle, R.label, 16, 'var(--ink2)').textContent = f.text;
+  word(D.startWord.text, D.startWord.angle, R.label + 2, 15, 'var(--ink)', 700).textContent = D.startWord.text;
+  word(D.endWord.text, D.endWord.angle, R.label - 2, 13, 'var(--ink3)').textContent = D.endWord.text;
+  // "TOMORROW" round the rim beside tomorrow's sun, turned so it never stands on its head.
+  if (D.tomorrowWord) {
+    const letters = [...D.tomorrowWord.text], size = 12, a0 = D.tomorrowWord.angle;
+    const lower = a0 > Math.PI / 2 && a0 < 1.5 * Math.PI;
+    const pitch = ((size * 0.68) / R.label) * (lower ? -1 : 1);
+    letters.forEach((letter, k) => {
+      const a = a0 + (k - (letters.length - 1) / 2) * pitch;
+      const [x, y] = point(a, R.label);
+      const t = word(letter, a, R.label, size, 'var(--solar)', 500);
+      t.setAttribute('transform', `rotate(${((lower ? a + Math.PI : a) * 180) / Math.PI} ${x} ${y})`);
+      t.style.setProperty('fill-opacity', sunPlan);
+      t.textContent = letter;
+    });
+  }
 
-  // The hand steps a quarter hour every 250 ms, one turn in 24 seconds; the middle names the quarter under it.
-  let turned = 0;
-  const quarterAt = step => {
-    const q = step % 96;
-    const clock = q / 4;
-    const row = withPlan.rows[hours.indexOf(Math.floor(clock))];
-    const doing = row.car ? 'CAR CHARGES' : row.battery > 0.05 ? 'STORES' : row.battery < -0.05 ? 'GIVES' : 'WAITS';
-    hand.style.transform = `rotate(${180 + step * 3.75}deg)`;
-    time.textContent = `${String(Math.floor(clock)).padStart(2, '0')}:${String((q % 4) * 15).padStart(2, '0')}`;
-    price.textContent = `${(row.price / 100).toFixed(2)} KR`;
-    action.textContent = doing;
+  // The tracks the band and the sun run along, whole round the turn.
+  const bandTrack = lay(ground, 0.16), sunTrack = lay(ground, 0.2);
+  svg('path', { d: arc(D.seam + D.GAP, D.seam + 2 * Math.PI - D.GAP, R.band), fill: 'none', stroke: `rgb(${bandTrack})`, 'stroke-width': R.bandWidth }, dial);
+  svg('path', { d: arc(D.seam + D.GAP, D.seam + 2 * Math.PI - D.GAP, R.sun), fill: 'none', stroke: `rgb(${sunTrack})`, 'stroke-width': 1.5 }, dial);
+
+  // The price: a thin ring in three inks, a little short of each step so the steps read.
+  for (const run of D.priceRuns) {
+    const trim = (1.2 * Math.PI) / 180;
+    const a = Math.max(along(run.first)[0], D.RIM_GAP) + trim, b = Math.min(along(run.last)[1], 2 * Math.PI - D.RIM_GAP) - trim;
+    const mid = (a + b) / 2;
+    svg('path', { d: arc(D.seam + a, D.seam + Math.max(a + 0.0001, b), R.price), fill: 'none', stroke: 'var(--ink)', 'stroke-opacity': (D.priceInk[run.value] * D.fade(mid)).toFixed(3), 'stroke-width': 4, 'stroke-linecap': 'round' }, dial);
+  }
+  // The sun, brighter where the forecast expects more.
+  strength = q => sunPlan * (0.15 + 0.85 * D.sunReach(q));
+  shaded(D.sunRuns, R.sun, R.sunWidth, () => '--solar', sunTrack);
+  // The battery's runs: cyan where it charges, gold where it discharges, stronger with power.
+  strength = q => plan * (0.4 + 0.6 * D.reach(q));
+  shaded(D.batteryRuns, R.band, R.bandWidth, (q, run) => (run.value === 'stores' ? '--stores' : '--gives'), bandTrack);
+  // The car: a dot every other quarter while it charges, and its goal past the end.
+  for (const q of D.quarters) {
+    if (!q.car || q.i % 2) continue;
+    const [x, y] = point(D.angle(q.i), R.car);
+    svg('circle', { cx: x, cy: y, r: 2.6, fill: 'var(--car)', 'fill-opacity': plan * D.fade(D.span(q.i)[0]) }, dial);
+  }
+  for (const q of D.quarters.filter(q => q.carGoal)) {
+    const text = `${q.carGoal} %`;
+    const past = (text.length * 13 * 0.31 + 4) / R.car;
+    word(text, D.angle(q.i) + past, R.car, 13, 'var(--car)').textContent = text;
+  }
+
+  // What moves: the orb, the disc that hides its inner half, the finger's arc and the hand.
+  const halo = svg('radialGradient', { id: 'dial-orb' }, defs);
+  [[0, 0.95], [0.35, 0.5], [1, 0]].forEach(([offset, a]) => svg('stop', { offset, 'stop-color': 'var(--solar)', 'stop-opacity': a }, halo));
+  const orb = svg('g', {}, dial);
+  svg('circle', { r: 17, fill: 'url(#dial-orb)' }, orb);
+  svg('circle', { r: 4.6, fill: over(hex('--ink'), rgb(hex('--solar')), 0.55) }, orb);
+  const disc = svg('radialGradient', { id: 'dial-disc', cx: 0.5, cy: 0.45, r: 0.6 }, defs);
+  svg('stop', { offset: 0, 'stop-color': 'var(--raised)' }, disc);
+  svg('stop', { offset: 1, 'stop-color': 'var(--ground)' }, disc);
+  svg('circle', { cx: C, cy: C, r: R.face, fill: 'url(#dial-disc)', stroke: 'var(--hairline)', 'stroke-width': 1.5 }, dial);
+  svg('circle', { cx: C, cy: C, r: R.faceInner, fill: 'none', stroke: 'var(--hairline)', 'stroke-opacity': 0.6, 'stroke-width': 1 }, dial);
+  const finger = svg('path', { fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, dial);
+  const hand = svg('line', { stroke: 'var(--ink)', 'stroke-width': 2, 'stroke-linecap': 'round' }, dial);
+  const knob = svg('circle', { r: 7, fill: 'var(--ink)', stroke: 'var(--ground)', 'stroke-width': 2.5 }, dial);
+  // The middle: the price in mono over the time, and two lines under it.
+  const line = (y, size, fill, weight = 500, family = 'var(--mono)') => svg('text', { x: C, y, 'text-anchor': 'middle', 'font-size': size, 'font-weight': weight, 'font-family': family, fill }, dial);
+  // 15 units stand at 11 px or more wherever the dial is drawn.
+  const price = line(C - 34, 15, 'var(--ink2)');
+  const time = line(C + 8, 46, 'var(--ink)', 700, 'var(--sans)');
+  const rows = [C + 31, C + 51].map(y => {
+    const text = line(y, 15, 'var(--ink)');
+    text.setAttribute('letter-spacing', '-0.3');
+    const label = svg('tspan', {}, text), value = svg('tspan', {}, text);
+    label.style.setProperty('fill', 'var(--ink3)');
+    return { label, value };
+  });
+  const tints = { stores: 'var(--stores)', gives: 'var(--gives)', car: 'var(--car)', solar: 'var(--solar)', ink: 'var(--ink)', faint: 'var(--ink3)' };
+
+  const show = selected => {
+    const q = D.quarters[selected ?? 0];
+    const a = selected == null ? D.seam : D.angle(selected);
+    const [x1, y1] = point(a, R.handFrom), [x2, y2] = point(a, R.handTo), [kx, ky] = point(a, R.rim);
+    Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => hand.setAttribute(k, v));
+    knob.setAttribute('cx', kx); knob.setAttribute('cy', ky);
+    if (selected == null) finger.setAttribute('d', '');
+    else {
+      const [s, e] = D.span(selected), pad = (0.6 * Math.PI) / 180;
+      finger.setAttribute('d', arc(D.seam + s + pad, D.seam + Math.max(s + 2 * pad, e - pad), R.band + R.bandWidth / 2 + 5));
+    }
+    const o = D.orb(selected);
+    orb.style.display = o == null ? 'none' : '';
+    if (o != null) {
+      const [ox, oy] = point(D.angle(o), R.sun), k = 0.55 + 0.55 * D.sunReach(D.quarters[o]);
+      orb.setAttribute('transform', `translate(${ox} ${oy}) scale(${k})`);
+    }
+    price.textContent = D.priceText(q);
+    time.textContent = selected == null ? `${String(D.NOW).padStart(2, '0')}:00` : q.time;
+    (selected == null ? D.rest : D.under(q)).forEach((r, k) => {
+      rows[k].label.textContent = r.label ? `${r.label} ` : '';
+      rows[k].value.textContent = r.text;
+      rows[k].value.style.setProperty('fill', tints[r.tint]);
+    });
   };
-  // Start at 03:00, the quarter the example conversation asks about.
-  quarterAt(turned = 12);
-  if (!still) whenSeen(dial, () => setInterval(() => quarterAt(++turned), 250), 0.3);
+
+  // A finger runs round the turn a quarter every 250 ms, then lifts for a moment, when the
+  // middle says what the battery does now and next. Under Reduce Motion it rests at 03:00,
+  // the quarter the example conversation asks about.
+  const at3 = D.quarters.findIndex(q => q.hour === 3);
+  show(at3);
+  if (!still) whenSeen(dial, () => {
+    let step = at3;
+    setInterval(() => {
+      step = (step + 1) % (D.QUARTERS + 16);
+      show(step < D.QUARTERS ? step : null);
+    }, 250);
+  }, 0.3);
 }
-
 /* Assistant tabs */
 const tabs = $$('.tabs [role="tab"]');
 function select(tab, focus) {

@@ -44,31 +44,41 @@
       <p class="section-kicker">FTW app for iPhone</p>
       <h1>App support</h1>
 
-      <p class="doc-lede">The FTW app shows the FTW box in your home and lets you steer the car's charging. Here is how to set it up, what its messages mean and how to reach us.</p>
+      <p class="doc-lede">The FTW app shows your home live and its plan for the next twelve hours, lets you steer the car's charging, and works on the Apple Watch and in widgets. Here is how to set it up, what its messages mean and how to reach us.</p>
 
       <h2>What you need</h2>
       <ul>
         <li>An iPhone with iOS 26 or later, and FTW Energy, free in the <a href="https://apps.apple.com/app/ftw-energy/id6822024949">App Store</a>.</li>
-        <li>An FTW box at home: FTW on a Linux computer, or <strong>FTW (beta)</strong> in Home Assistant, with the FTW app turned on in its settings. <a href="/#start">Get FTW</a> shows both ways to set one up.</li>
+        <li>An FTW box at home: FTW on a Linux computer, or <strong>FTW (beta)</strong> in Home Assistant. <a href="/start">Get started</a> shows how.</li>
       </ul>
       <p>No box yet? On the app's first screen, tap <strong>Try the live demo</strong>. It runs a simulated home inside the app and saves nothing.</p>
 
       <h2>Pair your phone</h2>
       <ol>
-        <li>Open your box's local FTW dashboard while you are on your home network. In Home Assistant, open FTW from the sidebar or with <strong>Open Web UI</strong>.</li>
+        <li>Open your box's page in a browser while you are on your home network. Use the address the installer printed, such as <code>http://192.168.1.23:8080</code>. In Home Assistant, open FTW from the sidebar or with <strong>Open Web UI</strong>.</li>
         <li>Go to <strong>Settings → FTW app</strong>.</li>
-        <li>Choose <strong>Show pairing code</strong>, then scan the QR code with the FTW app or the iPhone camera.</li>
+        <li>Choose <strong>Show pairing code</strong>, then scan the QR code with the FTW app or the iPhone camera. Pairing accepts the <a href="/privacy">FTW Cloud terms</a>: the app reaches your box through FTW Cloud.</li>
         <li>Confirm with Face ID or Touch ID if your phone asks. This creates a passkey for app.ftw.energy.</li>
       </ol>
+      <p>Only this iPhone? Choose <strong>Show pairing code</strong>, then <strong>Open in FTW on this phone</strong>. Or choose <strong>Use a pairing code</strong> and type it under <strong>Enter pairing code</strong> in the app (not offered in Home Assistant). If the box has a house password, the app asks for it. The box does not show <strong>Show pairing code</strong>? Turn on <strong>Let the FTW app connect to this box</strong>, choose <strong>Save and restart FTW</strong> and wait for the page to return. FTW pauses control while it restarts.</p>
 
       <h2>What the app's messages mean</h2>
       <dl class="doc-terms">
-        <div><dt>Can't reach your box</dt><dd>The box is off or offline, or your phone has no connection. The app keeps trying by itself; there is no reconnect button. Until then it shows the last readings with their age.</dd></div>
-        <div><dt>FTW is busy</dt><dd>Up to four phones or browsers can show one home at a time. Close FTW on another device, then try again.</dd></div>
+        <div><dt>Can't reach your box</dt><dd>The box is off or offline, or your phone has no connection. The app keeps trying on its own and shows the last readings with their age. Check that the box has power and internet. If the screen says <strong>Nothing from your box yet</strong>, choose <strong>Try again</strong>. If that does not help, choose <strong>Your box won't let this phone in?</strong> and pair again.</dd></div>
+        <div><dt>Your box is starting</dt><dd>The box restarts after an update. This takes a few minutes. The app reconnects on its own.</dd></div>
+        <div><dt>FTW is busy</dt><dd>Your home already serves as many phones and browsers as it can. Close FTW on one of them, then try again.</dd></div>
         <div><dt>A reading with a time or age next to it</dt><dd>Every reading shows how old it is. Grey, dated values come from your phone while the app reconnects.</dd></div>
         <div><dt>Open FTW to see prices</dt><dd>The price widgets show what the app last read from your box. Open the app while it can reach the box, and the widgets catch up.</dd></div>
-        <div><dt>Access ended</dt><dd>The box's owner has withdrawn this phone's access. Ask them for a new pairing code.</dd></div>
+        <div><dt>Access ended</dt><dd>The box's owner has withdrawn this phone's access. Ask them for a new pairing code, or choose <strong>Your box won't let this phone in?</strong> if you own the box.</dd></div>
+        <div><dt>This phone found no passkey for FTW</dt><dd>The phone lost its key. On the box's page, open <strong>Settings → FTW app</strong>, choose <strong>Show pairing code</strong> and pair again. Keep the passkey it makes.</dd></div>
       </dl>
+
+      <h2>Manage your phone and box</h2>
+      <ul>
+        <li><strong>Unpair this phone:</strong> in the app, <strong>Settings → This phone → Remove this phone</strong>.</li>
+        <li><strong>Stop FTW Cloud's readable copy:</strong> turn FTW Cloud off in the app on the owner's phone (<strong>About FTW → FTW Cloud</strong>) or on the box (<strong>Turn FTW Cloud off</strong>). <a href="/privacy">Privacy</a> says what it keeps.</li>
+        <li><strong>Update the box:</strong> in the app, open <strong>Settings</strong>, then <strong>FTW on your box</strong>, read what is new and choose <strong>Update FTW</strong>. Nothing updates by itself.</li>
+      </ul>
 
       <h2>Get help</h2>
       <ul>
@@ -76,7 +86,7 @@
         <li>Want new versions before they reach the App Store? Ask in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a> to join the app beta.</li>
         <li>Email Sourceful at <a href="mailto:support@sourceful.energy">support@sourceful.energy</a>.</li>
       </ul>
-      <p>Help from the community and maintainers is best effort, as the <a href="https://github.com/srcfl/ftw/blob/master/SUPPORT.md">FTW support policy</a> describes. Never post a pairing code, a picture of the pairing QR or a key in a public channel.</p>
+      <p>Other owners and the people who build FTW help when they can. The <a href="https://github.com/srcfl/ftw/blob/master/SUPPORT.md">FTW support policy</a> says what to expect. Never post a pairing code, a picture of the pairing QR or a key in a public channel.</p>
 
       <h2>Who makes the app</h2>
       <p>Sourceful Labs AB (reg. no. 559382-0458), Kalmar, Sweden. <a href="https://www.sourceful.energy/contact">Contact Sourceful</a>.</p>
