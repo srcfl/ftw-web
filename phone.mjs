@@ -1,14 +1,22 @@
 // The iPhone app's Now screen, drawn live on the home page with the app's ring (ring.mjs)
 // and the simulated home (demo-home.mjs), and the same flow at page scale behind it.
 import { drawRing, ringFill, ringStrength, ringEase, waveSpeed, spots, HALF, Follow } from './ring.mjs';
-import { reading, nodes, figure, nextHours } from './demo-home.mjs';
+import { reading, nodes, figure, strip } from './demo-home.mjs';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const colors = { solar: '#ffe14d', gives: '#ffb000', stores: '#18d9ff', grid: '#ff5fa8', car: '#b69cff' };
-// The app's Now in points: the ring's middle, its radius and stroke, the home's circle.
-const RING = { cx: 201, cy: 332, r: 84.5, th: 7, hub: 52.5 };
+// The app's Now in points on a 17 Pro (RingGeometry, app commit 8d31ca7): the ring's
+// middle, its radius and stroke, the home's circle. The ring takes the room the strip and
+// the pass leave it.
+const RING = { cx: 201, cy: 293.3, r: 68.6, th: 7, hub: 42.5 };
 // The ring's canvases cover this band of the screen, in points.
-const BAND = { top: 197, height: 270 };
+const BAND = { top: 158.3, height: 270 };
+// Now's strip (PlanStripLayout): 370 points across, the price's scale in a 28-point gutter,
+// two 6-point lanes, then the price from zero and the hours under it.
+const STRIP = { width: 370, plot: 342, batteryY: 3, carY: 13, lane: 6, priceTop: 25, priceHeight: 104.5 };
+STRIP.priceBottom = STRIP.priceTop + STRIP.priceHeight;
+STRIP.hoursTop = STRIP.priceBottom + 3;
+STRIP.height = STRIP.hoursTop + 13;
 const titles = { solar: 'Solar', battery: 'Battery', grid: 'Grid', car: 'Car' };
 
 const icon = {
@@ -23,7 +31,8 @@ const tabs = [
   ['Now', '<path d="M14 1.5 4.5 13.6h6.6L9.8 22.5l9.7-12.3h-6.7z" fill="currentColor"/>'],
   ['Plan', '<rect x="3" y="4.5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9.5h18" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="8" cy="13.2" r="1.2"/><circle cx="12" cy="13.2" r="1.2"/><circle cx="16" cy="13.2" r="1.2"/><circle cx="8" cy="17" r="1.2"/><circle cx="12" cy="17" r="1.2"/><circle cx="16" cy="17" r="1.2"/></g>'],
   ['History', '<g fill="currentColor"><rect x="3" y="11" width="5" height="10" rx="1.6"/><rect x="9.5" y="7" width="5" height="14" rx="1.6"/><rect x="16" y="3" width="5" height="18" rx="1.6"/></g>'],
-  ['Home', '<path d="M12 2.8 2.2 11.2a1 1 0 0 0 .7 1.8H5v7.2A1.3 1.3 0 0 0 6.3 21.5h3.9v-5.8h3.6v5.8h3.9a1.3 1.3 0 0 0 1.3-1.3V13h2.1a1 1 0 0 0 .7-1.8z" fill="currentColor"/>']
+  // Settings, a cog: named Home it read as the start page (xorath, 11 Nov 2026).
+  ['Settings', '<path fill-rule="evenodd" d="M10.04 4.35 L10.40 1.93 L13.60 1.93 L13.96 4.35 L16.02 5.20 L18.00 3.75 L20.25 6.00 L18.80 7.98 L19.65 10.04 L22.07 10.40 L22.07 13.60 L19.65 13.96 L18.80 16.02 L20.25 18.00 L18.00 20.25 L16.02 18.80 L13.96 19.65 L13.60 22.07 L10.40 22.07 L10.04 19.65 L7.98 18.80 L6.00 20.25 L3.75 18.00 L5.20 16.02 L4.35 13.96 L1.93 13.60 L1.93 10.40 L4.35 10.04 L5.20 7.98 L3.75 6.00 L6.00 3.75 L7.98 5.20Z M15.3 12 A3.3 3.3 0 1 0 8.7 12 A3.3 3.3 0 1 0 15.3 12Z" fill="currentColor"/>']
 ];
 
 const node = id => `
@@ -45,12 +54,10 @@ const screen = `
   <div class="now-hub"><b>0</b><span>W</span><span>Usage</span></div>
   <div class="now-plug">${icon.car}<p><b>Model Y · 80 % by 07:00 on weekdays</b><span class="now-plug-word"></span></p>${icon.chevron}</div>
   <div class="now-next">
-    <p class="now-next-head"><span>NEXT 12 H ${icon.chevron}</span><span><b class="now-price">0</b> ÖRE NOW</span></p>
-    <div class="now-lane"></div>
-    <div class="now-bars"></div>
-    <p class="now-axis"></p>
+    <p class="now-next-head"><span>NEXT 12 H · TOTAL INCL. VAT</span><span><b class="now-price">0</b> ÖRE NOW ${icon.chevron}</span></p>
   </div>
-  <p class="now-say"></p>
+  <svg class="now-strip" viewBox="0 0 ${STRIP.width} ${STRIP.height}" aria-hidden="true"></svg>
+  <div class="now-pass">${'<div><p class="now-pass-title"></p><p class="now-pass-value"></p><p class="now-pass-sub"></p></div>'.repeat(3)}</div>
   <nav class="tabbar" aria-hidden="true">${tabs.map(([name, path], i) => `<span${i === 0 ? ' class="on"' : ''}><svg viewBox="0 0 24 24">${path}</svg>${name}</span>`).join('')}</nav>
   <span class="home-bar"></span>`;
 
@@ -87,12 +94,63 @@ function sizeCanvas(canvas, width, height, scale) {
   return dpr * scale;
 }
 
+// Now's strip as one SVG in points: the chosen pass's column behind, the lanes, the
+// price's scale, a bar per quarter from zero, now and the price now, and the hours.
+// The bars take the ink of their third, the pass's colour under it, and a faint colour
+// under the battery's other runs; the lanes stand whole for the pass, a ghost elsewhere.
+const ink = { cheap: 0.32, middle: 0.5, dear: 0.8 };
+const ghost = 0.75;
+function drawStrip(st) {
+  const S = STRIP, px = 1 / 3;
+  const x = i => (S.plot * i) / 48;
+  const y = price => S.priceTop + S.priceHeight * (1 - price / st.top);
+  const out = [];
+  const box = (x0, y0, w, h, fill, extra = '') => out.push(`<rect x="${x0.toFixed(2)}" y="${y0.toFixed(2)}" width="${Math.max(0, w).toFixed(2)}" height="${Math.max(0, h).toFixed(2)}" fill="${fill}" ${extra}/>`);
+  const pass = st.pass;
+  const inPass = i => pass && i >= pass.first && i <= pass.last;
+  if (pass) {
+    out.push(`<defs><linearGradient id="pass-col" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${colors[pass.kind]}" stop-opacity="0.16"/><stop offset="1" stop-color="${colors[pass.kind]}" stop-opacity="0.03"/></linearGradient></defs>`);
+    box(x(pass.first), 0, x(pass.last + 1) - x(pass.first) - px, S.priceBottom, 'url(#pass-col)', 'rx="4"');
+  }
+  // The lanes' tracks, then the runs.
+  for (const ly of [S.batteryY, S.carY]) box(0, ly + S.lane / 2 - px / 2, S.plot, px, '#eef3ff', 'fill-opacity="0.08"');
+  const lane = (first, last, ly, fill, opacity) => box(x(first), ly, x(last + 1) - x(first) - 1, S.lane, fill, `rx="${S.lane / 2}" fill-opacity="${opacity}"`);
+  for (const run of st.battery) lane(run.first, run.last, S.batteryY, colors[run.value], inPass(run.first) ? 1 : ghost);
+  for (const run of st.car) {
+    lane(run.first, run.last, S.carY, colors.car, ghost);
+    box(x(run.last + 1) - 2, S.carY - 2, 1.5, S.lane + 4, colors.car, `fill-opacity="${ghost}"`);
+  }
+  // The scale: a hairline at half the top and at the top, with its figure in the gutter.
+  for (const v of [st.top / 2, st.top]) {
+    box(0, y(v), S.plot, px, '#eef3ff', 'fill-opacity="0.1"');
+    out.push(`<text x="${S.plot + 4}" y="${y(v)}" dominant-baseline="central" class="strip-figure">${v}</text>`);
+  }
+  // A bar per quarter, from zero.
+  for (const q of st.quarters) {
+    let fill = '#eef3ff', opacity = ink[q.third];
+    if (inPass(q.i) && q.kind) { fill = colors[pass.kind]; opacity = q.third === 'dear' ? 0.9 : 0.7; }
+    else if (q.kind && pass) { fill = colors[q.kind]; opacity = q.third === 'dear' ? 0.5 : 0.36; }
+    box(x(q.i), y(q.price), x(q.i + 1) - x(q.i) - px, S.priceBottom - y(q.price), fill, `fill-opacity="${opacity}"`);
+  }
+  // Now, one pixel across the lanes and the bars, and the price now carried on dashed.
+  const nowX = (S.plot * (st.now - st.start)) / 12;
+  out.push(`<line x1="${nowX}" x2="${S.plot}" y1="${y(st.priceNow)}" y2="${y(st.priceNow)}" stroke="#9aa5b8" stroke-width="1" stroke-dasharray="2 2"/>`);
+  box(nowX, S.batteryY, px, S.priceBottom - S.batteryY, '#eef3ff');
+  // The hours, every three, never cut at either edge.
+  for (const q of st.quarters) {
+    if (q.at % 1 !== 0 || q.hour % 3 !== 0 || x(q.i) < 8 || x(q.i) > S.plot - 8) continue;
+    out.push(`<text x="${x(q.i)}" y="${S.hoursTop}" text-anchor="middle" dominant-baseline="hanging" class="strip-hour">${String(q.hour).padStart(2, '0')}</text>`);
+  }
+  return out.join('');
+}
+
 // Fill a `.now` slide with the Now screen and keep it live. Returns where its ring's
 // middle is, for the flow behind the phone.
 export function mountNow(slot) {
   slot.innerHTML = screen;
   slot.classList.add('now');
   const $ = s => slot.querySelector(s);
+  const $$ = s => [...slot.querySelectorAll(s)];
   const layers = { halo: $('.ring-halo'), near: $('.ring-near'), core: $('.ring-core') };
   const ctx = Object.fromEntries(Object.entries(layers).map(([k, c]) => [k, c.getContext('2d')]));
   const motions = new Map();
@@ -126,21 +184,17 @@ export function mountNow(slot) {
     if (r.clock === moment) return;
     moment = r.clock;
     $('.clock').textContent = r.clock;
-    $('.now-say').textContent = r.say;
-    const next = nextHours(r.hour);
-    $('.now-price').textContent = next[0].price;
-    const prices = next.map(h => h.price), low = Math.min(...prices), high = Math.max(...prices);
-    const sorted = [...prices].sort((a, b) => a - b);
-    const level = p => (p <= sorted[3] ? 0 : p <= sorted[7] ? 1 : 2);
-    $('.now-bars').innerHTML = next.map(h => `<i class="l${level(h.price)}" style="height:${(16 + (84 * (h.price - low)) / (high - low || 1)).toFixed(1)}%"></i>`).join('');
-    // The battery's plan as runs of storing and giving, like the app's lane.
-    const runs = [];
-    next.forEach((h, i) => {
-      const kind = h.battery > 0.05 ? 'stores' : h.battery < -0.05 ? 'gives' : '';
-      if (runs.length && runs.at(-1).kind === kind) runs.at(-1).to = i + 1; else runs.push({ kind, from: i, to: i + 1 });
+    const st = strip(r);
+    $('.now-strip').innerHTML = drawStrip(st);
+    $('.now-price').textContent = st.priceNow;
+    $$('.now-pass > div').forEach((box, k) => {
+      const f = st.pass?.figures[k];
+      const title = box.querySelector('.now-pass-title');
+      title.textContent = f?.title ?? '';
+      title.style.color = f?.tint ? colors[f.tint] : '';
+      box.querySelector('.now-pass-value').textContent = f?.value ?? '';
+      box.querySelector('.now-pass-sub').textContent = f?.sub ?? '';
     });
-    $('.now-lane').innerHTML = runs.filter(run => run.kind).map(run => `<i class="${run.kind}" style="left:${(run.from / 12) * 100}%;width:calc(${((run.to - run.from) / 12) * 100}% - 3px)"></i>`).join('');
-    $('.now-axis').innerHTML = next.map(h => `<span>${h.hour % 3 === 0 ? String(h.hour).padStart(2, '0') : ''}</span>`).join('');
   };
 
   const paint = (t, force) => {

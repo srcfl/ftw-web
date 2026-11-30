@@ -88,7 +88,7 @@
         <figure class="hero-shot">
           <div class="iphone" role="img" aria-label="The FTW iPhone app's Now screen for a simulated home. Solar, battery, grid and car sit round a ring; lines of light run toward the home for power coming in and away from it for power going out.">
             <span class="key key-action"></span><span class="key key-up"></span><span class="key key-down"></span><span class="key key-side"></span><span class="key key-camera"></span>
-            <div class="bezel"><div class="screen" data-now><img src="/assets/ftw-ios-now-ring.webp" alt="FTW app, Now screen" width="600" height="1304"></div><span class="island"></span></div>
+            <div class="bezel"><div class="screen" data-now><img src="/assets/ftw-ios-now-ring.webp" alt="FTW app, Now screen" width="600" height="1305"></div><span class="island"></span></div>
           </div>
           <figcaption>FTW for iPhone · Now · Drawn live with the app's ring · Simulated home</figcaption>
         </figure>
@@ -132,7 +132,7 @@
             </div>
           </div>
           <ul class="legend" aria-label="Chart key">
-            <li><i class="k-price"></i>Price per hour</li><li><i class="k-buy"></i>Bought from the grid</li><li><i class="k-car"></i>Car charging</li><li><i class="k-stores"></i>Battery stores</li><li><i class="k-gives"></i>Battery gives</li><li><i class="k-sun"></i>Sun</li>
+            <li><i class="k-price"></i>Price per hour</li><li><i class="k-buy"></i>Bought from the grid</li><li><i class="k-car"></i>Car charging</li><li><i class="k-stores"></i>Battery charges</li><li><i class="k-gives"></i>Battery discharges</li><li><i class="k-sun"></i>Sun</li>
           </ul>
         </div>
 
@@ -168,8 +168,8 @@
           </div>
           <div class="stage stage-plan">
             <p class="meta"><span>2</span>Energyplan</p>
-            <svg class="dial" id="dial" viewBox="0 0 240 240" role="img" aria-label="The example day's plan on one dial, the way the app draws it: a tick per quarter hour, long when power costs more. Cyan where the battery stores, white where it gives, violet dots where the car charges."></svg>
-            <p class="small-note">The example day as the app draws its plan. Tick length: price. Cyan: the battery stores. White: it gives. Violet dots: the car charges.</p>
+            <svg class="dial" id="dial" viewBox="0 0 420 420" role="img" aria-label="The example day's next twelve hours as the app draws its plan, a clock with twelve hours a turn: a band where the battery charges in cyan and discharges in gold, a grey ring for the price, darker when dearer, violet dots where the car charges and a yellow arc for tomorrow's sun."></svg>
+            <p class="small-note">The example day's next twelve hours, as the app draws its plan. Cyan: the battery charges. Gold: it discharges. Violet dots: the car charges. Yellow: the sun. Grey ring: the price, darker when dearer.</p>
           </div>
           <div class="stage">
             <p class="meta"><span>3</span>Core checks</p>
@@ -231,7 +231,7 @@
             <p class="meta">Example · From the example day above</p>
             <div class="turn"><span>You</span><p>Why is the battery charging now? Power isn't free at three in the morning.</p></div>
             <div class="turn turn-tool"><span>FTW</span><p>read plan · read prices · read live</p></div>
-            <div class="turn"><span>Assistant</span><p>This is the night's cheapest hour, 1.26 kr/kWh. FTW stores 3.6 kWh now and uses it from 06:00 to 09:00, when the price climbs to 2.35. After losses that still saves money. The car charges from 01:00 to 05:00 and will have its 22 kWh by 07:00.</p></div>
+            <div class="turn"><span>Assistant</span><p>This is the night's cheapest hour, 1.26 kr/kWh. FTW charges the battery with 3.6 kWh now and uses it from 06:00 to 09:00, when the price climbs to 2.35. After losses that still saves money. The car charges from 01:00 to 05:00 and will have its 22 kWh by 07:00.</p></div>
             <div class="turn"><span>You</span><p>Can you start charging the car now instead?</p></div>
             <div class="turn"><span>Assistant</span><p>I can, if you allow control. FTW will ask you to approve it on your phone. It lasts minutes, stays under your fuse, and the plan takes over again after.</p></div>
           </div>
@@ -251,7 +251,7 @@
           <div class="iphone" aria-hidden="true">
             <span class="key key-action"></span><span class="key key-up"></span><span class="key key-down"></span><span class="key key-side"></span><span class="key key-camera"></span>
             <div class="bezel"><div class="screen">
-              <div class="slide is-on" data-slide="0" data-now><img src="/assets/ftw-ios-now-ring.webp" alt="FTW app, Now screen" width="600" height="1304" loading="lazy"></div>
+              <div class="slide is-on" data-slide="0" data-now><img src="/assets/ftw-ios-now-ring.webp" alt="FTW app, Now screen" width="600" height="1305" loading="lazy"></div>
               <img class="slide" data-slide="1" src="/assets/ftw-ios-plan.webp" alt="FTW app, Plan screen" width="600" height="1305" loading="lazy">
               <img class="slide" data-slide="2" src="/assets/ftw-ios-car.webp" alt="FTW app, Car screen" width="600" height="1305" loading="lazy">
               <img class="slide" data-slide="3" src="/assets/ftw-ios-history.webp" alt="FTW app, History screen" width="600" height="1305" loading="lazy">
@@ -266,9 +266,9 @@
           <p class="section-intro">FTW Energy for iPhone opens on your home at once, from its own copy. Only what is live right now glows. The past and the plan hold still, so you never mistake an old number for a new one.</p>
           <ol class="tour-steps" aria-label="App screens">
             <li><button type="button" data-slide="0" aria-pressed="true"><span>Now</span>A ring of light shows where power flows, this second.</button></li>
-            <li><button type="button" data-slide="1" aria-pressed="false"><span>Plan</span>The next 24 hours on one dial: price, sun, battery and car.</button></li>
+            <li><button type="button" data-slide="1" aria-pressed="false"><span>Plan</span>The next twelve hours as a clock: price, sun, battery and car.</button></li>
             <li><button type="button" data-slide="2" aria-pressed="false"><span>Car</span>Set a level and a time. Or tap Charge now.</button></li>
-            <li><button type="button" data-slide="3" aria-pressed="false"><span>History</span>What each day made, used and cost.</button></li>
+            <li><button type="button" data-slide="3" aria-pressed="false"><span>History</span>Day, week, month and year: what your home made, used and saved.</button></li>
             <li><button type="button" data-slide="4" aria-pressed="false"><span>Price</span>Hour by hour, with the cheapest window marked.</button></li>
           </ol>
           <div class="hero-actions">

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ringFill, ringStrength, ringEase, ringSwell, ringLines, wavelength, waveSpeed, RingMotion } from '../ring.mjs';
-import { moments, reading, figure, nodes, nextHours, hold } from '../demo-home.mjs';
+import { moments, reading, figure, nodes, strip, hold } from '../demo-home.mjs';
 import { hours, load, withPlan } from '../savings-model.mjs';
 
 // The ring's rules, as the app's FlowRingTests hold them (srcfl/ftw-app 44efeac).
@@ -110,18 +110,19 @@ test('every reading balances, and the grid holds at zero while the plan holds it
   }
 });
 
-test('the plan sentences say what the example plan does', () => {
-  const row = h => withPlan.rows[hours.indexOf(h)];
-  const most = hs => Math.max(...hs.map(h => row(h).price));
-  const says = Object.fromEntries(moments.map(m => [m.clock, m.say]));
-  assert.equal(row(3).battery, 3.6);
-  assert.match(says['03:05'], new RegExp(`stores 3.6 kWh .* at ${row(3).price} öre`));
-  assert.ok([7, 8].every(h => row(h).battery < 0) && row(9).battery > 0);
-  assert.match(says['07:30'], new RegExp(`until 09:00, when power costs up to ${most([7, 8])} öre`));
-  assert.ok([12, 13, 14, 15].every(h => row(h).battery > 0) && row(16).battery === 0 && row(17).battery < 0);
-  assert.match(says['12:40'], new RegExp(`up to ${most([17, 18, 19, 20, 21, 22, 23])} öre`));
-  assert.ok([18, 19, 20, 21, 22, 23].every(h => row(h).battery < 0) && row(0).battery === 0 && row(1).car > 0 && row(0).car === 0);
-  assert.match(says['18:20'], new RegExp(`until 00:00, when power costs up to ${most([18, 19, 20, 21, 22, 23])} öre`));
+test('the pass under the strip says what the example plan does, in the app\'s words', () => {
+  const at = clock => strip(reading(moments.findIndex(m => m.clock === clock) * 10));
+  const figures = clock => at(clock).pass.figures.map(f => [f.title, f.value, f.sub].join(' | '));
+  assert.deepEqual(figures('03:05'), ['BATTERY | Charges | until 04:00', 'LEVEL | 11 → 27 % | 3.3 kWh in all', 'AVG PRICE | 126 öre | from the grid']);
+  assert.deepEqual(figures('07:30'), ['BATTERY | Discharges | until 09:00', 'LEVEL | 17 → 10 % | 1.4 kWh in all', 'TOP PRICE | 235 öre | during the pass']);
+  assert.deepEqual(figures('12:40'), ['BATTERY | Charges | until 16:00', 'LEVEL | 42 → 53 % | 3.8 kWh in all', 'SOURCE | The sun | nothing bought']);
+  assert.deepEqual(figures('18:20'), ['BATTERY | Discharges | until 00:00', 'LEVEL | 34 → 10 % | 5.7 kWh in all', 'TOP PRICE | 255 öre | during the pass']);
+  // Twelve hours a quarter at a time, under a round top just over the dearest.
+  const evening = at('18:20');
+  assert.equal(evening.quarters.length, 48);
+  assert.equal(evening.quarters[0].at, 18.25);
+  assert.equal(evening.top, 300);
+  assert.deepEqual(evening.car.map(r => [evening.quarters[r.first].hour, evening.quarters[r.last].hour]), [[1, 4]]);
 });
 
 test('figures step as the app rounds them, and each node says which way it runs', () => {
@@ -141,6 +142,4 @@ test('figures step as the app rounds them, and each node says which way it runs'
   assert.equal(morning.battery.tone, 'gives');
   assert.equal(morning.battery.towardHome, true);
   assert.equal(morning.grid.word, 'Balanced');
-  assert.equal(nextHours(22).length, 12);
-  assert.deepEqual(nextHours(22).map(h => h.hour).slice(0, 4), [22, 23, 0, 1]);
 });

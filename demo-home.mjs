@@ -2,7 +2,7 @@
 // four moments, one reading a second. Positive kW comes into the home, negative leaves it.
 // The grid covers whatever the rest leave, so every reading balances; while the plan holds
 // the grid at zero, the battery follows the house instead, as FTW's control does.
-import { hours, spot, fees, load, withPlan } from './savings-model.mjs';
+import { hours, spot, fees, load, withPlan, battery as pack } from './savings-model.mjs';
 
 const at = (h, key) => withPlan.rows[hours.indexOf(h)][key];
 
@@ -18,14 +18,10 @@ const moment = (hour, clock, extra) => ({
 });
 
 export const moments = [
-  moment(3, '03:05', { soc: 11, carSoc: 66, carWord: 'charging in the cheap hours',
-    say: 'Battery stores 3.6 kWh in the night’s cheapest hour, at 126 öre. The car is ready by 07:00.' }),
-  moment(7, '07:30', { soc: 17, carSoc: 80, carWord: 'ready',
-    say: 'Battery gives power until 09:00, when power costs up to 235 öre. Then stores spare sun.' }),
-  moment(12, '12:40', { soc: 42, carSoc: 80, carWord: 'ready',
-    say: 'Battery stores spare sun until 16:00. Then gives power 17:00, when power costs up to 255 öre.' }),
-  moment(18, '18:20', { soc: 34, carSoc: 51, carWord: 'waits for cheap hours',
-    say: 'Battery gives power until 00:00, when power costs up to 255 öre. The car charges 01:00.' })
+  moment(3, '03:05', { soc: 11, carSoc: 66, carWord: 'charging in the cheap hours' }),
+  moment(7, '07:30', { soc: 17, carSoc: 80, carWord: 'ready' }),
+  moment(12, '12:40', { soc: 42, carSoc: 80, carWord: 'ready' }),
+  moment(18, '18:20', { soc: 34, carSoc: 51, carWord: 'waits for cheap hours' })
 ];
 
 // Each moment holds for `hold` seconds, then the readings move to the next over `ramp`.
@@ -60,7 +56,8 @@ export function reading(n) {
     clock: now.clock,
     hour: now.hour,
     carWord: now.carWord,
-    say: now.say
+    // The moment's own level, for the pass, which holds still while the figures move.
+    held: now.soc
   };
 }
 
@@ -78,19 +75,85 @@ const flows = kw => Math.abs(kw) > idleKw;
 // What each node says, and which way its light runs.
 export function nodes(r) {
   return [
-    { id: 'solar', kw: r.solar, towardHome: true, tone: 'solar', word: flows(r.solar) ? 'Making' : 'Resting' },
+    { id: 'solar', kw: r.solar, towardHome: true, tone: 'solar', word: flows(r.solar) ? 'Producing' : 'Resting' },
     { id: 'battery', kw: r.battery, towardHome: r.battery > 0, tone: r.battery > idleKw ? 'gives' : 'stores',
-      word: `${flows(r.battery) ? (r.battery > 0 ? 'Giving power' : 'Charging') : 'Resting'} · ${r.soc} %` },
+      word: `${flows(r.battery) ? (r.battery > 0 ? 'Discharging' : 'Charging') : 'Resting'} · ${r.soc} %` },
     { id: 'grid', kw: r.grid, towardHome: r.grid > 0, tone: 'grid', word: flows(r.grid) ? (r.grid > 0 ? 'Buying' : 'Selling') : 'Balanced' },
     { id: 'car', kw: r.car, towardHome: false, tone: 'car', word: `${flows(r.car) ? 'Charging' : 'Resting'} · ${r.carSoc} %` }
   ];
 }
 
-// The next twelve hours from the moment's hour: price in öre, the battery's plan.
-export function nextHours(hour) {
-  return Array.from({ length: 12 }, (_, k) => {
-    const h = (hour + k) % 24;
-    const row = withPlan.rows[hours.indexOf(h)];
-    return { hour: h, price: spot[hours.indexOf(h)] + fees, battery: row.battery };
+// Now's strip, as the app draws it (PlanStripDrawing.swift and PlanPass.swift):
+// the next twelve hours a quarter at a time from the moment's quarter, the battery's run
+// under way or next as the pass the strip opens on, and the three figures under it.
+const pad = n => String(n).padStart(2, '0');
+const label = at => `${pad(Math.floor(at) % 24)}:${pad(Math.round((at % 1) * 60) % 60)}`;
+const kindOf = b => (b > 0.05 ? 'stores' : b < -0.05 ? 'gives' : null);
+
+export function strip(r) {
+  const [hh, mm] = r.clock.split(':').map(Number);
+  const now = hh + mm / 60;
+  const start = hh + Math.floor(mm / 15) / 4;
+  const quarters = Array.from({ length: 48 }, (_, i) => {
+    const at = start + i / 4;
+    const row = withPlan.rows[hours.indexOf(Math.floor(at) % 24)];
+    return { i, at, hour: Math.floor(at) % 24, price: row.price, kind: kindOf(row.battery), car: row.car > 0 };
   });
+  // Each quarter's third of the twelve hours' prices: the bars' ink.
+  const prices = quarters.map(q => q.price), lo = Math.min(...prices), hi = Math.max(...prices);
+  for (const q of quarters) {
+    const k = (q.price - lo) / (hi - lo || 1);
+    q.third = k < 1 / 3 ? 'cheap' : k < 2 / 3 ? 'middle' : 'dear';
+  }
+  // The price stands on zero, under a round top just over the dearest.
+  let top = 1;
+  for (let p = 1; top < hi; p *= 10) top = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8].map(m => m * p).find(v => v >= hi) ?? top;
+  // Runs of the battery and of the car, as the lanes draw them.
+  const runs = key => {
+    const out = [];
+    for (const q of quarters) {
+      const v = q[key] || null;
+      if (v && out.length && out.at(-1).value === v && out.at(-1).last === q.i - 1) out.at(-1).last = q.i;
+      else if (v) out.push({ value: v, first: q.i, last: q.i });
+    }
+    return out;
+  };
+  const battery = runs('kind'), car = runs('car');
+  // The pass: the battery's run under way or next.
+  const run = battery[0];
+  let pass = null;
+  if (run) {
+    const from = quarters[run.first].at, to = quarters[run.last].at + 0.25;
+    const underWay = run.first === 0;
+    const gives = run.value === 'gives';
+    const rows = quarters.slice(run.first, run.last + 1);
+    const hourRows = [...new Set(rows.map(q => q.hour))].map(h => withPlan.rows[hours.indexOf(h)]);
+    // The energy it moves from now on.
+    let kwh = 0;
+    for (const q of rows) {
+      const a = Math.max(q.at, now), b = q.at + 0.25;
+      if (b > a) kwh += Math.abs(withPlan.rows[hours.indexOf(q.hour)].battery) * (b - a);
+    }
+    const before = withPlan.rows[(hours.indexOf(Math.floor(from) % 24) + 23) % 24].stored;
+    const after = withPlan.rows[hours.indexOf(Math.floor(to - 0.01) % 24)].stored;
+    const pct = x => Math.round((100 * x) / pack.capacity);
+    const level = `${underWay ? r.held ?? r.soc : pct(before)} → ${pct(after)} %`;
+    const most = Math.max(...rows.map(q => q.price));
+    const mean = Math.round(rows.reduce((sum, q) => sum + q.price, 0) / rows.length);
+    const sunny = hourRows.every(h => h.grid <= 0.05);
+    const third = gives
+      ? { title: 'TOP PRICE', value: `${most} öre`, sub: 'during the pass' }
+      : sunny
+        ? { title: 'SOURCE', value: 'The sun', sub: 'nothing bought' }
+        : { title: 'AVG PRICE', value: `${mean} öre`, sub: 'from the grid' };
+    pass = {
+      kind: run.value, first: run.first, last: run.last,
+      figures: [
+        { title: 'BATTERY', tint: run.value, value: gives ? 'Discharges' : 'Charges', sub: underWay ? `until ${label(to)}` : `${label(from)}–${label(to)}` },
+        { title: 'LEVEL', value: level, sub: `${kwh.toFixed(1)} kWh in all` },
+        third
+      ]
+    };
+  }
+  return { now, start, quarters, top, battery, car, pass, priceNow: spot[hours.indexOf(hh)] + fees };
 }
