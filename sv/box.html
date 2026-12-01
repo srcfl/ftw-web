@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Din FTW-box | FTW</title>
+  <meta name="description" content="Kom igång med din FTW-box: anslut med kabel eller Wi-Fi, öppna http://ftw.local och ställ in den med ChatGPT, Claude eller steg för steg.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://ftw.energy/sv/box">
+  <link rel="alternate" hreflang="en" href="https://ftw.energy/box">
+  <link rel="alternate" hreflang="sv" href="https://ftw.energy/sv/box">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sourceful.css?v=planband-1">
+</head>
+<body>
+  <a class="skip-link" href="#content">Till innehållet</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="FTW start"><img src="/brand/svg/ftw-mark.svg" alt="FTW" class="brand-mark" width="56" height="30"></a>
+      <nav class="nav-links" aria-label="Huvudmeny">
+        <a href="/sv/start">Kom igång</a>
+        <a href="https://srcfl.github.io/device-drivers/">Enhetskatalog</a>
+        <a href="/box" hreflang="en" lang="en">English</a>
+        <a class="nav-cta" href="https://app.ftw.energy/">Prova demon <span aria-hidden="true">↗</span></a>
+      </nav>
+      <details class="mobile-nav"><summary>Meny</summary><nav aria-label="Mobilmeny">
+        <a href="/">FTW</a>
+        <a href="/sv/start">Kom igång</a>
+        <a href="https://srcfl.github.io/device-drivers/">Enhetskatalog</a>
+        <a href="/box" hreflang="en" lang="en">English</a>
+      </nav></details>
+    </div>
+  </header>
+
+  <main id="content" class="doc"><div class="wrap">
+    <p class="section-kicker">FTW · Öppen beta</p>
+    <h1>Din FTW-box</h1>
+    <p class="doc-lede">Boxen kör FTW. Den planerar batteri, bil och sol efter priser och väder, och styr dem. Det tar ungefär tio minuter att komma igång.</p>
+
+    <h2 id="connect">1. Anslut boxen</h2>
+    <section class="way" id="cable" aria-labelledby="cable-title">
+      <h3 id="cable-title">Med nätverkskabel (bäst)</h3>
+      <ol>
+        <li>Koppla kabeln till routern och sätt sedan i strömmen.</li>
+        <li>Vänta två minuter. Öppna boxen på en telefon eller dator i samma nät:<br>
+          <a class="btn btn-primary" href="http://ftw.local">Öppna min box</a> <code>http://ftw.local</code></li>
+      </ol>
+    </section>
+    <section class="way" id="wifi" aria-labelledby="wifi-title">
+      <h3 id="wifi-title">Utan kabel</h3>
+      <ol>
+        <li>Sätt i strömmen och vänta två minuter.</li>
+        <li>Skanna Wi-Fi-koden på boxens etikett med telefonens kamera. Eller anslut till nätet som etiketten anger, <code>FTW-</code> och fyra tecken, med lösenordet på etiketten.</li>
+        <li>En sida öppnas av sig själv. Annars öppnar du <code>http://10.42.0.1</code>. Välj ditt Wi-Fi hemma, skriv dess lösenord och välj <strong>Anslut</strong>.</li>
+        <li>Anslut telefonen till ditt vanliga Wi-Fi igen och öppna <a href="http://ftw.local"><code>http://ftw.local</code></a>.</li>
+      </ol>
+    </section>
+
+    <h2 id="setup">2. Ställ in den</h2>
+    <p>Boxens första sida (på engelska) erbjuder två vägar. Ha utrustningens egen app till hands: med den tar du tillbaka styrningen.</p>
+    <ul>
+      <li><strong>Set up with ChatGPT or Claude.</strong> Välj ett huslösenord och välj <strong>Start assistant setup</strong>. Boxen startar om och visar adressen som lägger till FTW i din assistent. Be sedan assistenten att ställa in FTW. <a href="/sv/start#assistant">Var varje assistent tar adressen</a></li>
+      <li><strong>Set up step by step.</strong> Boxen frågar efter land, elområde, huvudsäkring, enheter och ett huslösenord. <a href="/sv/start#setup">Vad den frågar</a></li>
+    </ul>
+
+    <h2 id="phone">3. Lägg till telefonen</h2>
+    <p>Hämta <a href="https://apps.apple.com/se/app/ftw-energy/id6822024949">FTW Energy för iPhone</a>. Öppna <strong>Settings → FTW app</strong> på boxen, välj <strong>Show pairing code</strong> och skanna den med appen. Android finns som tidigt testbygge: fråga i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a>.</p>
+
+    <h2 id="help">Om den inte öppnas</h2>
+    <ul>
+      <li><strong>Vänta två minuter till.</strong> Första starten tar längre tid.</li>
+      <li><strong>Använd samma nät som boxen:</strong> inte ett gästnät och inte mobildata.</li>
+      <li><strong><code>ftw.local</code> öppnas ändå inte.</strong> En del routrar och äldre Android-telefoner släpper inte igenom <code>.local</code>-namn. Så länge boxen är ny håller den sitt eget Wi-Fi öppet även med kabel: anslut med etikettens kod, så visar sidan boxens adress i ditt hemnät. Eller leta upp <code>ftw</code> i routerns lista över enheter och öppna dess adress.</li>
+      <li><strong>Boxens sida sa att lösenordet var fel</strong>, eller att den inte hittade ditt nät: kontrollera lösenordet eller flytta boxen närmare routern. Den kan inte ansluta till ett nät som frågar efter användarnamn.</li>
+      <li><strong>Du har bytt Wi-Fi.</strong> När boxen har varit utan sitt nät i några minuter öppnar den sitt eget igen. Anslut till det och välj det nya nätet.</li>
+    </ul>
+
+    <h2 id="safe">Det här gör boxen</h2>
+    <ul>
+      <li>Ingen kan logga in på den över nätet, och dess eget Wi-Fi har lösenordet på etiketten.</li>
+      <li>Den installerar säkerhetsuppdateringar för sitt system själv. FTW uppdateras när du väljer.</li>
+      <li>Dina data stannar hemma tills du ansluter appen eller en assistent via FTW Cloud. <a href="/sv/privacy">Integritet</a></li>
+    </ul>
+    <p>Fastnat? Fråga i <a href="https://discord.gg/25xcBzQaux">Discord på svenska</a> eller mejla <a href="mailto:support@sourceful.energy">support@sourceful.energy</a>. <a href="https://github.com/srcfl/ftw/blob/master/docs/ftw-box.md" hreflang="en">Detaljer för experter</a> (på engelska)</p>
+  </div></main>
+
+  <footer><div class="wrap footer-bottom"><span>© Sourceful Labs AB och FTW:s bidragsgivare</span><a href="https://www.sourceful.energy/">sourceful.energy <span aria-hidden="true">↗</span></a></div></footer>
+  <script src="/navigation.js?v=1" defer></script>
+</body>
+</html>
