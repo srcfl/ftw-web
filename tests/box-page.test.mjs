@@ -21,7 +21,7 @@ test('the box pages open the box at ftw.local and name its own Wi-Fi', () => {
 test('the box pages name the buttons as the box shows them', () => {
   for (const page of pages) {
     const html = read(page);
-    for (const label of ['Set up with ChatGPT or Claude', 'Start assistant setup', 'Set up step by step']) {
+    for (const label of ['Set up with ChatGPT or Claude', 'Allow', 'Set up step by step']) {
       assert.ok(html.includes(label), `${page} names ${label}`);
     }
   }
