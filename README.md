@@ -174,7 +174,10 @@ after a failed native install.
 - ChatGPT integration and its availability: `/chatgpt`
 - Anonymous project statistics: https://stats.ftw.energy/
 - FTW plugin for assistants: https://github.com/srcfl/ftw-plugin
-- Discord: https://discord.gg/UK2ygPBu8N (Swedish channel: https://discord.gg/25xcBzQaux)
+- Discord: https://ftw.energy/discord (a redirect to https://discord.gg/UK2ygPBu8N) and
+  https://ftw.energy/sv/discord (the Swedish channel, https://discord.gg/25xcBzQaux).
+  The iPhone, Android and web apps and the box's own page link only to these two
+  addresses, so a new invite needs one change in `_redirects`.
 
 ## News and box waitlist sign-ups
 
