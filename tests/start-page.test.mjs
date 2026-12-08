@@ -21,6 +21,20 @@ function served(path) {
 }
 const ids = page => new Set([...read(page).matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
 
+test('English and Swedish support lead with the assistant and keep community support', () => {
+  for (const prefix of ['', 'sv/']) {
+    const support = read(prefix + 'support.html');
+    const start = read(prefix + 'start.html');
+    const primary = support.indexOf('href="/' + prefix + 'start#assistant"');
+    const community = support.indexOf('href="https://discord.gg/');
+    assert.ok(primary >= 0 && primary < community);
+    assert.match(support, /Settings → Access/);
+    assert.match(start, /class="btn btn-primary" href="#assistant"/);
+    const help = start.slice(start.indexOf('id="help"'));
+    assert.ok(help.indexOf('href="#assistant"') >= 0 && help.indexOf('href="#assistant"') < help.indexOf('href="https://discord.gg/'));
+  }
+});
+
 test('both start pages show the one install line once, with a Copy button for it', () => {
   for (const page of startPages) {
     const html = read(page);
