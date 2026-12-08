@@ -36,7 +36,8 @@
   <main id="content" class="doc"><div class="wrap">
     <p class="section-kicker">FTW · Public beta</p>
     <h1>Get started with FTW</h1>
-    <p class="doc-lede">FTW runs on a computer in your home. It plans your battery, car and solar from prices and weather, and controls them. Here is what you need, and four ways to start.</p>
+    <p class="doc-lede">FTW runs on a computer in your home. Start with an assistant to install FTW, connect equipment, change settings or work out what went wrong.</p>
+    <p><a class="btn btn-primary" href="#assistant">Start with an assistant</a></p>
 
     <h2 id="need">What you need</h2>
     <ul>
@@ -66,7 +67,7 @@
           <div class="cmd"><code id="install-line"><span>curl -fsSL</span> <span>https://ftw.energy/install.sh</span> <span>| bash -s --</span> <span>--fresh-host</span></code><button type="button" class="copy" data-copy="#install-line" hidden>Copy</button></div></li>
         <li>Open an address it prints, such as <code>http://192.168.1.23:8080/setup</code> or <code>http://ftw.local:8080/setup</code>, in a browser on the same network. If it prints no address, find the computer in your router's device list.</li>
       </ol>
-      <p class="note">It installs the newest release on a computer with no FTW yet. <strong>If it stops with an error, stop there.</strong> Do not try another way to install. Look the message up in <a href="https://github.com/srcfl/ftw/blob/master/docs/native-beta.md#if-you-already-got-an-error">the error table</a> or ask in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a>. <a href="https://github.com/srcfl/ftw/blob/master/docs/install.md">Step by step</a></p>
+      <p class="note">It installs the newest release on a computer with no FTW yet. <strong>If it stops with an error, stop there.</strong> Do not try another way to install. Give the error text and <a href="#assistant">this guide</a> to your assistant. You can also check <a href="https://github.com/srcfl/ftw/blob/master/docs/native-beta.md#if-you-already-got-an-error">the error table</a>. <a href="https://github.com/srcfl/ftw/blob/master/docs/install.md">Step by step</a></p>
       <p class="note">Already ran FTW? <a href="https://github.com/srcfl/ftw/blob/master/docs/before.md">Read this first</a>. Only one FTW may control a home. FTW 2.x and 3.x get no more updates. Moving to the new line is a new setup: old settings and history do not move yet.</p>
     </section>
 
@@ -77,10 +78,10 @@
 
     <section class="way" id="assistant" aria-labelledby="assistant-title">
       <h3 id="assistant-title"><span>4</span> Set up with an AI assistant</h3>
-      <p>Claude or ChatGPT can set up your home with you, once FTW runs on your computer.</p>
+      <p>Your assistant can guide you through installation. Once connected to FTW, it can read approved diagnostics, help set up devices and guide settings changes.</p>
       <ol>
         <li>Install FTW first, with way <a href="#home-assistant">1</a> or <a href="#linux">2</a>.</li>
-        <li>Finish the setup guide, then connect the assistant under <strong>Settings → Access</strong>. On a new box you can also choose <strong>Set up with ChatGPT or Claude instead</strong> on the first page. Assistants reach your home through FTW Cloud, so accept its terms there. Sign in with the house password if the box asks.</li>
+        <li>On an existing box, connect the assistant under <strong>Settings → Access</strong>. On a new box, choose <strong>Set up with ChatGPT or Claude instead</strong> on the first page. Assistants reach your home through FTW Cloud, so accept its terms there. Sign in with the house password if the box asks.</li>
         <li>Add FTW to your assistant with this address:
           <div class="cmd"><code id="mcp-url">https://cloud.ftw.energy/mcp?profile=public</code><button type="button" class="copy" data-copy="#mcp-url" hidden>Copy</button></div>
           <ul>
@@ -93,7 +94,7 @@
       <p class="note">Need help with the install itself? Give any assistant this page, <code>https://ftw.energy/start</code>, and ask it to help you step by step. Grok, Cursor, Claude Code and Codex use the same address: <a href="/#ai">see the steps</a>. <a href="/privacy#assistants">How access and privacy work</a></p>
     </section>
 
-    <h2 id="setup">Set up your home</h2>
+    <h2 id="setup">Set up your home by hand</h2>
     <p>Open the address, choose <strong>Get started</strong> and answer the setup guide:</p>
     <ul>
       <li>Your country, price zone and main fuse (for example 16, 20 or 25 A, as on your grid contract).</li>
@@ -111,6 +112,7 @@
 
     <h2 id="help">Get help</h2>
     <ul>
+      <li><a href="#assistant">Connect your assistant</a> and describe what you tried, the result and any error you saw. It can help you check the affected equipment and settings.</li>
       <li>Ask other owners and the people who build FTW in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a>, or in <a href="https://discord.gg/25xcBzQaux" hreflang="sv" lang="sv">Discord på svenska</a>.</li>
       <li>Email <a href="mailto:support@sourceful.energy">support@sourceful.energy</a>. We and other owners help when we can. See the <a href="https://github.com/srcfl/ftw/blob/master/SUPPORT.md">support policy</a>.</li>
     </ul>
