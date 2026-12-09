@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your FTW box | FTW</title>
+  <meta name="description" content="Start your FTW box: connect it by cable or Wi-Fi, open http://ftw.local, then set it up with ChatGPT, Claude or step by step.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://ftw.energy/box">
+  <link rel="alternate" hreflang="en" href="https://ftw.energy/box">
+  <link rel="alternate" hreflang="sv" href="https://ftw.energy/sv/box">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sourceful.css?v=planband-1">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="FTW home"><img src="/brand/svg/ftw-mark.svg" alt="FTW" class="brand-mark" width="56" height="30"></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/start">Get started</a>
+        <a href="https://srcfl.github.io/device-drivers/">Device catalog</a>
+        <a href="/sv/box" hreflang="sv" lang="sv">Svenska</a>
+        <a class="nav-cta" href="https://app.ftw.energy/">Try the demo <span aria-hidden="true">↗</span></a>
+      </nav>
+      <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation">
+        <a href="/">FTW</a>
+        <a href="/start">Get started</a>
+        <a href="https://srcfl.github.io/device-drivers/">Device catalog</a>
+        <a href="/sv/box" hreflang="sv" lang="sv">Svenska</a>
+      </nav></details>
+    </div>
+  </header>
+
+  <main id="content" class="doc"><div class="wrap">
+    <p class="section-kicker">FTW · Public beta</p>
+    <h1>Your FTW box</h1>
+    <p class="doc-lede">The box runs FTW. It plans your battery, car and solar from prices and weather, and controls them. Getting it going takes about ten minutes.</p>
+
+    <h2 id="connect">1. Connect the box</h2>
+    <section class="way" id="cable" aria-labelledby="cable-title">
+      <h3 id="cable-title">With a network cable (best)</h3>
+      <ol>
+        <li>Plug the cable into your router, then plug in the power.</li>
+        <li>Wait two minutes. On a phone or computer on the same network, open the box:<br>
+          <a class="btn btn-primary" href="http://ftw.local">Open my box</a> <code>http://ftw.local</code></li>
+      </ol>
+    </section>
+    <section class="way" id="wifi" aria-labelledby="wifi-title">
+      <h3 id="wifi-title">Without a cable</h3>
+      <ol>
+        <li>Plug in the power and wait two minutes.</li>
+        <li>Scan the Wi-Fi code on the box's label with your phone's camera. Or join the network the label names, <code>FTW-</code> and four characters, with the password on the label.</li>
+        <li>A page opens by itself. If not, open <code>http://10.42.0.1</code>. Choose your home Wi-Fi, type its password and choose <strong>Join</strong>.</li>
+        <li>Connect your phone to your home Wi-Fi again and open <a href="http://ftw.local"><code>http://ftw.local</code></a>.</li>
+      </ol>
+    </section>
+
+    <h2 id="setup">2. Set it up</h2>
+    <p>The box's first page offers two ways. Have your equipment's own app at hand: it lets you take control back.</p>
+    <ul>
+      <li><strong>Set up with ChatGPT or Claude.</strong> The box restarts and asks which assistant you use. Choose it, then choose <strong>Allow</strong> on the page that opens. Your assistant sets up the rest with you. <a href="/start#assistant">Other assistants</a></li>
+      <li><strong>Set up step by step.</strong> The box asks for your country, price zone, main fuse and devices, and a house password. <a href="/start#setup">What it asks</a></li>
+    </ul>
+
+    <h2 id="phone">3. Add your phone</h2>
+    <p>Get <a href="https://apps.apple.com/app/ftw-energy/id6822024949">FTW Energy for iPhone</a>. On the box, open <strong>Settings → FTW app</strong>, choose <strong>Show pairing code</strong> and scan it with the app. Android is an early test build: ask in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a>.</p>
+
+    <h2 id="help">If it does not open</h2>
+    <ul>
+      <li><strong>Wait two more minutes.</strong> The first start takes longer.</li>
+      <li><strong>Use the same network as the box:</strong> not a guest network, and not mobile data.</li>
+      <li><strong><code>ftw.local</code> still does not open.</strong> Some routers and older Android phones do not pass <code>.local</code> names. While the box is new, it keeps its own Wi-Fi open even on a cable: join it with the label's code, and its page shows the box's address on your home network. Or find <code>ftw</code> in your router's list of devices and open its address.</li>
+      <li><strong>The box's page said the password was wrong</strong>, or that it could not find your network: check the password, or move the box closer to the router. It cannot join a network that asks for a user name.</li>
+      <li><strong>You changed your Wi-Fi later.</strong> After a few minutes without its network, the box opens its own again. Join it and choose the new network.</li>
+    </ul>
+
+    <h2 id="safe">What the box does</h2>
+    <ul>
+      <li>Nobody can log in to it from the network, and its own Wi-Fi uses the password on its label.</li>
+      <li>It installs security updates for its system by itself. FTW updates when you choose.</li>
+      <li>Your data stays in your home until you connect the app or an assistant through FTW Cloud. <a href="/privacy">Privacy</a></li>
+    </ul>
+    <p>Stuck? Ask in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a>, in <a href="https://discord.gg/25xcBzQaux" hreflang="sv" lang="sv">Discord på svenska</a>, or email <a href="mailto:support@sourceful.energy">support@sourceful.energy</a>. <a href="https://github.com/srcfl/ftw/blob/master/docs/ftw-box.md">Details for experts</a></p>
+  </div></main>
+
+  <footer><div class="wrap footer-bottom"><span>© Sourceful Labs AB and FTW contributors</span><a href="https://www.sourceful.energy/">sourceful.energy <span aria-hidden="true">↗</span></a></div></footer>
+  <script src="/navigation.js?v=1" defer></script>
+</body>
+</html>
