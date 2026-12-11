@@ -43,25 +43,25 @@
     <div class="wrap">
       <p class="section-kicker">FTW apps, Cloud and the FTW plugin</p>
       <h1>Privacy</h1>
-      <p class="updated">Updated 8 December 2026</p>
+      <p class="updated">Updated 11 December 2026</p>
 
       <p class="doc-lede">Your box keeps the energy record; your phone keeps a recent copy. The app reaches your box through FTW Cloud, which carries the connection encrypted end to end and cannot read it. While FTW Cloud is on, your box also sends it a readable copy of your home, as described below; turning FTW Cloud off stops it. The app does not track you across apps or sites. The project statistics are described below.</p>
 
-      <p>This page covers the FTW app for iPhone and Apple Watch, the web app at app.ftw.energy, the Android test build, FTW Cloud, and the FTW plugin for AI assistants such as Grok Bot, Cursor, Claude, ChatGPT and Codex, including its MCP connection, <a href="#research">research sharing</a> from your box, and the <a href="#email">news and box waitlist sign-ups</a> on this website. Sourceful Labs AB, Sweden, makes the app and runs FTW Cloud and research.ftw.energy. The FTW box is software you run yourself; its <a href="https://github.com/srcfl/ftw">documentation</a> describes what it sends.</p>
+      <p>This page covers the FTW app for iPhone, Apple Watch and Android, the web app at app.ftw.energy, FTW Cloud, and the FTW plugin for AI assistants such as Grok Bot, Cursor, Claude, ChatGPT and Codex, including its MCP connection, <a href="#research">research sharing</a> from your box, and the <a href="#email">news and box waitlist sign-ups</a> on this website. Sourceful Labs AB, Sweden, makes the app and runs FTW Cloud and research.ftw.energy. The FTW box is software you run yourself; its <a href="https://github.com/srcfl/ftw">documentation</a> describes what it sends.</p>
 
       <h2>What stays on your box</h2>
       <p>Your box reads your meters, solar, battery and charger, keeps the history and makes the plan. That record stays on the box. The app asks the box for what it shows and sends the box what you choose, such as a charging goal.</p>
 
       <h2>What the app keeps on your phone</h2>
       <ul>
-        <li>The keys that let this phone talk to your box, in the iPhone keychain. They stay on this phone and are not backed up to iCloud.</li>
+        <li>The keys that let this phone talk to your box, in the iPhone keychain or the Android Keystore. They stay on this phone and are not backed up to iCloud or Google.</li>
         <li>The last readings, prices, plan, History and car level, so the app can show your home before it reconnects. Each one keeps the time it was read.</li>
-        <li>A copy of the prices, the plan, the car level and today's grid energy that the widgets read. Widgets read nothing else.</li>
+        <li>On iPhone, a copy of the prices, the plan, the car level and today's grid energy that the widgets read. Widgets read nothing else.</li>
       </ul>
       <p>Delete the app to remove what it keeps. The box owner can also withdraw a phone's access from the box.</p>
 
       <h2>Passkeys</h2>
-      <p>When you pair, the app creates a passkey for app.ftw.energy in your password manager, for example iCloud Keychain. The passkey protects pairing and commands that change things; reading needs no passkey. The key this phone uses with your box stays in the iPhone keychain and leaves the phone nowhere. Your password manager keeps the passkey; Sourceful never receives it.</p>
+      <p>When you pair, the app creates a passkey for app.ftw.energy in your password manager, for example iCloud Keychain or Google Password Manager. The passkey protects pairing and commands that change things; reading needs no passkey. The key this phone uses with your box stays in the iPhone keychain or the Android Keystore and leaves the phone nowhere. Your password manager keeps the passkey; Sourceful never receives it.</p>
 
       <h2>FTW Cloud</h2>
       <p>The app and the watch reach your box through FTW Cloud at cloud.ftw.energy, which runs in Stockholm, Sweden, on Amazon Web Services. Your box connects to FTW Cloud once you pair a phone. The app and the box encrypt the connection end to end (Noise protocol) before it leaves them. FTW Cloud has no key for it and cannot read or change what it carries.</p>
@@ -93,14 +93,17 @@
       <p>The relay at relay.ftw.energy and the key escrow for the web app were shut down on 28 November 2026. All remote connections use FTW Cloud. An older app or box that only knows the relay cannot connect until you update it.</p>
 
       <h2>No ads or tracking across services</h2>
-      <p>The app has no advertising and does not track you across apps or websites. It talks to FTW Cloud and Apple's push service. The project statistics and the Cloud terms are described below.</p>
+      <p>The app has no advertising and does not track you across apps or websites. It talks to FTW Cloud and, on iPhone, Apple's push service. The project statistics and the Cloud terms are described below.</p>
       <p>The camera reads the pairing code from your box and nothing else.</p>
 
       <h2>Apple</h2>
       <p>Apple runs the App Store and TestFlight under <a href="https://www.apple.com/legal/privacy/">its own privacy policy</a>. If you share analytics with app developers in your iPhone settings, Apple sends us crash reports and usage numbers that do not name you. If you test through TestFlight, Apple shares your name, email address, crash reports and any feedback you send with us.</p>
 
+      <h2>Google</h2>
+      <p>Google runs Google Play under <a href="https://policies.google.com/privacy">its own privacy policy</a>. If you share usage and diagnostics in your Android settings, Google sends us crash reports and usage numbers that do not name you. When you pair on Android, Google's Credential Manager makes the passkey in the password manager you choose.</p>
+
       <h2 id="assistants">Assistants and the FTW plugin</h2>
-      <p>You can let an assistant, such as Grok Bot, Cursor, Claude, ChatGPT or Codex, read your home through FTW Cloud at cloud.ftw.energy/mcp, and act on it if you allow that too. Nothing reaches an assistant until you approve it, on your phone with Face ID or on your box's own page with the house password. It reads by default; control is a separate choice. Control lasts minutes at a time, within limits your box sets, and your box asks you before any lasting change. Access lasts as long as you choose, from a day up to a year, and you can renew it or end it at any time.</p>
+      <p>You can let an assistant, such as Grok Bot, Cursor, Claude, ChatGPT or Codex, read your home through FTW Cloud at cloud.ftw.energy/mcp, and act on it if you allow that too. Nothing reaches an assistant until you approve it, on your phone with Face ID or a fingerprint or on your box's own page with the house password. It reads by default; control is a separate choice. Control lasts minutes at a time, within limits your box sets, and your box asks you before any lasting change. Access lasts as long as you choose, from a day up to a year, and you can renew it or end it at any time.</p>
       <p>This connection is not end to end between you and your box. The assistant runs outside your home, so FTW Cloud opens the encrypted connection to your box for it. FTW Cloud makes a key for each assistant you approve and keeps it sealed by Amazon's key service (AWS KMS), which only that part of FTW Cloud may use. FTW Cloud reads the assistant's questions and your box's answers while it passes them on, holds them in memory only, and keeps none of them. Sourceful does not use them to train AI models. When a request fails, it logs the tool's name, not what was read.</p>
       <p>For each assistant, FTW Cloud keeps its name and web address as the assistant gives them, the public half of its key, which home it may reach, what it may do and until when, and hashes of its access tokens. Your box keeps a record of what each assistant read and did for 90 days.</p>
       <p>FTW Cloud sends the owner's phones a short notice through Apple's push service when an assistant gets access, asks for a change or is about to lose access. The notice that an assistant got access names it.</p>
