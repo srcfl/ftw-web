@@ -43,25 +43,25 @@
     <div class="wrap">
       <p class="section-kicker">FTW-appar, Cloud och FTW-pluginet</p>
       <h1>Integritet</h1>
-      <p class="updated">Uppdaterad 8 december 2026</p>
+      <p class="updated">Uppdaterad 11 december 2026</p>
 
       <p class="doc-lede">Boxen sparar energihistoriken och telefonen en aktuell kopia. Appen når boxen genom FTW Cloud, som för anslutningen vidare krypterad från ände till ände och inte kan läsa den. Medan FTW Cloud är på skickar boxen också en läsbar kopia av ditt hem dit, som beskrivs nedan; stänger du av FTW Cloud upphör kopian. Appen spårar dig inte mellan appar eller sajter. Projektstatistiken beskrivs nedan.</p>
 
-      <p>Den här sidan gäller FTW-appen för iPhone och Apple Watch, webbappen på app.ftw.energy, testbygget för Android, FTW Cloud och FTW-pluginet för AI-assistenter som Grok Bot, Cursor, Claude, ChatGPT och Codex, inklusive dess MCP-anslutning, <a href="#research">delning med forskning</a> från boxen och <a href="#email">anmälan till nyheter och väntelistan</a> på den här webbplatsen. Sourceful Labs AB i Sverige gör appen och driver FTW Cloud och research.ftw.energy. FTW-boxen är programvara som du kör själv. Vad den skickar står i dess <a href="https://github.com/srcfl/ftw">dokumentation</a>.</p>
+      <p>Den här sidan gäller FTW-appen för iPhone, Apple Watch och Android, webbappen på app.ftw.energy, FTW Cloud och FTW-pluginet för AI-assistenter som Grok Bot, Cursor, Claude, ChatGPT och Codex, inklusive dess MCP-anslutning, <a href="#research">delning med forskning</a> från boxen och <a href="#email">anmälan till nyheter och väntelistan</a> på den här webbplatsen. Sourceful Labs AB i Sverige gör appen och driver FTW Cloud och research.ftw.energy. FTW-boxen är programvara som du kör själv. Vad den skickar står i dess <a href="https://github.com/srcfl/ftw">dokumentation</a>.</p>
 
       <h2>Det som stannar i boxen</h2>
       <p>Boxen läser av elmätare, solceller, batteri och laddare, sparar historiken och gör planen. Allt det stannar i boxen. Appen frågar boxen efter det den visar och skickar det du väljer till boxen, till exempel ett laddmål.</p>
 
       <h2>Det appen sparar i telefonen</h2>
       <ul>
-        <li>Nycklarna som låter telefonen prata med boxen, i iPhones nyckelring. De stannar i telefonen och säkerhetskopieras inte till iCloud.</li>
+        <li>Nycklarna som låter telefonen prata med boxen, i iPhones nyckelring eller Androids Keystore. De stannar i telefonen och säkerhetskopieras inte till iCloud eller Google.</li>
         <li>De senaste värdena, priserna, planen, historiken och bilens nivå, så att appen kan visa hemmet innan den har anslutit igen. Varje värde behåller tiden då det lästes.</li>
-        <li>En kopia av priserna, planen, bilens nivå och dagens nätenergi som widgetarna läser. Widgetarna läser inget annat.</li>
+        <li>På iPhone en kopia av priserna, planen, bilens nivå och dagens nätenergi som widgetarna läser. Widgetarna läser inget annat.</li>
       </ul>
       <p>Radera appen för att ta bort det den sparar. Den som äger boxen kan också dra in en telefons åtkomst från boxen.</p>
 
       <h2>Lösenordsnycklar</h2>
-      <p>När du parkopplar skapar appen en lösenordsnyckel för app.ftw.energy i din lösenordshanterare, till exempel iCloud-nyckelringen. Lösenordsnyckeln skyddar parkopplingen och kommandon som ändrar något; att läsa kräver ingen lösenordsnyckel. Nyckeln som telefonen använder mot boxen stannar i iPhones nyckelring och lämnar aldrig telefonen. Lösenordshanteraren behåller lösenordsnyckeln, och Sourceful får den aldrig.</p>
+      <p>När du parkopplar skapar appen en lösenordsnyckel för app.ftw.energy i din lösenordshanterare, till exempel iCloud-nyckelringen eller Googles lösenordshanterare. Lösenordsnyckeln skyddar parkopplingen och kommandon som ändrar något; att läsa kräver ingen lösenordsnyckel. Nyckeln som telefonen använder mot boxen stannar i iPhones nyckelring eller Androids Keystore och lämnar aldrig telefonen. Lösenordshanteraren behåller lösenordsnyckeln, och Sourceful får den aldrig.</p>
 
       <h2>FTW Cloud</h2>
       <p>Appen och klockan når boxen genom FTW Cloud på cloud.ftw.energy, som körs i Stockholm hos Amazon Web Services. Boxen ansluter till FTW Cloud när du parkopplar en telefon. Appen och boxen krypterar anslutningen från ände till ände (Noise-protokollet) innan den lämnar dem. FTW Cloud har ingen nyckel till den och kan inte läsa eller ändra det som går igenom.</p>
@@ -93,14 +93,17 @@
       <p>Reläet på relay.ftw.energy och nyckelförvaret för webbappen lades ned den 28 november 2026. All fjärranslutning går genom FTW Cloud. En äldre app eller box som bara känner till reläet kan inte ansluta förrän du uppdaterar den.</p>
 
       <h2>Ingen reklam eller spårning mellan tjänster</h2>
-      <p>Appen visar ingen reklam och spårar dig inte mellan appar eller webbplatser. Den pratar med FTW Cloud och Apples pushtjänst. Projektstatistiken och villkoren för Cloud beskrivs nedan.</p>
+      <p>Appen visar ingen reklam och spårar dig inte mellan appar eller webbplatser. Den pratar med FTW Cloud och, på iPhone, Apples pushtjänst. Projektstatistiken och villkoren för Cloud beskrivs nedan.</p>
       <p>Kameran läser parkopplingskoden från boxen och inget annat.</p>
 
       <h2>Apple</h2>
       <p>Apple driver App Store och TestFlight enligt <a href="https://www.apple.com/se/legal/privacy/">sin egen integritetspolicy</a>. Om du delar analysdata med apputvecklare i iPhones inställningar skickar Apple oss kraschrapporter och användningssiffror som inte pekar ut dig. Om du testar via TestFlight delar Apple ditt namn, din e-postadress, kraschrapporter och den feedback du skickar med oss.</p>
 
+      <h2>Google</h2>
+      <p>Google driver Google Play enligt <a href="https://policies.google.com/privacy?hl=sv">sin egen integritetspolicy</a>. Om du delar användnings- och diagnostikdata i Androids inställningar skickar Google oss kraschrapporter och användningssiffror som inte pekar ut dig. När du parkopplar på Android skapar Googles Credential Manager lösenordsnyckeln i den lösenordshanterare du väljer.</p>
+
       <h2 id="assistants">Assistenter och FTW-pluginet</h2>
-      <p>Du kan låta en assistent, som Grok Bot, Cursor, Claude, ChatGPT eller Codex, läsa ditt hem genom FTW Cloud på cloud.ftw.energy/mcp, och styra det om du tillåter också det. Inget når en assistent förrän du godkänner den, i telefonen med Face ID eller på boxens egen sida med husets lösenord. Den läser som standard; styrning är ett eget val. Styrning gäller några minuter åt gången, inom gränser som boxen sätter, och boxen frågar dig före varje bestående ändring. Åtkomsten gäller så länge du väljer, från en dag upp till ett år, och du kan förnya eller avsluta den när du vill.</p>
+      <p>Du kan låta en assistent, som Grok Bot, Cursor, Claude, ChatGPT eller Codex, läsa ditt hem genom FTW Cloud på cloud.ftw.energy/mcp, och styra det om du tillåter också det. Inget når en assistent förrän du godkänner den, i telefonen med Face ID eller fingeravtryck eller på boxens egen sida med husets lösenord. Den läser som standard; styrning är ett eget val. Styrning gäller några minuter åt gången, inom gränser som boxen sätter, och boxen frågar dig före varje bestående ändring. Åtkomsten gäller så länge du väljer, från en dag upp till ett år, och du kan förnya eller avsluta den när du vill.</p>
       <p>Den här anslutningen är inte krypterad hela vägen mellan dig och boxen. Assistenten körs utanför ditt hem, så FTW Cloud öppnar den krypterade anslutningen till boxen åt den. FTW Cloud gör en nyckel för varje assistent du godkänner och förvarar den förseglad med Amazons nyckeltjänst (AWS KMS), som bara den delen av FTW Cloud får använda. FTW Cloud läser assistentens frågor och boxens svar medan den skickar dem vidare, håller dem bara i minnet och sparar inget av dem. Sourceful använder dem inte för att träna AI-modeller. När en förfrågan misslyckas loggar den verktygets namn, inte det som lästes.</p>
       <p>För varje assistent sparar FTW Cloud dess namn och webbadress som assistenten själv anger dem, den publika delen av dess nyckel, vilket hem den når, vad den får göra och till när, och hashar av dess åtkomstnycklar. Boxen sparar i 90 dagar vad varje assistent läste och gjorde.</p>
       <p>FTW Cloud skickar en kort avisering till ägarens telefoner genom Apples pushtjänst när en assistent får åtkomst, ber om en ändring eller snart förlorar åtkomsten. Aviseringen om att en assistent har fått åtkomst namnger assistenten.</p>

@@ -18,7 +18,7 @@ complete.
 Use [FTW's vision](https://github.com/srcfl/ftw/blob/master/VISION.md) and
 [roadmap](https://github.com/srcfl/ftw/blob/master/docs/roadmap.md) when writing product copy.
 Explain FTW as a fast local energy core for people, agents and other software.
-Show the iPhone app in the App Store, webapp, Home Assistant app and ChatGPT integration.
+Show the app in the App Store and on Google Play, the webapp, Home Assistant app and ChatGPT integration.
 Send people who want app betas to Discord; the site does not publish a TestFlight link.
 Keep preview integrations and planned features distinct from public releases.
 Do not publish predicted savings as measured results. The savings example on
@@ -145,8 +145,8 @@ with a 302, and the installer picks the release, so the site never names a
 version. Cloudflare Pages applies `_redirects` only to requests that skip the
 worker: keep each source out of `include` in `_routes.json`.
 `tests/install-redirect.test.mjs` checks both. Say what FTW runs on and what
-a home needs, link the device catalog, and say the iPhone app needs FTW
-running at home and Android is an early test build (ask in the FTW Discord). The box waitlist is one row after the
+a home needs, link the device catalog, and say the app needs FTW
+running at home. The box waitlist is one row after the
 paths. Name the Home Assistant app as its store shows it, **FTW (beta)**
 (srcfl/home-assistant-addons#56), on the home page and both support pages.
 Do not call FTW stable until the stable release is out.
@@ -166,6 +166,8 @@ after a failed native install.
 
 - iPhone and Apple Watch app, FTW Energy: https://apps.apple.com/app/ftw-energy/id6822024949
   (Swedish pages use `/se/app/ftw-energy/id6822024949`). App betas go through Discord.
+- Android app, FTW Energy: https://play.google.com/store/apps/details?id=energy.ftw.app
+  (Google Play picks the language, so both languages use this one address).
 - Webapp and interactive demo: https://app.ftw.energy/
 - Home Assistant app: https://github.com/srcfl/ftw/blob/master/docs/home-assistant-app.md
   (the button uses https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsrcfl%2Fhome-assistant-addons)
