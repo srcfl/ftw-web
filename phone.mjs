@@ -1,7 +1,7 @@
 // The iPhone app's Now screen, drawn live on the home page with the app's ring (ring.mjs)
 // and the simulated home (demo-home.mjs), and the same flow at page scale behind it.
-import { drawRing, ringFill, ringStrength, ringEase, waveSpeed, spots, HALF, Follow } from './ring.mjs';
-import { reading, nodes, figure, strip } from './demo-home.mjs';
+import { drawRing, ringFill, ringStrength, ringEase, waveSpeed, spots, HALF, Follow } from './ring.mjs?v=works-with-1';
+import { reading, nodes, figure, strip } from './demo-home.mjs?v=works-with-1';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const colors = { solar: '#ffe14d', gives: '#ffb000', stores: '#18d9ff', grid: '#ff5fa8', car: '#b69cff' };

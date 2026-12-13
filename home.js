@@ -1,6 +1,6 @@
-import { hours, withoutPlan, withPlan } from '/savings-model.mjs';
-import { mountNow, mountFlow } from '/phone.mjs';
-import * as D from '/dial.mjs';
+import { hours, withoutPlan, withPlan } from '/savings-model.mjs?v=works-with-1';
+import { mountNow, mountFlow } from '/phone.mjs?v=works-with-1';
+import * as D from '/dial.mjs?v=works-with-1';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (selector, root = document) => root.querySelector(selector);

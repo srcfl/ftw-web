@@ -6,7 +6,7 @@
 // ring in three inks by the thirds of the turn's prices. The sun is a thin arc inside the
 // band with an orb where it is strongest, the car a dotted violet arc with its goal.
 // This file holds the numbers and the words; home.js draws them.
-import { hours, withPlan, battery } from './savings-model.mjs';
+import { hours, withPlan, battery } from './savings-model.mjs?v=works-with-1';
 
 // The example's now: 23:00, so the turn holds the car's night, the battery's top-up at
 // 03:00, its morning run and tomorrow's sun.

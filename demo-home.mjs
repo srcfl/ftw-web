@@ -2,7 +2,7 @@
 // four moments, one reading a second. Positive kW comes into the home, negative leaves it.
 // The grid covers whatever the rest leave, so every reading balances; while the plan holds
 // the grid at zero, the battery follows the house instead, as FTW's control does.
-import { hours, spot, fees, load, withPlan, battery as pack } from './savings-model.mjs';
+import { hours, spot, fees, load, withPlan, battery as pack } from './savings-model.mjs?v=works-with-1';
 
 const at = (h, key) => withPlan.rows[hours.indexOf(h)][key];
 
