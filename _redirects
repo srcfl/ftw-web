@@ -7,3 +7,9 @@
 
 # The address to give someone who wants to connect Claude: the assistant way on the start page.
 /claude /start#assistant 302
+
+# The address every FTW app links to for help from the community. Change the
+# invite here and every app follows. /sv/discord opens the Swedish channel on
+# the same server.
+/discord https://discord.gg/UK2ygPBu8N 302
+/sv/discord https://discord.gg/25xcBzQaux 302

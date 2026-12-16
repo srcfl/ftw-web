@@ -99,3 +99,13 @@ test('each sign-up form still has the fields home.js reads', () => {
     assert.match(form, /class="form-status"/);
   }
 });
+
+test('/discord and /sv/discord send a 302 to the FTW Discord, which every app links to', () => {
+  const invite = /^https:\/\/discord\.gg\/[A-Za-z0-9]+$/;
+  for (const source of ['/discord', '/sv/discord']) {
+    const rule = rules().find(r => r.source === source);
+    assert.ok(rule, `_redirects has a rule for ${source}`);
+    assert.match(rule.destination, invite);
+    assert.equal(rule.code, 302, 'a 302, so browsers do not keep an old invite');
+  }
+});
