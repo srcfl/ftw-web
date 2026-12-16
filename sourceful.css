@@ -332,6 +332,12 @@ html { scroll-padding-top: 84px; }
 .doc .copy.done { border-color: var(--confirmed); color: var(--confirmed); }
 .doc .copy:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 .doc ol > li > ul { margin-top: 10px; }
+/* A whole app screen beside the steps it belongs to (/box). */
+.doc .phone-shot { float: right; width: 210px; margin: 4px 0 20px 32px; }
+.doc .phone-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.doc .phone-shot figcaption { margin-top: 8px; color: var(--muted); font: 500 11px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.doc .phone-shot ~ h2 { clear: both; }
+@media (max-width: 620px) { .doc .phone-shot { float: none; width: 220px; margin: 0 0 24px; } }
 
 /* /devices: every make FTW works with, drawn by devices/make.mjs from the device catalog. */
 .devices .steps { padding-left: 22px; }
