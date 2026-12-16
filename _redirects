@@ -13,3 +13,8 @@
 # the same server.
 /discord https://discord.gg/UK2ygPBu8N 302
 /sv/discord https://discord.gg/25xcBzQaux 302
+
+# The design review that stood here is gone. Old links to it land on the home page.
+# Pages needs both lines: "/future/*" does not match "/future".
+/future / 302
+/future/* / 302
