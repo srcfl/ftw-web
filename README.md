@@ -110,6 +110,21 @@ the install line, the Home Assistant button and the MCP address on each page.
 Pages would serve the home page with a 200. Every internal link must point at
 a page that exists; the test checks them.
 
+## The box page
+
+`/box` (`box.html`) and `/sv/box` are where an FTW box sends its owner: the
+app first, then the box found over Bluetooth, its devices, and the plan. They
+describe the app's own setup, so their words are the app's (`NodeWords` in
+`srcfl/ftw-app`); `tests/box-page.test.mjs` checks them. A box is on the air
+for 90 seconds after it starts, so the page has the owner get the app before
+plugging it in. A home set up from the app measures only until its price area
+and main fuse are known; say so for as long as that is true.
+
+The pictures `assets/ftw-box-*.webp` are whole screens from the app's commit
+`bee90f43` (1.2) on an iPhone 17 Pro simulator (iOS 27.2), at 600 px wide. The
+first screen comes from `PairingTests` (`-FTWStartOver YES`), the devices from
+`-FTWDeviceSetup pretend`, a simulated home.
+
 ## Works with
 
 `/devices` and `/sv/devices` list every make FTW works with, by kind, with

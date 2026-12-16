@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Your FTW box | FTW</title>
-  <meta name="description" content="Start your FTW box: connect it by cable or Wi-Fi, open http://ftw.local, then set it up with ChatGPT, Claude or step by step.">
+  <meta name="description" content="Set up your FTW box from your phone: plug it in, tap Discover FTW box in the FTW app, give it your Wi-Fi and add your devices.">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://ftw.energy/box">
   <link rel="alternate" hreflang="en" href="https://ftw.energy/box">
   <link rel="alternate" hreflang="sv" href="https://ftw.energy/sv/box">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/sourceful.css?v=planband-1">
+  <link rel="stylesheet" href="/sourceful.css?v=box-1">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -36,53 +36,48 @@
   <main id="content" class="doc"><div class="wrap">
     <p class="section-kicker">FTW · Public beta</p>
     <h1>Your FTW box</h1>
-    <p class="doc-lede">The box runs FTW. It plans your battery, car and solar from prices and weather, and controls them. Getting it going takes about ten minutes.</p>
+    <p class="doc-lede">The box runs FTW in your home. You set it up beside it, with the FTW app on your phone. You need no network cable and no code to scan.</p>
 
-    <h2 id="connect">1. Connect the box</h2>
-    <section class="way" id="cable" aria-labelledby="cable-title">
-      <h3 id="cable-title">With a network cable (best)</h3>
-      <ol>
-        <li>Plug the cable into your router, then plug in the power.</li>
-        <li>Wait two minutes. On a phone or computer on the same network, open the box:<br>
-          <a class="btn btn-primary" href="http://ftw.local">Open my box</a> <code>http://ftw.local</code></li>
-      </ol>
-    </section>
-    <section class="way" id="wifi" aria-labelledby="wifi-title">
-      <h3 id="wifi-title">Without a cable</h3>
-      <ol>
-        <li>Plug in the power and wait two minutes.</li>
-        <li>Scan the Wi-Fi code on the box's label with your phone's camera. Or join the network the label names, <code>FTW-</code> and four characters, with the password on the label.</li>
-        <li>A page opens by itself. If not, open <code>http://10.42.0.1</code>. Choose your home Wi-Fi, type its password and choose <strong>Join</strong>.</li>
-        <li>Connect your phone to your home Wi-Fi again and open <a href="http://ftw.local"><code>http://ftw.local</code></a>.</li>
-      </ol>
-    </section>
+    <h2 id="app">1. Get the app first</h2>
+    <p>FTW Energy is free: <a href="https://apps.apple.com/app/ftw-energy/id6822024949">for iPhone</a> (iOS 26 or later) and <a href="https://play.google.com/store/apps/details?id=energy.ftw.app">for Android</a> (Android 13 or later). Turn on Bluetooth, and be on the Wi-Fi the box will use.</p>
 
-    <h2 id="setup">2. Set it up</h2>
-    <p>The box's first page offers two ways. Have your equipment's own app at hand: it lets you take control back.</p>
+    <h2 id="connect">2. Plug in the box and find it</h2>
+    <figure class="phone-shot"><img src="/assets/ftw-box-start.webp" alt="The FTW app's first screen, with the button Discover FTW box" width="600" height="1305" loading="lazy"></figure>
+    <ol>
+      <li>Put the box where your Wi-Fi reaches, and plug in the power.</li>
+      <li>Hold your phone beside it and tap <strong>Discover FTW box</strong>. The box needs a minute or two to start. If the app does not find it, tap again.</li>
+      <li id="wifi">Give the box your Wi-Fi.
+        <ul>
+          <li><strong>iPhone:</strong> tap <strong>Set Up</strong> on the card, then let your iPhone share its Wi-Fi with the box. You can also type a network yourself.</li>
+          <li><strong>Android:</strong> say yes when the phone asks to pair, then type your Wi-Fi's name and password.</li>
+        </ul></li>
+      <li>Save a passkey with your face, fingerprint or screen lock. It is the key to your box.</li>
+    </ol>
+    <p class="note" id="cable">A network cable to your router works too. The box is then online at once, and the app skips the Wi-Fi step.</p>
+
+    <h2 id="devices">3. Add your devices</h2>
+    <figure class="phone-shot"><img src="/assets/ftw-box-devices.webp" alt="The FTW app's Your devices step, with a meter found on the network. Simulated home." width="600" height="1305" loading="lazy"><figcaption>Simulated home</figcaption></figure>
+    <p>The box looks for inverters, batteries and meters on your network and shows them one at a time. Tap <strong>Add</strong> for each one that is yours. Leave <strong>Measures the whole home</strong> on for the meter where your home meets the grid.</p>
+    <p>Then tap <strong>Go to my home</strong>. You see where the power flows, live.</p>
+
+    <h2 id="setup">4. Turn on the plan</h2>
+    <p>At first the box only measures. It controls nothing until it knows your price area and your main fuse, and you have said yes. Ask ChatGPT or Claude to finish the setup with you: <a href="/start#assistant">connect an assistant</a>. Keep each device's own app: it lets you take control back.</p>
+
+    <h2 id="help">If the app does not find the box</h2>
     <ul>
-      <li><strong>Set up with ChatGPT or Claude.</strong> The box restarts and asks which assistant you use. Choose it, then choose <strong>Allow</strong> on the page that opens. Your assistant sets up the rest with you. <a href="/start#assistant">Other assistants</a></li>
-      <li><strong>Set up step by step.</strong> The box asks for your country, price zone, main fuse and devices, and a house password. <a href="/start#setup">What it asks</a></li>
-    </ul>
-
-    <h2 id="phone">3. Add your phone</h2>
-    <p>Get <a href="https://apps.apple.com/app/ftw-energy/id6822024949">FTW Energy for iPhone</a>. On the box, open <strong>Settings → FTW app</strong>, choose <strong>Show pairing code</strong> and scan it with the app. Android is an early test build: ask in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a>.</p>
-
-    <h2 id="help">If it does not open</h2>
-    <ul>
-      <li><strong>Wait two more minutes.</strong> The first start takes longer.</li>
-      <li><strong>Use the same network as the box:</strong> not a guest network, and not mobile data.</li>
-      <li><strong><code>ftw.local</code> still does not open.</strong> Some routers and older Android phones do not pass <code>.local</code> names. While the box is new, it keeps its own Wi-Fi open even on a cable: join it with the label's code, and its page shows the box's address on your home network. Or find <code>ftw</code> in your router's list of devices and open its address.</li>
-      <li><strong>The box's page said the password was wrong</strong>, or that it could not find your network: check the password, or move the box closer to the router. It cannot join a network that asks for a user name.</li>
-      <li><strong>You changed your Wi-Fi later.</strong> After a few minutes without its network, the box opens its own again. Join it and choose the new network.</li>
+      <li><strong>Start the box again.</strong> It can be found for a minute and a half after it starts. Unplug it, plug it in, and tap <strong>Discover FTW box</strong> after a minute.</li>
+      <li><strong>Move closer.</strong> Hold the phone within a metre or two of the box, with Bluetooth on.</li>
+      <li><strong>The box can't join your Wi-Fi.</strong> Check the password, move the box closer to the router, or choose another network in the app.</li>
+      <li><strong>No device was found.</strong> Some must be opened for the network first, such as <strong>Modbus TCP</strong> on an inverter. <a href="/devices">What FTW works with</a></li>
     </ul>
 
     <h2 id="safe">What the box does</h2>
     <ul>
-      <li>Nobody can log in to it from the network, and its own Wi-Fi uses the password on its label.</li>
-      <li>It installs security updates for its system by itself. FTW updates when you choose.</li>
-      <li>Your data stays in your home until you connect the app or an assistant through FTW Cloud. <a href="/privacy">Privacy</a></li>
+      <li>It runs at home. If the internet goes away, it keeps running.</li>
+      <li>It gets your Wi-Fi password straight from your phone, over an encrypted Bluetooth connection. The password never goes to FTW Cloud.</li>
+      <li>It connects to FTW Cloud as soon as it is online, so that the app can reach it. Pairing accepts the FTW Cloud terms. <a href="/privacy">What FTW Cloud gets</a></li>
     </ul>
-    <p>Stuck? Ask in the <a href="https://discord.gg/UK2ygPBu8N">FTW Discord</a>, in <a href="https://discord.gg/25xcBzQaux" hreflang="sv" lang="sv">Discord på svenska</a>, or email <a href="mailto:support@sourceful.energy">support@sourceful.energy</a>. <a href="https://github.com/srcfl/ftw/blob/master/docs/ftw-box.md">Details for experts</a></p>
+    <p>Stuck? Ask in the <a href="/discord">FTW Discord</a>, in <a href="/sv/discord" hreflang="sv" lang="sv">Discord på svenska</a>, or email <a href="mailto:support@sourceful.energy">support@sourceful.energy</a>.</p>
   </div></main>
 
   <footer><div class="wrap footer-bottom"><span>© Sourceful Labs AB and FTW contributors</span><a href="https://www.sourceful.energy/">sourceful.energy <span aria-hidden="true">↗</span></a></div></footer>
