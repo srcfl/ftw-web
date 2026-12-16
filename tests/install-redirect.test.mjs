@@ -109,3 +109,12 @@ test('/discord and /sv/discord send a 302 to the FTW Discord, which every app li
     assert.equal(rule.code, 302, 'a 302, so browsers do not keep an old invite');
   }
 });
+
+test('the retired /future page and everything under it land on the home page', () => {
+  for (const source of ['/future', '/future/*']) {
+    const rule = rules().find(r => r.source === source);
+    assert.ok(rule, `_redirects has a rule for ${source}`);
+    assert.equal(rule.destination, '/');
+    assert.equal(rule.code, 302);
+  }
+});
