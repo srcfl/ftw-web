@@ -117,8 +117,8 @@ app first, then the box found over Bluetooth, its devices, and the plan. They
 describe the app's own setup, so their words are the app's (`NodeWords` in
 `srcfl/ftw-app`); `tests/box-page.test.mjs` checks them. A box is on the air
 for 90 seconds after it starts, so the page has the owner get the app before
-plugging it in. A home set up from the app measures only until its price area
-and main fuse are known; say so for as long as that is true.
+plugging it in. The box controls nothing until the owner turns on the plan in
+the app, which offers it only where a battery can be controlled.
 
 The pictures `assets/ftw-box-*.webp` are whole screens from the app's commit
 `bee90f43` (1.2) on an iPhone 17 Pro simulator (iOS 27.2), at 600 px wide. The

@@ -20,8 +20,8 @@ test('the box pages follow the setup in order: the app, the box, the devices, th
 // The words are the app's own (NodeWords in srcfl/ftw-app), so an owner finds them on the screen.
 test('the box pages name the buttons as the app shows them', () => {
   const words = {
-    'box.html': ['Discover FTW box', 'Add', 'Measures the whole home', 'Go to my home'],
-    'sv/box.html': ['Hitta FTW-box', 'Lägg till', 'Mäter hela hemmet', 'Till mitt hem']
+    'box.html': ['Discover FTW box', 'Add', 'Measures the whole home', 'Turn on the plan', 'Later'],
+    'sv/box.html': ['Hitta FTW-box', 'Lägg till', 'Mäter hela hemmet', 'Slå på planen', 'Senare']
   };
   for (const [page, labels] of Object.entries(words)) {
     const html = read(page);
@@ -29,13 +29,13 @@ test('the box pages name the buttons as the app shows them', () => {
   }
 });
 
-// A box is on the air for 90 seconds after it starts (Awake in FTW's go/internal/nearby), and a home
-// set up from the app measures only until its price area and main fuse are known.
+// A box is on the air for 90 seconds after it starts (Awake in FTW's go/internal/nearby), and controls
+// nothing until its owner turns on the plan.
 test('the box pages say how long a box can be found, and that it measures before it controls', () => {
   assert.match(read('box.html'), /a minute and a half after it starts/);
   assert.match(read('sv/box.html'), /en och en halv minut efter att den har startat/);
-  assert.match(read('box.html'), /At first the box only measures/);
-  assert.match(read('sv/box.html'), /Först mäter boxen bara/);
+  assert.match(read('box.html'), /Until you turn it on, the box only measures/);
+  assert.match(read('sv/box.html'), /Tills du slår på planen mäter boxen bara/);
 });
 
 test('the pictures on the box pages are there, whole screens at their stated size', () => {
