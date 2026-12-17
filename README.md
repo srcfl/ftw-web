@@ -40,6 +40,12 @@ now|plan|car|history|price -FTWHistorySpan today -AppleLanguages (en)`.
 `ftw-ios-now-ring.webp` is also the page's preview image. All use simulated
 data.
 
+The box page's pictures (`ftw-box-*.webp`) are whole screens in English and
+Swedish from the app at `6012c69` (1.2.1) on an iPhone 17 simulator, with its
+pretend box and the demo home. `ftw-box-card.webp` and `ftw-box-share.webp`
+are iOS's own cards, which a simulator does not have, from an iPhone 17 set
+to English. Take them again when the app's setup changes.
+
 Now on the home page is not a recording. `phone.mjs` draws it live in a
 drawn iPhone 17 Pro, in the app's points, with the app's ring rules ported to
 `ring.mjs` from `Flow.swift` and `FlowDiagram.swift`. The layout, the strip

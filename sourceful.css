@@ -332,12 +332,13 @@ html { scroll-padding-top: 84px; }
 .doc .copy.done { border-color: var(--confirmed); color: var(--confirmed); }
 .doc .copy:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 .doc ol > li > ul { margin-top: 10px; }
-/* A whole app screen beside the steps it belongs to (/box). */
-.doc .phone-shot { float: right; width: 210px; margin: 4px 0 20px 32px; }
-.doc .phone-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
-.doc .phone-shot figcaption { margin-top: 8px; color: var(--muted); font: 500 11px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
-.doc .phone-shot ~ h2 { clear: both; }
-@media (max-width: 620px) { .doc .phone-shot { float: none; width: 220px; margin: 0 0 24px; } }
+/* The whole app screens of a step, in order (/box). On a narrow screen they scroll sideways. */
+.doc .phone-shots { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; margin: 22px 0 26px; }
+.doc .phone-shots figure { margin: 0; }
+.doc .phone-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.doc .phone-shots figcaption { margin-top: 10px; color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.35; }
+.doc .phone-shots:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+@media (max-width: 620px) { .doc .phone-shots { grid-auto-columns: 62%; gap: 16px; margin-right: -18px; padding: 0 18px 10px 0; overflow-x: auto; scroll-snap-type: x proximity; } .doc .phone-shots figure { scroll-snap-align: start; } }
 
 /* /devices: every make FTW works with, drawn by devices/make.mjs from the device catalog. */
 .devices .steps { padding-left: 22px; }

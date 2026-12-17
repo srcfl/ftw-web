@@ -20,7 +20,7 @@ test('the box pages follow the setup in order: the app, the box, the devices, th
 // The words are the app's own (NodeWords in srcfl/ftw-app), so an owner finds them on the screen.
 test('the box pages name the buttons as the app shows them', () => {
   const words = {
-    'box.html': ['Discover FTW box', 'Add', 'Measures the whole home', 'Turn on the plan', 'Later'],
+    'box.html': ['Discover FTW box', 'Set Up', 'Automatically Share', 'Add', 'Measures the whole home', 'Turn on the plan', 'Later'],
     'sv/box.html': ['Hitta FTW-box', 'Lägg till', 'Mäter hela hemmet', 'Slå på planen', 'Senare']
   };
   for (const [page, labels] of Object.entries(words)) {
@@ -40,8 +40,8 @@ test('the box pages say how long a box can be found, and that it measures before
 
 test('the pictures on the box pages are there, whole screens at their stated size', () => {
   for (const page of pages) {
-    const shots = [...read(page).matchAll(/<img src="(\/assets\/[^"]+)" alt="([^"]+)" width="600" height="(\d+)"/g)];
-    assert.equal(shots.length, 2, page);
+    const shots = [...read(page).matchAll(/<img src="(\/assets\/[^"]+)" alt="([^"]+)" width="600" height="1304"/g)];
+    assert.equal(shots.length, 7, page);
     for (const [, src] of shots) assert.ok(existsSync(at(src.slice(1))), `${page}: ${src}`);
   }
 });
