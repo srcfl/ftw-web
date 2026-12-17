@@ -337,25 +337,27 @@ html { scroll-padding-top: 84px; }
 .box { padding: 48px 0 72px; }
 .box h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
 .box .doc-lede { margin-bottom: 0; }
-.doc .box-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px 28px; margin: 28px 0 18px; padding: 0; list-style: none; }
+.doc .box-steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 30px 22px; margin: 28px 0 18px; padding: 0; list-style: none; }
 .doc .box-steps li { margin: 0; }
-.doc .box-steps .shot { display: block; width: 148px; margin-bottom: 12px; aspect-ratio: 600 / 1304; border-radius: 16px; overflow: hidden; background: #04060e; }
+.doc .box-steps .prep { grid-column: span 3; max-width: 440px; }
+.doc .box-steps .stores { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 10px; }
+.doc .box-steps .stores img { display: block; height: 44px; width: auto; }
+.doc .box-steps .shot { display: block; max-width: 160px; margin-bottom: 12px; aspect-ratio: 600 / 1304; border-radius: 16px; overflow: hidden; background: #04060e; }
 .doc .box-steps .shot img { display: block; width: 100%; height: auto; }
-.doc .box-steps .shot.app { display: grid; place-items: center; }
-.doc .box-steps .shot.app img { width: 76px; }
 .doc .box-steps a.shot:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 .doc .box-steps h2 { margin: 0 0 4px; font-size: 17px; line-height: 1.25; letter-spacing: -0.01em; }
 .doc .box-steps h2 span { margin-right: 8px; color: var(--signal); font: 500 12px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; }
 .doc .box-steps p { margin: 0; font-size: 14px; line-height: 1.45; overflow-wrap: break-word; }
+.doc .box-legal { margin: 18px 0 0; color: var(--muted); font-size: 12px; }
 .doc .box-more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 48px; }
 .doc .box-more h2 { margin: 26px 0 10px; font-size: 19px; }
 .doc .box-more li { font-size: 15px; line-height: 1.5; }
 .doc .box-more li + li { margin-top: 6px; }
-@media (max-width: 820px) { .doc .box-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1000px) { .doc .box-steps { grid-template-columns: repeat(3, 1fr); } .doc .box-steps .prep { grid-column: 1 / -1; } }
 @media (max-width: 620px) {
   .box { padding: 32px 0 56px; }
-  .doc .box-steps { gap: 24px 16px; }
-  .doc .box-steps .shot { width: 116px; border-radius: 13px; }
+  .doc .box-steps { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+  .doc .box-steps .shot { max-width: 124px; border-radius: 14px; }
   .doc .box-more { grid-template-columns: 1fr; }
 }
 

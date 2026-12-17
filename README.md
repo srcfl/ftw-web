@@ -45,6 +45,8 @@ Swedish from the app at `6012c69` (1.2.1) on an iPhone 17 simulator, with its
 pretend box and the demo home. `ftw-box-card.webp` and `ftw-box-share.webp`
 are iOS's own cards, which a simulator does not have, from an iPhone 17 set
 to English. Take them again when the app's setup changes.
+The store badges on that page are Apple's and Google's own, unchanged but for
+the empty edge around Google's.
 
 Now on the home page is not a recording. `phone.mjs` draws it live in a
 drawn iPhone 17 Pro, in the app's points, with the app's ring rules ported to

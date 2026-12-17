@@ -9,7 +9,7 @@ const pages = ['box.html', 'sv/box.html'];
 test('the box pages show the setup as eight numbered steps in order', () => {
   for (const page of pages) {
     const html = read(page);
-    const steps = [...html.matchAll(/<li id="(\w+)">.*?<h2><span>(\d)<\/span>/g)].map(([, id, n]) => n + id);
+    const steps = [...html.matchAll(/<li id="(\w+)"[^>]*>.*?<h2><span>(\d)<\/span>/g)].map(([, id, n]) => n + id);
     assert.deepEqual(steps, ['1app', '2cable', '3connect', '4pair', '5wifi', '6devices', '7setup', '8home'], page);
     assert.ok(html.indexOf('<section id="help">') > html.indexOf('</ol>'), `${page} has the help after the steps`);
     assert.match(html, /apps\.apple\.com\/(se\/)?app\/ftw-energy\/id6822024949/, page);
@@ -41,7 +41,7 @@ test('the box pages say how long a box can be found, and that it measures before
 test('the pictures on the box pages are there, whole screens at their stated size', () => {
   for (const page of pages) {
     const shots = [...read(page).matchAll(/<img src="(\/assets\/[^"]+)" alt="([^"]+)" width="600" height="1304"/g)];
-    assert.equal(shots.length, 7, page);
+    assert.equal(shots.length, 6, page);
     for (const [, src] of shots) assert.ok(existsSync(at(src.slice(1))), `${page}: ${src}`);
   }
 });
@@ -55,7 +55,7 @@ test('the two box pages point at each other, and the other pages point at them',
 
 // A cable is steadier than Wi-Fi, so the page asks for one before it speaks of Wi-Fi.
 test('the box pages put the network cable first, then Wi-Fi', () => {
-  for (const [page, cable] of [['box.html', 'Best: a network cable.'], ['sv/box.html', 'Bäst: en nätverkskabel.']]) {
+  for (const [page, cable] of [['box.html', 'Best: a network cable'], ['sv/box.html', 'Bäst: en nätverkskabel']]) {
     const html = read(page);
     assert.ok(html.includes(`<strong>${cable}</strong>`), page);
     assert.ok(html.indexOf('id="cable"') < html.indexOf('id="wifi"'), page);
