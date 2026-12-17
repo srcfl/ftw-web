@@ -332,13 +332,33 @@ html { scroll-padding-top: 84px; }
 .doc .copy.done { border-color: var(--confirmed); color: var(--confirmed); }
 .doc .copy:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 .doc ol > li > ul { margin-top: 10px; }
-/* The whole app screens of a step, in order (/box). On a narrow screen they scroll sideways. */
-.doc .phone-shots { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; margin: 22px 0 26px; }
-.doc .phone-shots figure { margin: 0; }
-.doc .phone-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
-.doc .phone-shots figcaption { margin-top: 10px; color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.35; }
-.doc .phone-shots:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
-@media (max-width: 620px) { .doc .phone-shots { grid-auto-columns: 62%; gap: 16px; margin-right: -18px; padding: 0 18px 10px 0; overflow-x: auto; scroll-snap-type: x proximity; } .doc .phone-shots figure { scroll-snap-align: start; } }
+/* The setup as a matrix: one small screen and a line or two per step (/box). */
+.box .wrap { max-width: 1080px; }
+.box { padding: 48px 0 72px; }
+.box h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+.box .doc-lede { margin-bottom: 0; }
+.doc .box-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 24px; margin: 28px 0 18px; padding: 0; list-style: none; }
+.doc .box-steps li { display: grid; grid-template-columns: 88px 1fr; gap: 14px; align-items: start; margin: 0; }
+.doc .box-steps .shot { display: block; width: 88px; aspect-ratio: 600 / 1304; border-radius: 10px; overflow: hidden; background: #04060e; }
+.doc .box-steps .shot img { display: block; width: 100%; height: auto; }
+.doc .box-steps .shot.app { display: grid; place-items: center; }
+.doc .box-steps .shot.app img { width: 48px; }
+.doc .box-steps a.shot:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+.doc .box-steps h2 { margin: 0 0 6px; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em; }
+.doc .box-steps h2 span { display: block; margin-bottom: 2px; color: var(--signal); font: 500 12px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; }
+.doc .box-steps p { margin: 0; font-size: 14px; line-height: 1.45; overflow-wrap: break-word; }
+.doc .box-more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 48px; }
+.doc .box-more h2 { margin: 26px 0 10px; font-size: 19px; }
+.doc .box-more li { font-size: 15px; line-height: 1.5; }
+.doc .box-more li + li { margin-top: 6px; }
+@media (max-width: 1000px) { .doc .box-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) {
+  .box { padding: 32px 0 56px; }
+  .doc .box-steps { gap: 24px 16px; }
+  .doc .box-steps li { grid-template-columns: 1fr; gap: 10px; align-content: start; }
+  .doc .box-steps .shot { width: 76px; }
+  .doc .box-more { grid-template-columns: 1fr; }
+}
 
 /* /devices: every make FTW works with, drawn by devices/make.mjs from the device catalog. */
 .devices .steps { padding-left: 22px; }

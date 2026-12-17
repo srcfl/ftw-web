@@ -6,12 +6,12 @@ const at = path => new URL(`../${path}`, import.meta.url);
 const read = path => readFileSync(at(path), 'utf8');
 const pages = ['box.html', 'sv/box.html'];
 
-test('the box pages follow the setup in order: the app, the box, the devices, the plan', () => {
+test('the box pages show the setup as eight numbered steps in order', () => {
   for (const page of pages) {
     const html = read(page);
-    const steps = ['app', 'connect', 'devices', 'setup', 'help'].map(id => html.indexOf(`<h2 id="${id}">`));
-    assert.ok(steps.every(i => i > 0), `${page} has every step`);
-    assert.deepEqual(steps, [...steps].sort((a, b) => a - b), `${page} keeps the order`);
+    const steps = [...html.matchAll(/<li id="(\w+)">.*?<h2><span>(\d)<\/span>/g)].map(([, id, n]) => n + id);
+    assert.deepEqual(steps, ['1app', '2cable', '3connect', '4pair', '5wifi', '6devices', '7setup', '8home'], page);
+    assert.ok(html.indexOf('<section id="help">') > html.indexOf('</ol>'), `${page} has the help after the steps`);
     assert.match(html, /apps\.apple\.com\/(se\/)?app\/ftw-energy\/id6822024949/, page);
     assert.match(html, /play\.google\.com\/store\/apps\/details\?id=energy\.ftw\.app/, page);
   }
