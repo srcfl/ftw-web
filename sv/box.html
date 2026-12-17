@@ -33,70 +33,46 @@
     </div>
   </header>
 
-  <main id="content" class="doc"><div class="wrap">
+  <main id="content" class="doc box"><div class="wrap">
     <p class="section-kicker">FTW · Publik beta</p>
     <h1>Din FTW-box</h1>
-    <p class="doc-lede">Boxen kör FTW hemma hos dig. Du sätter upp den bredvid den, med FTW-appen i telefonen. Helst med en nätverkskabel till routern, men Wi-Fi fungerar också.</p>
+    <p class="doc-lede">Åtta små steg med <span class="nb">FTW-appen</span> i telefonen. Helst med nätverkskabel till boxen.</p>
 
-    <h2 id="app">1. Hämta appen först</h2>
-    <p>FTW Energy är gratis: <a href="https://apps.apple.com/se/app/ftw-energy/id6822024949">för iPhone</a> (iOS 26 eller senare) och <a href="https://play.google.com/store/apps/details?id=energy.ftw.app">för Android</a> (Android 13 eller senare). Slå på Bluetooth och var på det Wi-Fi som boxen ska använda.</p>
-    <p class="note">Att sätta upp en box så här kräver FTW Energy 1.2.1 eller senare, och FTW 0.198 eller senare på boxen.</p>
-
-    <h2 id="connect">2. Koppla in boxen och hitta den</h2>
-    <div class="phone-shots" role="group" aria-label="De tre skärmarna i det här steget på en iPhone" tabindex="0">
-      <figure><img src="/assets/ftw-box-start-sv.webp" alt="FTW-appens första skärm, med knappen Hitta FTW-box" width="600" height="1304" loading="lazy"><figcaption>Tryck på Hitta FTW-box</figcaption></figure>
-      <figure><img src="/assets/ftw-box-card.webp" alt="Kortet för FTW-boxen på en iPhone med engelska som språk, med knappen Set Up" width="600" height="1304" loading="lazy"><figcaption>iPhone: följ kortet</figcaption></figure>
-      <figure><img src="/assets/ftw-box-share.webp" alt="En iPhone med engelska som språk frågar om den ska dela sitt Wi-Fi med FTW-boxen" width="600" height="1304" loading="lazy"><figcaption>Utan kabel: dela ditt Wi-Fi</figcaption></figure>
-    </div>
-    <ol>
-      <li id="cable">Välj en plats för boxen och koppla in den.
-        <ul>
-          <li><strong>Bäst: en nätverkskabel.</strong> Ställ boxen vid routern. Sätt i kabeln först och sedan strömmen. En kabel är stabilare än Wi-Fi, och appen hoppar över Wi-Fi-steget.</li>
-          <li><strong>Wi-Fi:</strong> välj en plats där signalen är stark. Med svag signal kan boxen tappa kontakten.</li>
-        </ul></li>
-      <li>Håll telefonen bredvid och tryck på <strong>Hitta FTW-box</strong>. Första gången behöver boxen en till tre minuter för att starta. Tryck igen om appen inte hittar den. På en iPhone följer du kortet som visas. På Android svarar du ja när telefonen frågar om parkoppling. Korten visas på telefonens språk.</li>
-      <li id="wifi">Ingen kabel? Ge boxen ditt Wi-Fi.
-        <ul>
-          <li><strong>iPhone:</strong> välj att dela Wi-Fi automatiskt. Boxen får det Wi-Fi som din iPhone är på, och du skriver inget lösenord. Du kan också välja ett annat nätverk själv.</li>
-          <li><strong>Android:</strong> skriv namn och lösenord till ditt Wi-Fi.</li>
-        </ul></li>
-      <li>Spara en passkey med ansiktet, fingeravtrycket eller skärmlåset. Den är nyckeln till din box.</li>
+    <ol class="box-steps">
+      <li id="app" class="prep"><div><h2><span>1</span>Hämta appen</h2><p class="stores"><a href="https://apps.apple.com/se/app/ftw-energy/id6822024949"><img src="/assets/app-store-sv.svg" alt="Hämta i App Store" width="132" height="44"></a><a href="https://play.google.com/store/apps/details?id=energy.ftw.app"><img src="/assets/google-play-sv.webp" alt="Ladda ned på Google Play" width="148" height="44"></a></p><p>Slå på Bluetooth och var på det Wi-Fi som boxen ska använda.</p></div></li>
+      <li id="cable" class="prep best"><svg class="rj45" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><path d="M8 8h32a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3h-4l-5 8H17l-5-8H8a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M14 15v6M21 15v6M27 15v6M34 15v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><div><h2><span>2</span>Koppla in boxen, helst med kabel</h2><p><strong>Bäst: en nätverkskabel</strong> från routern till boxen. Den är stabilare än <span class="nb">Wi-Fi</span>, och du slipper steg 5. Kabeln först, sedan strömmen.</p><p>Bara <span class="nb">Wi-Fi</span>? Välj en plats med stark signal. Är den svag kan boxen tappa kontakten.</p></div></li>
+      <li id="connect"><a class="shot" href="/assets/ftw-box-start-sv.webp" title="Visa större"><img src="/assets/ftw-box-start-sv.webp" alt="FTW-appens första skärm, med knappen Hitta FTW-box" width="600" height="1304"></a><div><h2><span>3</span>Hitta den</h2><p>Stå bredvid boxen och tryck på <strong>Hitta FTW-box</strong>. Första starten tar en till tre minuter.</p></div></li>
+      <li id="pair"><a class="shot" href="/assets/ftw-box-card.webp" title="Visa större"><img src="/assets/ftw-box-card.webp" alt="Kortet för FTW-boxen på en iPhone med engelska som språk" width="600" height="1304"></a><div><h2><span>4</span>Para ihop</h2><p>iPhone: följ kortet. Android: svara ja. Spara en passkey när appen frågar, den är nyckeln till boxen.</p></div></li>
+      <li id="wifi"><a class="shot" href="/assets/ftw-box-share.webp" title="Visa större"><img src="/assets/ftw-box-share.webp" alt="En iPhone med engelska som språk frågar om den ska dela sitt Wi-Fi med FTW-boxen" width="600" height="1304"></a><div><h2><span>5</span>Ingen kabel? Wi-Fi</h2><p>iPhone: dela Wi-Fi automatiskt. Android: skriv namn och lösenord.</p></div></li>
+      <li id="devices"><a class="shot" href="/assets/ftw-box-devices-sv.webp" title="Visa större"><img src="/assets/ftw-box-devices-sv.webp" alt="Steget Dina enheter i appen, med en mätare hittad på nätverket. Simulerat hem." width="600" height="1304"></a><div><h2><span>6</span>Lägg till enheter</h2><p>Tryck på <strong>Lägg till</strong> för det som är ditt. Låt <strong>Mäter hela hemmet</strong> vara på för elmätaren.</p></div></li>
+      <li id="setup"><a class="shot" href="/assets/ftw-box-plan-sv.webp" title="Visa större"><img src="/assets/ftw-box-plan-sv.webp" alt="Steget Slå på planen i appen, ifyllt. Simulerat hem." width="600" height="1304"></a><div><h2><span>7</span>Slå på planen</h2><p>Med batteri: svara på tre frågor och tryck på <strong>Slå på planen</strong>. Eller välj <strong>Senare</strong>.</p></div></li>
+      <li id="home"><a class="shot" href="/assets/ftw-box-home-sv.webp" title="Visa större"><img src="/assets/ftw-box-home-sv.webp" alt="Hemmet i FTW-appen: sol, batteri, elnät och bil, med dagens elpris. Simulerat hem." width="600" height="1304"></a><div><h2><span>8</span>Se ditt hem</h2><p>Sol, batteri, elnät och bil, live. Du är klar.</p></div></li>
     </ol>
+    <p class="note">Kräver FTW Energy 1.2.1 eller senare, på iOS 26 eller Android 13 eller senare, och FTW 0.198 eller senare på boxen. Bilderna visar ett simulerat hem.</p>
 
-    <h2 id="devices">3. Lägg till dina enheter</h2>
-    <div class="phone-shots" role="group" aria-label="Två av enheterna som appen hittade. Simulerat hem." tabindex="0">
-      <figure><img src="/assets/ftw-box-devices-sv.webp" alt="Steget Dina enheter i FTW-appen, med en mätare hittad på nätverket och Mäter hela hemmet på. Simulerat hem." width="600" height="1304" loading="lazy"><figcaption>Mätaren, reglaget på</figcaption></figure>
-      <figure><img src="/assets/ftw-box-inverter-sv.webp" alt="Steget Dina enheter i FTW-appen, med en hybridväxelriktare hittad på nätverket. Simulerat hem." width="600" height="1304" loading="lazy"><figcaption>Sedan växelriktaren</figcaption></figure>
+    <div class="box-more">
+      <section id="help">
+        <h2>Om appen inte hittar boxen</h2>
+        <ul>
+          <li><strong>Starta om boxen.</strong> Den går att hitta i en och en halv minut efter att den har startat. Dra ur strömmen, sätt i den igen och tryck på <strong>Hitta FTW-box</strong> efter en minut.</li>
+          <li><strong>Gå närmare,</strong> inom en meter eller två, med Bluetooth på.</li>
+          <li><strong>Krånglar Wi-Fi?</strong> Anslut en nätverkskabel. Det går att göra när som helst. Eller flytta boxen närmare routern.</li>
+          <li>Saknas en enhet? En del måste först öppnas för nätverket, till exempel <strong>Modbus TCP</strong> på en växelriktare. <a href="/sv/devices">Det här fungerar med FTW</a></li>
+        </ul>
+      </section>
+      <section id="safe">
+        <h2>Bra att veta</h2>
+        <ul>
+          <li>Tills du slår på planen mäter boxen bara. Med planen på laddar FTW batteriet när elen är billig och använder det när elen kostar mer. FTW säljer aldrig från batteriet om du inte tillåter det.</li>
+          <li>Boxen fortsätter utan internet. Ditt Wi-Fi-lösenord går direkt från telefonen till boxen, aldrig till FTW Cloud.</li>
+          <li>Den ansluter till FTW Cloud så att appen kan nå den. Parkopplingen godkänner villkoren. <a href="/sv/privacy">Det här får FTW Cloud</a></li>
+          <li>Den uppdateras av sig själv. Sourceful skickar uppdateringarna och kan logga in på boxen för att hjälpa dig eller sköta om den.</li>
+          <li>Fler inställningar: öppna <code>http://ftw.local:8080</code> på hemnätverket. Sidan är på engelska, och alla på nätverket kan öppna den.</li>
+        </ul>
+      </section>
     </div>
-    <p>Boxen letar efter växelriktare, batterier och mätare på ditt nätverk och visar dem en i taget. Tryck på <strong>Lägg till</strong> för varje som är din. Låt <strong>Mäter hela hemmet</strong> vara på för mätaren där hemmet möter elnätet.</p>
-
-    <h2 id="setup">4. Slå på planen</h2>
-    <div class="phone-shots" role="group" aria-label="Planen och hemmet i appen. Simulerat hem." tabindex="0">
-      <figure><img src="/assets/ftw-box-plan-sv.webp" alt="Steget Slå på planen i FTW-appen, med elområde, huvudsäkring och batteriets storlek ifyllda. Simulerat hem." width="600" height="1304" loading="lazy"><figcaption>Svara på tre frågor</figcaption></figure>
-      <figure><img src="/assets/ftw-box-home-sv.webp" alt="Hemmet i FTW-appen: sol, batteri, elnät och bil, med dagens elpris under. Simulerat hem." width="600" height="1304" loading="lazy"><figcaption>Ditt hem, live</figcaption></figure>
-    </div>
-    <p>Har du ett batteri som FTW kan styra? Då frågar appen om tre saker: ditt elområde, din huvudsäkring och hur stort batteriet är. Tryck på <strong>Slå på planen</strong>. FTW laddar batteriet när elen är billig och använder det när elen kostar mer. FTW säljer aldrig från batteriet om du inte tillåter det. Sedan öppnas ditt hem, och du ser live vart effekten går.</p>
-    <p>Tills du slår på planen mäter boxen bara. Välj <strong>Senare</strong> om du vill vänta; steget finns kvar under <strong>Inställningar → Leta efter enheter</strong>. Behåll varje enhets egen app: med den kan du ta tillbaka kontrollen.</p>
-
-    <h2 id="help">Om appen inte hittar boxen</h2>
-    <ul>
-      <li><strong>Starta om boxen.</strong> Den går att hitta i en och en halv minut efter att den har startat. Dra ur strömmen, sätt i den igen och tryck på <strong>Hitta FTW-box</strong> efter en minut.</li>
-      <li><strong>Gå närmare.</strong> Håll telefonen inom en meter eller två från boxen, med Bluetooth på.</li>
-      <li><strong>Boxen kommer inte in på ditt Wi-Fi, eller tappar det.</strong> Anslut en nätverkskabel om du kan. Det går att göra när som helst. Annars: kontrollera lösenordet, flytta boxen närmare routern eller välj ett annat nätverk i appen.</li>
-      <li><strong>Ingen enhet hittades.</strong> En del måste först öppnas för nätverket, till exempel <strong>Modbus TCP</strong> på en växelriktare. <a href="/sv/devices">Det här fungerar med FTW</a></li>
-    </ul>
-
-    <h2 id="settings">Ändra inställningar senare</h2>
-    <p>Det mesta finns i appen. Boxen har också en egen sida: öppna <code>http://ftw.local:8080</code> i en webbläsare på ditt hemnätverk och välj sedan <strong>Settings</strong>. Där kan du ändra enheter, huvudsäkring, elområde, laddboxar och bilar. Sidan är på engelska, och alla på ditt hemnätverk kan öppna den.</p>
-
-    <h2 id="safe">Vad boxen gör</h2>
-    <ul>
-      <li>Den kör hemma hos dig. Försvinner internet fortsätter den.</li>
-      <li>Den får ditt Wi-Fi-lösenord direkt från telefonen, över en krypterad Bluetooth-anslutning. Lösenordet skickas aldrig till FTW Cloud.</li>
-      <li>Den håller sig uppdaterad av sig själv. Sourceful skickar uppdateringarna och kan logga in på boxen för att hjälpa dig eller sköta om den.</li>
-      <li>Den ansluter till FTW Cloud så snart den är uppkopplad, så att appen kan nå den. Parkopplingen godkänner villkoren för FTW Cloud. <a href="/sv/privacy">Det här får FTW Cloud</a></li>
-    </ul>
     <p>Kör du fast? Fråga i <a href="/sv/discord">Discord på svenska</a>, i <a href="/discord" hreflang="en">FTW:s Discord</a> på engelska, eller mejla <a href="mailto:support@sourceful.energy">support@sourceful.energy</a>.</p>
+    <p class="box-legal">App Store är ett varumärke som tillhör Apple Inc. Google Play och dess logotyp är varumärken som tillhör Google LLC.</p>
   </div></main>
 
   <footer><div class="wrap footer-bottom"><span>© Sourceful Labs AB och FTW:s bidragsgivare</span><a href="https://www.sourceful.energy/">sourceful.energy <span aria-hidden="true">↗</span></a></div></footer>
