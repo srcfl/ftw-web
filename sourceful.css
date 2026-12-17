@@ -357,11 +357,19 @@ html { scroll-padding-top: 84px; }
 .doc .box-more h2 { margin: 26px 0 10px; font-size: 19px; }
 .doc .box-more li { font-size: 15px; line-height: 1.5; }
 .doc .box-more li + li { margin-top: 6px; }
-@media (max-width: 1000px) { .doc .box-steps { grid-template-columns: repeat(3, 1fr); } .doc .box-steps .prep { grid-column: 1 / -1; } }
+@media (max-width: 1000px) {
+  .box .section-kicker, .box h1, .box .doc-lede, .box .note, .box .box-steps, .box .box-more + p, .box .box-legal { text-align: center; text-wrap: balance; }
+  .doc .box-steps { grid-template-columns: repeat(3, 1fr); }
+  .doc .box-steps .shot { margin-inline: auto; }
+  .doc .box-steps .stores { justify-content: center; }
+  .doc .box-steps .prep { grid-column: 1 / -1; width: 100%; max-width: 560px; margin-inline: auto; }
+  .doc .box-steps .best { grid-template-columns: 1fr; gap: 8px; border-left: 0; border-top: 4px solid var(--signal); }
+  .doc .box-steps .best .rj45 { margin-inline: auto; }
+}
 @media (max-width: 620px) {
   .box { padding: 32px 0 56px; }
   .doc .box-steps { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
-  .doc .box-steps .shot { max-width: 124px; border-radius: 14px; }
+  .doc .box-steps .shot { max-width: 140px; border-radius: 15px; }
   .doc .box-more { grid-template-columns: 1fr; }
 }
 
