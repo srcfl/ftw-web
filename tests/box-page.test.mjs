@@ -34,7 +34,7 @@ test('the box pages name the buttons as the app shows them', () => {
 test('the box pages say how long a box can be found, and that it measures before it controls', () => {
   assert.match(read('box.html'), /a minute and a half after it starts/);
   assert.match(read('sv/box.html'), /en och en halv minut efter att den har startat/);
-  assert.match(read('box.html'), /Until you turn it on, the box only measures/);
+  assert.match(read('box.html'), /Until you turn on the plan, the box only measures/);
   assert.match(read('sv/box.html'), /Tills du slår på planen mäter boxen bara/);
 });
 
