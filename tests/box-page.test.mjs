@@ -52,3 +52,12 @@ test('the two box pages point at each other, and the other pages point at them',
   for (const page of ['index.html', 'start.html', 'devices.html', 'support.html']) assert.match(read(page), /href="\/box(#\w+)?"/, page);
   for (const page of ['sv/start.html', 'sv/devices.html', 'sv/support.html']) assert.match(read(page), /href="\/sv\/box(#\w+)?"/, page);
 });
+
+// A cable is steadier than Wi-Fi, so the page asks for one before it speaks of Wi-Fi.
+test('the box pages put the network cable first, then Wi-Fi', () => {
+  for (const [page, cable] of [['box.html', 'Best: a network cable.'], ['sv/box.html', 'Bäst: en nätverkskabel.']]) {
+    const html = read(page);
+    assert.ok(html.includes(`<strong>${cable}</strong>`), page);
+    assert.ok(html.indexOf('id="cable"') < html.indexOf('id="wifi"'), page);
+  }
+});

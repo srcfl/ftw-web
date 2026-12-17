@@ -36,7 +36,7 @@
   <main id="content" class="doc"><div class="wrap">
     <p class="section-kicker">FTW · Publik beta</p>
     <h1>Din FTW-box</h1>
-    <p class="doc-lede">Boxen kör FTW hemma hos dig. Du sätter upp den bredvid den, med FTW-appen i telefonen. Du behöver ingen nätverkskabel och ingen kod att skanna.</p>
+    <p class="doc-lede">Boxen kör FTW hemma hos dig. Du sätter upp den bredvid den, med FTW-appen i telefonen. Helst med en nätverkskabel till routern, men Wi-Fi fungerar också.</p>
 
     <h2 id="app">1. Hämta appen först</h2>
     <p>FTW Energy är gratis: <a href="https://apps.apple.com/se/app/ftw-energy/id6822024949">för iPhone</a> (iOS 26 eller senare) och <a href="https://play.google.com/store/apps/details?id=energy.ftw.app">för Android</a> (Android 13 eller senare). Slå på Bluetooth och var på det Wi-Fi som boxen ska använda.</p>
@@ -46,19 +46,22 @@
     <div class="phone-shots" role="group" aria-label="De tre skärmarna i det här steget på en iPhone" tabindex="0">
       <figure><img src="/assets/ftw-box-start-sv.webp" alt="FTW-appens första skärm, med knappen Hitta FTW-box" width="600" height="1304" loading="lazy"><figcaption>Tryck på Hitta FTW-box</figcaption></figure>
       <figure><img src="/assets/ftw-box-card.webp" alt="Kortet för FTW-boxen på en iPhone med engelska som språk, med knappen Set Up" width="600" height="1304" loading="lazy"><figcaption>iPhone: följ kortet</figcaption></figure>
-      <figure><img src="/assets/ftw-box-share.webp" alt="En iPhone med engelska som språk frågar om den ska dela sitt Wi-Fi med FTW-boxen" width="600" height="1304" loading="lazy"><figcaption>iPhone: dela ditt Wi-Fi</figcaption></figure>
+      <figure><img src="/assets/ftw-box-share.webp" alt="En iPhone med engelska som språk frågar om den ska dela sitt Wi-Fi med FTW-boxen" width="600" height="1304" loading="lazy"><figcaption>Utan kabel: dela ditt Wi-Fi</figcaption></figure>
     </div>
     <ol>
-      <li>Ställ boxen där ditt Wi-Fi når och koppla in strömmen.</li>
-      <li>Håll telefonen bredvid och tryck på <strong>Hitta FTW-box</strong>. Första gången behöver boxen en till tre minuter för att starta. Tryck igen om appen inte hittar den.</li>
-      <li id="wifi">Ge boxen ditt Wi-Fi.
+      <li id="cable">Välj en plats för boxen och koppla in den.
         <ul>
-          <li><strong>iPhone:</strong> följ kortet som visas och välj sedan att dela Wi-Fi automatiskt. Boxen får det Wi-Fi som din iPhone är på, och du skriver inget lösenord. Korten visas på telefonens språk. Du kan också välja ett annat nätverk själv.</li>
-          <li><strong>Android:</strong> svara ja när telefonen frågar om parkoppling och skriv sedan namn och lösenord till ditt Wi-Fi.</li>
+          <li><strong>Bäst: en nätverkskabel.</strong> Ställ boxen vid routern. Sätt i kabeln först och sedan strömmen. En kabel är stabilare än Wi-Fi, och appen hoppar över Wi-Fi-steget.</li>
+          <li><strong>Wi-Fi:</strong> välj en plats där signalen är stark. Med svag signal kan boxen tappa kontakten.</li>
+        </ul></li>
+      <li>Håll telefonen bredvid och tryck på <strong>Hitta FTW-box</strong>. Första gången behöver boxen en till tre minuter för att starta. Tryck igen om appen inte hittar den. På en iPhone följer du kortet som visas. På Android svarar du ja när telefonen frågar om parkoppling. Korten visas på telefonens språk.</li>
+      <li id="wifi">Ingen kabel? Ge boxen ditt Wi-Fi.
+        <ul>
+          <li><strong>iPhone:</strong> välj att dela Wi-Fi automatiskt. Boxen får det Wi-Fi som din iPhone är på, och du skriver inget lösenord. Du kan också välja ett annat nätverk själv.</li>
+          <li><strong>Android:</strong> skriv namn och lösenord till ditt Wi-Fi.</li>
         </ul></li>
       <li>Spara en passkey med ansiktet, fingeravtrycket eller skärmlåset. Den är nyckeln till din box.</li>
     </ol>
-    <p class="note" id="cable">En nätverkskabel till routern fungerar också. Då är boxen uppkopplad direkt och appen hoppar över Wi-Fi-steget.</p>
 
     <h2 id="devices">3. Lägg till dina enheter</h2>
     <div class="phone-shots" role="group" aria-label="Två av enheterna som appen hittade. Simulerat hem." tabindex="0">
@@ -79,7 +82,7 @@
     <ul>
       <li><strong>Starta om boxen.</strong> Den går att hitta i en och en halv minut efter att den har startat. Dra ur strömmen, sätt i den igen och tryck på <strong>Hitta FTW-box</strong> efter en minut.</li>
       <li><strong>Gå närmare.</strong> Håll telefonen inom en meter eller två från boxen, med Bluetooth på.</li>
-      <li><strong>Boxen kommer inte in på ditt Wi-Fi.</strong> Kontrollera lösenordet, flytta boxen närmare routern eller välj ett annat nätverk i appen.</li>
+      <li><strong>Boxen kommer inte in på ditt Wi-Fi, eller tappar det.</strong> Anslut en nätverkskabel om du kan. Det går att göra när som helst. Annars: kontrollera lösenordet, flytta boxen närmare routern eller välj ett annat nätverk i appen.</li>
       <li><strong>Ingen enhet hittades.</strong> En del måste först öppnas för nätverket, till exempel <strong>Modbus TCP</strong> på en växelriktare. <a href="/sv/devices">Det här fungerar med FTW</a></li>
     </ul>
 
