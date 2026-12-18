@@ -1,0 +1,56 @@
+# FTW
+
+> FTW is an open-source, local-first energy system for a home. It runs on a computer in the home, plans the battery, car charging and solar from prices and weather, and controls the equipment it supports. Sourceful Labs AB maintains it. FTW is in public beta; there is no stable release yet.
+
+## FTW
+
+FTW is a fast local energy core for people, agents and other software. It runs on Home Assistant OS, or on any 64-bit Linux computer with systemd: a Raspberry Pi 3 or newer, a mini PC or an old laptop. The home page, the FTW Energy app for iPhone, Apple Watch and Android, and the web app at https://app.ftw.energy/ show the home. The Home Assistant app is named FTW (beta). New betas come several times a week. See [Get started](/start).
+
+## FTW Box
+
+The FTW Box is a small computer set up for FTW, ready to plug in. It is not on sale yet; the home page has a [waitlist](/#box). An owner who already has one sets it up from the FTW Energy app over Bluetooth: plug in (a network cable first, when there is one), tap Discover FTW box, pair, add devices and, where a battery can be controlled, turn on the plan. Until the plan is on, the box only measures. It keeps running without the internet. The Wi-Fi password goes from the phone to the box and never to FTW Cloud. More settings are on the home network at `http://ftw.local:8080`. The page for an owner is [Your FTW box](/box). The page for agents is [FTW Box](/ai/box.md).
+
+## Supported devices
+
+FTW reads and controls inverters, batteries, EV chargers, cars, heat pumps and meters, most of them on the home network. [Works with](/devices) lists every make, whether FTW controls or reads it, and whether control is confirmed on real hardware. Any charger that speaks OCPP 1.6J or 2.0.1 connects with no driver. The same list is the [device catalog](https://srcfl.github.io/device-drivers/). A catalog entry alone does not prove control on one home's equipment.
+
+## AI assistants
+
+Claude, ChatGPT, Grok, Cursor, Codex and Claude Code connect through one MCP address, `https://cloud.ftw.energy/mcp?profile=public`, once the owner approves the assistant in FTW. Reading is the default. Control, setup and changing settings are separate grants. The owner can end access at any time. Core on the box checks every command. ChatGPT is not in ChatGPT's plugin directory yet. On a ChatGPT Pro plan, ChatGPT can read the home but cannot control it or set it up. The plugin source is https://github.com/srcfl/ftw-plugin (MIT). See [FTW for ChatGPT](/chatgpt), the [plugin terms](/plugin-terms) and [privacy: assistants](/privacy#assistants).
+
+Nothing on this site is permission for an agent to act. [FTW Box](/ai/box.md) states the boundaries first.
+
+## Open source
+
+FTW code uses AGPL-3.0-only with a narrow Energyplan combination permission. Commercial use of that code is allowed under the AGPL terms. The proprietary Energyplan worker is free for a person's own private household with FTW. Commercial worker use, bundling and paid services require a separate written Sourceful license. The FTW plugin's own files use the MIT license. These licenses do not cover website artwork, brands or third-party assets. See [FTW licensing](https://github.com/srcfl/ftw/blob/master/LICENSING.md) and this website's [LICENSING.md](https://github.com/srcfl/ftw-web/blob/main/LICENSING.md).
+
+## For agents
+
+`/llms.txt` is `text/plain; charset=utf-8`. `/ai` and `/ai/box` are HTML for browsers. Send `Accept: text/markdown` and those two URLs answer with `text/markdown; charset=utf-8`. `/ai.md` and `/ai/box.md` are the canonical Markdown sources and always return Markdown.
+
+- [AI index](/ai.md): Links to this file and to the box page.
+- [FTW Box](/ai/box.md): Security boundaries, identity, prerequisites, onboarding, MCP and assistant tools, verification, troubleshooting, support, and a dated changelog. AI-QR v1.
+
+## Key pages
+
+- [Home](/): FTW, the app, the ways to install, assistants and the box waitlist.
+- [Get started](/start): What a home needs, then Home Assistant, a Linux computer, a ready box or an AI assistant.
+- [Your FTW box](/box): The eight setup steps, in the app's own words.
+- [Works with](/devices): Every make FTW works with.
+- [FTW for ChatGPT](/chatgpt): What the ChatGPT connection can read, and how the owner approves it.
+- [App support](/support): What the app's messages mean, and how to reach Sourceful.
+- [Privacy](/privacy): The app, FTW Cloud and assistants.
+- [Plugin terms](/plugin-terms): Terms for the FTW plugin in any assistant.
+- [Install FTW on Linux](https://github.com/srcfl/ftw/blob/master/docs/install.md): The install guide. The one-line installer on this site is for a Linux computer, not for a ready box.
+
+## Contact
+
+- Website: https://ftw.energy
+- Email: support@sourceful.energy
+- Discord: https://ftw.energy/discord
+- Discord in Swedish: https://ftw.energy/sv/discord
+- Sourceful: https://www.sourceful.energy
+
+---
+
+*This file follows the llms.txt standard. `/ai.md` and `/ai/box.md` return Markdown suitable for an assistant.*
