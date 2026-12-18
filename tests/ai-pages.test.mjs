@@ -166,7 +166,20 @@ test('every link on the new pages reaches a page, a redirect or an external site
   assert.deepEqual(broken, []);
 });
 
+// Pages refuses a deploy when a splat sits beside another rule under the same prefix.
+// "/ai/*" already covers "/ai/", "/ai/box" and "/ai/box.md"; "/ai/" must not be listed too.
+function overlappingSplats(rules) {
+  const splats = rules.filter(rule => rule.endsWith('/*'));
+  return splats.flatMap(rule => {
+    const prefix = rule.slice(0, -1);
+    return rules.filter(other => other !== rule && other.startsWith(prefix)).map(other => `${rule} overlaps ${other}`);
+  });
+}
+
 test('the worker routes and the static headers cover llms.txt and the AI pages', () => {
+  const { include, exclude } = routes();
+  assert.deepEqual(overlappingSplats(include), []);
+  assert.deepEqual(overlappingSplats(exclude), []);
   for (const path of ['/llms.txt', '/ai', '/ai/', '/ai.md', '/ai/box', '/ai/box/', '/ai/box.md']) {
     assert.equal(included(path), true, `${path} runs the worker`);
   }

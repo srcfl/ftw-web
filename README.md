@@ -215,8 +215,10 @@ public pages and the docs in this repository.
 `/ai` and `/ai/box` are HTML unless the request names `text/markdown` in
 `Accept` and does not prefer `text/html`. Then `_worker.js` serves the `.md`
 twin as `text/markdown; charset=utf-8`. `/ai.md` and `/ai/box.md` always return
-that type. `_routes.json` includes those paths so the worker runs; every
-`_redirects` source stays outside `include`. `_headers` repeats the content
+that type. `_routes.json` includes those paths so the worker runs. `/ai/*` already
+covers `/ai/`, `/ai/box` and `/ai/box.md`; Pages rejects a splat that sits
+beside another rule under the same prefix. Every `_redirects` source stays
+outside `include`. `_headers` repeats the content
 types. `tests/ai-pages.test.mjs` checks the status, the type and the body.
 
 ## News and box waitlist sign-ups
