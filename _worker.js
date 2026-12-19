@@ -56,7 +56,7 @@ async function signup(request, env, url) {
   return json({ ok: true });
 }
 
-const defaultDocsOrigin = 'https://ftw-docs.pages.dev';
+const defaultDocsOrigin = 'https://ftw-docs.sourceful-labs.workers.dev';
 
 async function proxyDocs(request, env, url) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {

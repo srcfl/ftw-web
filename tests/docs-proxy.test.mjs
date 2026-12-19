@@ -14,7 +14,7 @@ test('POST /docs/ returns 405 Method Not Allowed', async () => {
   assert.equal(res.headers.get('Allow'), 'GET, HEAD');
 });
 
-test('GET /docs/* proxies to ftw-docs.pages.dev with /docs stripped and preserves Markdown/llms Content-Type', async () => {
+test('GET /docs/* proxies to ftw-docs.sourceful-labs.workers.dev with /docs stripped and preserves Markdown/llms Content-Type', async () => {
   const origFetch = globalThis.fetch;
   const seen = [];
   globalThis.fetch = async (url) => {
@@ -45,9 +45,9 @@ test('GET /docs/* proxies to ftw-docs.pages.dev with /docs stripped and preserve
     assert.equal(redirRes.headers.get('Location'), '/docs/sv/devices/pixii/');
 
     assert.deepEqual(seen, [
-      'https://ftw-docs.pages.dev/devices/pixii.md',
-      'https://ftw-docs.pages.dev/llms.txt',
-      'https://ftw-docs.pages.dev/sv/devices/pixii',
+      'https://ftw-docs.sourceful-labs.workers.dev/devices/pixii.md',
+      'https://ftw-docs.sourceful-labs.workers.dev/llms.txt',
+      'https://ftw-docs.sourceful-labs.workers.dev/sv/devices/pixii',
     ]);
   } finally {
     globalThis.fetch = origFetch;
