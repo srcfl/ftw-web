@@ -1,5 +1,9 @@
 {
   "version": 1,
-  "include": ["/future/api/*", "/api/*"],
+  "include": [
+    "/api/*",
+    "/docs",
+    "/docs/*"
+  ],
   "exclude": []
 }
