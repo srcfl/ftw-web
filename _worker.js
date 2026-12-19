@@ -56,10 +56,58 @@ async function signup(request, env, url) {
   return json({ ok: true });
 }
 
+const defaultDocsOrigin = 'https://ftw-docs.pages.dev';
+
+async function proxyDocs(request, env, url) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return json({ error: 'method_not_allowed' }, 405, { Allow: 'GET, HEAD' });
+  }
+  if (url.pathname === '/docs') {
+    return Response.redirect(`${url.origin}/docs/${url.search}`, 308);
+  }
+  const docsOrigin = (env?.FTW_DOCS_ORIGIN || defaultDocsOrigin).replace(/\/$/, '');
+  const upstreamPath = url.pathname.slice('/docs'.length) || '/';
+  const upstreamUrl = `${docsOrigin}${upstreamPath}${url.search}`;
+  const upstream = await fetch(upstreamUrl, {
+    method: request.method,
+    headers: {
+      Accept: request.headers.get('Accept') || '*/*',
+      'Accept-Encoding': request.headers.get('Accept-Encoding') || '',
+    },
+    redirect: 'manual',
+  });
+
+  const headers = new Headers(upstream.headers);
+  const location = headers.get('Location');
+  if (location) {
+    if (location.startsWith(docsOrigin)) {
+      const rest = location.slice(docsOrigin.length) || '/';
+      headers.set('Location', rest.startsWith('/docs') ? rest : `/docs${rest.startsWith('/') ? rest : '/' + rest}`);
+    } else if (location.startsWith('/') && !location.startsWith('//') && !location.startsWith('/docs')) {
+      headers.set('Location', `/docs${location}`);
+    }
+  }
+
+  const lower = upstreamPath.toLowerCase();
+  const currentType = (headers.get('Content-Type') || '').toLowerCase();
+  if (lower.endsWith('.md') && (!currentType || currentType.startsWith('application/octet-stream'))) {
+    headers.set('Content-Type', 'text/markdown; charset=utf-8');
+  } else if (/\/llms(?:-[a-z-]+)?\.txt$/.test(lower) && (!currentType || currentType.startsWith('application/octet-stream'))) {
+    headers.set('Content-Type', 'text/plain; charset=utf-8');
+  }
+
+  return new Response(request.method === 'HEAD' ? null : upstream.body, {
+    status: upstream.status,
+    statusText: upstream.statusText,
+    headers,
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.replace(/\/$/, '') === '/api/signup') return signup(request, env, url);
+    if (url.pathname === '/docs' || url.pathname.startsWith('/docs/')) return proxyDocs(request, env, url);
     return env.ASSETS.fetch(request);
   }
 };
