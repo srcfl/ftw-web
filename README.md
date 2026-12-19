@@ -204,6 +204,23 @@ after a failed native install.
   The iPhone, Android and web apps and the box's own page link only to these two
   addresses, so a new invite needs one change in `_redirects`.
 
+## Pages for agents
+
+`/llms.txt` is `text/plain; charset=utf-8`: a short map of FTW, the box, devices,
+assistants, licensing and the key pages. `/ai` (`ai.html`) and `/ai.md` are the
+index. `/ai/box` (`ai/box.html`) and `/ai/box.md` are the FTW Box page in the
+AI-QR v1 shape: security boundaries first, then only facts taken from the
+public pages and the docs in this repository.
+
+`/ai` and `/ai/box` are HTML unless the request names `text/markdown` in
+`Accept` and does not prefer `text/html`. Then `_worker.js` serves the `.md`
+twin as `text/markdown; charset=utf-8`. `/ai.md` and `/ai/box.md` always return
+that type. `_routes.json` includes those paths so the worker runs. `/ai/*` already
+covers `/ai/`, `/ai/box` and `/ai/box.md`; Pages rejects a splat that sits
+beside another rule under the same prefix. Every `_redirects` source stays
+outside `include`. `_headers` repeats the content
+types. `tests/ai-pages.test.mjs` checks the status, the type and the body.
+
 ## News and box waitlist sign-ups
 
 The home page's two forms post to `/api/signup` in `_worker.js`. It accepts
@@ -232,7 +249,8 @@ python3 -m http.server 8000
 Then open http://localhost:8000. The static server runs neither `_worker.js`
 nor `_redirects`, so the sign-up forms report that sign-up is closed and
 `/install.sh` answers 404. It does not drop `.html` either: open
-`/start.html` for `/start`.
+`/start.html` for `/start`, `/ai.html` for `/ai` and `/ai/box.html` for
+`/ai/box`. `Accept: text/markdown` is handled only by the worker.
 
 ```bash
 node --test tests/*.test.mjs

@@ -2,6 +2,32 @@
   Content-Type: text/plain; charset=utf-8
   Cache-Control: no-store
 
+# The worker sets these too, for the routes in _routes.json. The headers stay
+# here so a static answer, if the worker is ever skipped, still has the type.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/ai.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/ai/box.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Content-Type-Options: nosniff
+
+/ai
+  Vary: Accept
+
+/ai/
+  Vary: Accept
+
+/ai/box
+  Vary: Accept
+
+/ai/box/
+  Vary: Accept
+
 # Pages and their scripts and styles change together, so a browser asks again on each
 # visit rather than keeping an old copy for hours beside a new page. Unchanged files
 # answer 304 from their ETag.

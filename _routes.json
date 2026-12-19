@@ -1,9 +1,5 @@
 {
   "version": 1,
-  "include": [
-    "/api/*",
-    "/docs",
-    "/docs/*"
-  ],
+  "include": ["/api/*", "/docs", "/docs/*", "/llms.txt", "/ai", "/ai.md", "/ai/*"],
   "exclude": []
 }

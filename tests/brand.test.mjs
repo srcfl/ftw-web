@@ -5,7 +5,8 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 const url = path => new URL(`../${path}`, import.meta.url);
 const read = path => readFileSync(url(path), 'utf8');
 const pages = [...readdirSync(url('')).filter(f => f.endsWith('.html')),
-  ...readdirSync(url('sv')).filter(f => f.endsWith('.html')).map(f => `sv/${f}`)];
+  ...readdirSync(url('sv')).filter(f => f.endsWith('.html')).map(f => `sv/${f}`),
+  ...readdirSync(url('ai')).filter(f => f.endsWith('.html')).map(f => `ai/${f}`)];
 // Every header is dark, so every page takes the mark for dark ground.
 const mark = '<img src="/brand/svg/ftw-mark.svg" alt="FTW" class="brand-mark" width="56" height="30">';
 

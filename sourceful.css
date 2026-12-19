@@ -312,6 +312,14 @@ html { scroll-padding-top: 84px; }
 .doc li + li { margin-top: 8px; }
 .doc .updated { margin-bottom: 32px; color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
 .doc-lede { color: var(--ink); font-size: 20px; line-height: 1.45; }
+.doc .boundary { margin: 22px 0 8px; padding: 16px 18px; border-left: 4px solid var(--signal); background: var(--signal-light); }
+.doc .boundary h2 { margin: 0 0 10px; }
+.doc .boundary p:last-child,
+.doc .boundary ul:last-child { margin-bottom: 0; }
+.doc .table-wrap { overflow-x: auto; margin: 8px 0 18px; }
+.doc table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.doc th, .doc td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.doc th { color: var(--muted); font: 500 11px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
 .doc-terms { margin: 0; border-top: 1px solid var(--line); }
 .doc-terms div { padding: 14px 0; border-bottom: 1px solid var(--line); }
 .doc-terms dt { color: var(--ink); font-weight: 700; }

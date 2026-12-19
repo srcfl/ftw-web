@@ -103,11 +103,104 @@ async function proxyDocs(request, env, url) {
   });
 }
 
+// HTML pages that have a Markdown twin. A client that names text/markdown, and does not
+// prefer text/html, receives the twin. The .md URL is the canonical Markdown source.
+const twins = { '/ai': '/ai.md', '/ai/box': '/ai/box.md' };
+const markdownPaths = new Set(Object.values(twins));
+const plainPaths = new Set(['/llms.txt']);
+
+// The q of an explicitly named type, or null when the header never names it.
+// */* does not count: curl and browsers send it, and that must stay HTML.
+function explicitQuality(accept, type) {
+  let best = null;
+  for (const part of accept.split(',')) {
+    const [name, ...params] = part.split(';');
+    if (name.trim().toLowerCase() !== type) continue;
+    let quality = 1;
+    for (const param of params) {
+      const [key, value] = param.split('=');
+      if (key.trim().toLowerCase() === 'q') quality = Number(value);
+    }
+    if (!Number.isFinite(quality)) quality = 0;
+    quality = Math.min(1, Math.max(0, quality));
+    best = best === null ? quality : Math.max(best, quality);
+  }
+  return best;
+}
+
+function wantsMarkdown(request) {
+  const accept = request.headers.get('Accept');
+  if (!accept) return false;
+  const markdown = explicitQuality(accept, 'text/markdown');
+  if (markdown === null || markdown === 0) return false;
+  const html = explicitQuality(accept, 'text/html') ?? 0;
+  return markdown >= html;
+}
+
+function decorate(response, { type, link, vary = false } = {}) {
+  const headers = new Headers(response.headers);
+  if (type && (response.status === 200 || response.status === 304)) headers.set('Content-Type', type);
+  if (link) headers.set('Link', link);
+  if (vary) {
+    const current = headers.get('Vary');
+    const names = current ? current.split(',').map(part => part.trim().toLowerCase()) : [];
+    if (!names.includes('accept')) headers.set('Vary', current ? `${current}, Accept` : 'Accept');
+  }
+  headers.set('X-Content-Type-Options', 'nosniff');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+async function fetchAsset(request, env, url, pathname) {
+  if (pathname === url.pathname) return env.ASSETS.fetch(request);
+  const headers = new Headers(request.headers);
+  headers.delete('If-None-Match');
+  headers.delete('If-Modified-Since');
+  return env.ASSETS.fetch(new Request(new URL(pathname, url.origin), { method: request.method, headers }));
+}
+
+// /llms.txt, /ai, /ai.md, /ai/box and /ai/box.md. Other paths return null and stay on ASSETS.
+async function agentPage(request, env, url) {
+  const path = url.pathname.replace(/\/+$/, '') || '/';
+  const twin = twins[path];
+  if (twin) {
+    if (wantsMarkdown(request)) {
+      const response = await fetchAsset(request, env, url, twin);
+      return decorate(response, {
+        type: 'text/markdown; charset=utf-8',
+        link: `<${twin}>; rel="alternate"; type="text/markdown"`,
+        vary: true
+      });
+    }
+    const response = await fetchAsset(request, env, url, url.pathname);
+    return decorate(response, {
+      link: `<${twin}>; rel="alternate"; type="text/markdown"`,
+      vary: true
+    });
+  }
+  if (markdownPaths.has(path)) {
+    const response = await fetchAsset(request, env, url, path);
+    const htmlPath = path.slice(0, -3);
+    return decorate(response, {
+      type: 'text/markdown; charset=utf-8',
+      link: `<${htmlPath}>; rel="alternate"; type="text/html"`
+    });
+  }
+  if (plainPaths.has(path)) {
+    const response = await fetchAsset(request, env, url, path);
+    return decorate(response, { type: 'text/plain; charset=utf-8' });
+  }
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.replace(/\/$/, '') === '/api/signup') return signup(request, env, url);
     if (url.pathname === '/docs' || url.pathname.startsWith('/docs/')) return proxyDocs(request, env, url);
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const page = await agentPage(request, env, url);
+      if (page) return page;
+    }
     return env.ASSETS.fetch(request);
   }
 };

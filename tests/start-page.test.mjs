@@ -116,7 +116,8 @@ test('unknown paths get the 404 page, and robots.txt is a static file', () => {
 
 test('every internal link on the site\'s pages reaches a page, and its #part exists there', () => {
   const pages = [...readdirSync(new URL('..', import.meta.url)).filter(f => f.endsWith('.html')),
-    ...readdirSync(new URL('../sv', import.meta.url)).filter(f => f.endsWith('.html')).map(f => `sv/${f}`)];
+    ...readdirSync(new URL('../sv', import.meta.url)).filter(f => f.endsWith('.html')).map(f => `sv/${f}`),
+    ...readdirSync(new URL('../ai', import.meta.url)).filter(f => f.endsWith('.html')).map(f => `ai/${f}`)];
   const broken = [];
   for (const page of pages) {
     for (const [, raw] of read(page).matchAll(/(?:href|src)="([^"]+)"/g)) {
