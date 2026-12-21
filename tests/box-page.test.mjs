@@ -20,13 +20,30 @@ test('the box pages show the setup as eight numbered steps in order', () => {
 // The words are the app's own (NodeWords in srcfl/ftw-app), so an owner finds them on the screen.
 test('the box pages name the buttons as the app shows them', () => {
   const words = {
-    'box.html': ['Discover FTW box', 'Set Up', 'Automatically Share', 'Add', 'Measures the whole home', 'Turn on the plan', 'Later'],
-    'sv/box.html': ['Hitta FTW-box', 'Lägg till', 'Mäter hela hemmet', 'Slå på planen', 'Senare']
+    'box.html': ['Discover FTW box', 'Set Up', 'Automatically Share', 'Add a device', 'Add', 'Add a device by hand', 'Measures the whole home', 'Turn on the plan', 'Later'],
+    'sv/box.html': ['Hitta FTW-box', 'Lägg till en enhet', 'Lägg till', 'Lägg till en enhet för hand', 'Mäter hela hemmet', 'Slå på planen', 'Senare']
   };
   for (const [page, labels] of Object.entries(words)) {
     const html = read(page);
     for (const label of labels) assert.ok(html.includes(`<strong>${label}</strong>`), `${page} names ${label}`);
   }
+});
+
+// From app 1.2.4 the setup ends when the home opens: the devices are added from the home, not as a step
+// of pairing. Step 6 shows that home, and the page says which version the steps are of.
+test('the box pages show the home asking for its devices, after the setup', () => {
+  for (const [page, picture, done] of [
+    ['box.html', '/assets/ftw-box-ask.webp', 'Setup is done and your home opens.'],
+    ['sv/box.html', '/assets/ftw-box-ask-sv.webp', 'Uppsättningen är klar och ditt hem öppnas.']
+  ]) {
+    const html = read(page);
+    const step = html.match(/<li id="devices">.*?<\/li>/s)[0];
+    assert.ok(step.includes(`<img src="${picture}"`), `${page}: step 6 shows the home that asks`);
+    assert.ok(step.includes(done), `${page}: step 6 says the setup is done`);
+    assert.ok(!html.includes('ftw-box-devices'), `${page}: the old devices step is gone`);
+    assert.match(html, /1\.2\.4/, `${page} says which version the steps are of`);
+  }
+  assert.ok(!existsSync(at('assets/ftw-box-devices.webp')) && !existsSync(at('assets/ftw-box-devices-sv.webp')));
 });
 
 // A box is on the air for 90 seconds after it starts (Awake in FTW's go/internal/nearby), and controls
