@@ -41,17 +41,14 @@ now|plan|car|history|price -FTWHistorySpan today -AppleLanguages (en)`.
 data.
 
 The box page's pictures (`ftw-box-*.webp`) are whole screens in English and
-Swedish on an iPhone 17 simulator, dark, with the status bar set to 09:41.
-`ftw-box-start`, `ftw-box-ask` and `ftw-box-devices` are from the app at
-`944bc000` (1.2.4): the first screen, a new test box's home, which has no
-device yet and asks for them, and a device found by the app's pretend box.
-`ftw-box-plan` and `ftw-box-home` are from `6012c69` (1.2.1), with the pretend
-box and the demo home; those screens have not changed. The app's test
-`FTWUITests/BoxPageShots` takes them all.
+Swedish, dark, with the status bar at 09:41. `ftw-box-start` and
+`ftw-box-ask` are from the app at `944bc000` (1.2.4) on an iPhone 17
+simulator: the first screen, and a new test box's home, which has no device
+yet and asks for them. The app's test `FTWUITests/BoxPageShots` takes them.
 `ftw-box-card.webp` and `ftw-box-share.webp` are iOS's own cards, which a
 simulator does not have, from an iPhone 17 set to English. Take them again
-when the app's setup changes: setup ends when the home opens, and the
-devices are added from there.
+when the app's setup changes. The page ends where the setup ends, at the
+home; adding devices and the plan are told under Good to know.
 The store badges on that page are Apple's and Google's own, unchanged but for
 the empty edge around Google's.
 
