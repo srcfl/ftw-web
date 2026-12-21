@@ -2,7 +2,29 @@
 // four moments, one reading a second. Positive kW comes into the home, negative leaves it.
 // The grid covers whatever the rest leave, so every reading balances; while the plan holds
 // the grid at zero, the battery follows the house instead, as FTW's control does.
-import { hours, spot, fees, load, withPlan, battery as pack } from './savings-model.mjs?v=works-with-1';
+import { hours, spot, fees, load, withPlan, battery as pack } from './savings-model.mjs?v=svenska-1';
+
+// The words in the page's language: on /sv/ the app's own Swedish (Localizable.strings and
+// Plan.strings), with a decimal comma. Outside a browser, as in the tests, they are English.
+const sv = globalThis.document?.documentElement.lang === 'sv';
+const W = sv
+  ? {
+    cheapHours: 'laddar under billiga timmar', ready: 'klar', waitsCheap: 'väntar på billiga timmar',
+    producing: 'Producerar', resting: 'Vilar', discharging: 'Laddar ur', charging: 'Laddar',
+    buying: 'Köper', selling: 'Säljer', balanced: 'I balans',
+    topPrice: 'TOPPRIS', duringPass: 'under passet', source: 'KÄLLA', theSun: 'Solen', nothingBought: 'inget köpt',
+    avgPrice: 'SNITTPRIS', fromGrid: 'från nätet', battery: 'BATTERI', discharges: 'Laddar ur', charges: 'Laddar',
+    until: 'till', level: 'NIVÅ', inAll: kwh => `totalt ${kwh} kWh`
+  }
+  : {
+    cheapHours: 'charging in the cheap hours', ready: 'ready', waitsCheap: 'waits for cheap hours',
+    producing: 'Producing', resting: 'Resting', discharging: 'Discharging', charging: 'Charging',
+    buying: 'Buying', selling: 'Selling', balanced: 'Balanced',
+    topPrice: 'TOP PRICE', duringPass: 'during the pass', source: 'SOURCE', theSun: 'The sun', nothingBought: 'nothing bought',
+    avgPrice: 'AVG PRICE', fromGrid: 'from the grid', battery: 'BATTERY', discharges: 'Discharges', charges: 'Charges',
+    until: 'until', level: 'LEVEL', inAll: kwh => `${kwh} kWh in all`
+  };
+const decimal = text => (sv ? text.replace('.', ',') : text);
 
 const at = (h, key) => withPlan.rows[hours.indexOf(h)][key];
 
@@ -18,10 +40,10 @@ const moment = (hour, clock, extra) => ({
 });
 
 export const moments = [
-  moment(3, '03:05', { soc: 11, carSoc: 66, carWord: 'charging in the cheap hours' }),
-  moment(7, '07:30', { soc: 17, carSoc: 80, carWord: 'ready' }),
-  moment(12, '12:40', { soc: 42, carSoc: 80, carWord: 'ready' }),
-  moment(18, '18:20', { soc: 34, carSoc: 51, carWord: 'waits for cheap hours' })
+  moment(3, '03:05', { soc: 11, carSoc: 66, carWord: W.cheapHours }),
+  moment(7, '07:30', { soc: 17, carSoc: 80, carWord: W.ready }),
+  moment(12, '12:40', { soc: 42, carSoc: 80, carWord: W.ready }),
+  moment(18, '18:20', { soc: 34, carSoc: 51, carWord: W.waitsCheap })
 ];
 
 // Each moment holds for `hold` seconds, then the readings move to the next over `ramp`.
@@ -66,7 +88,7 @@ export function figure(kw) {
   const w = Math.abs(kw) * 1000;
   if (w <= idleKw * 1000) return ['0', 'W'];
   if (w < 995) return [String(Math.round(w / 10) * 10), 'W'];
-  if (w < 9950) return [(w / 1000).toFixed(1), 'kW'];
+  if (w < 9950) return [decimal((w / 1000).toFixed(1)), 'kW'];
   return [String(Math.round(w / 1000)), 'kW'];
 }
 
@@ -75,11 +97,11 @@ const flows = kw => Math.abs(kw) > idleKw;
 // What each node says, and which way its light runs.
 export function nodes(r) {
   return [
-    { id: 'solar', kw: r.solar, towardHome: true, tone: 'solar', word: flows(r.solar) ? 'Producing' : 'Resting' },
+    { id: 'solar', kw: r.solar, towardHome: true, tone: 'solar', word: flows(r.solar) ? W.producing : W.resting },
     { id: 'battery', kw: r.battery, towardHome: r.battery > 0, tone: r.battery > idleKw ? 'gives' : 'stores',
-      word: `${flows(r.battery) ? (r.battery > 0 ? 'Discharging' : 'Charging') : 'Resting'} · ${r.soc} %` },
-    { id: 'grid', kw: r.grid, towardHome: r.grid > 0, tone: 'grid', word: flows(r.grid) ? (r.grid > 0 ? 'Buying' : 'Selling') : 'Balanced' },
-    { id: 'car', kw: r.car, towardHome: false, tone: 'car', word: `${flows(r.car) ? 'Charging' : 'Resting'} · ${r.carSoc} %` }
+      word: `${flows(r.battery) ? (r.battery > 0 ? W.discharging : W.charging) : W.resting} · ${r.soc} %` },
+    { id: 'grid', kw: r.grid, towardHome: r.grid > 0, tone: 'grid', word: flows(r.grid) ? (r.grid > 0 ? W.buying : W.selling) : W.balanced },
+    { id: 'car', kw: r.car, towardHome: false, tone: 'car', word: `${flows(r.car) ? W.charging : W.resting} · ${r.carSoc} %` }
   ];
 }
 
@@ -142,15 +164,15 @@ export function strip(r) {
     const mean = Math.round(rows.reduce((sum, q) => sum + q.price, 0) / rows.length);
     const sunny = hourRows.every(h => h.grid <= 0.05);
     const third = gives
-      ? { title: 'TOP PRICE', value: `${most} öre`, sub: 'during the pass' }
+      ? { title: W.topPrice, value: `${most} öre`, sub: W.duringPass }
       : sunny
-        ? { title: 'SOURCE', value: 'The sun', sub: 'nothing bought' }
-        : { title: 'AVG PRICE', value: `${mean} öre`, sub: 'from the grid' };
+        ? { title: W.source, value: W.theSun, sub: W.nothingBought }
+        : { title: W.avgPrice, value: `${mean} öre`, sub: W.fromGrid };
     pass = {
       kind: run.value, first: run.first, last: run.last,
       figures: [
-        { title: 'BATTERY', tint: run.value, value: gives ? 'Discharges' : 'Charges', sub: underWay ? `until ${label(to)}` : `${label(from)}–${label(to)}` },
-        { title: 'LEVEL', value: level, sub: `${kwh.toFixed(1)} kWh in all` },
+        { title: W.battery, tint: run.value, value: gives ? W.discharges : W.charges, sub: underWay ? `${W.until} ${label(to)}` : `${label(from)}–${label(to)}` },
+        { title: W.level, value: level, sub: W.inAll(decimal(kwh.toFixed(1))) },
         third
       ]
     };

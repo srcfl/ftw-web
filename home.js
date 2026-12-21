@@ -1,6 +1,10 @@
-import { hours, withoutPlan, withPlan } from '/savings-model.mjs?v=works-with-1';
-import { mountNow, mountFlow } from '/phone.mjs?v=works-with-1';
-import * as D from '/dial.mjs?v=works-with-1';
+import { hours, withoutPlan, withPlan } from '/savings-model.mjs?v=svenska-1';
+import { mountNow, mountFlow } from '/phone.mjs?v=svenska-1';
+import * as D from '/dial.mjs?v=svenska-1';
+
+// The page's language: /sv/ is the same page in Swedish, with a decimal comma.
+const sv = document.documentElement.lang === 'sv';
+const decimal = text => (sv ? text.replace('.', ',') : text);
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -29,7 +33,10 @@ if (heroScreen) {
 
 /* The example day */
 const runs = { without: withoutPlan, with: withPlan };
-const stories = {
+const stories = sv ? {
+  without: 'Bilen laddar så fort den kopplas in, när priset är som högst. Batteriet tar slut tidigt på kvällen och väntar på solen.',
+  with: 'Bilen laddar från 01:00 till 05:00, de billigaste timmarna. Batteriet driver huset hela kvällen, fyller på klockan 03 och tar morgonen.'
+} : {
   without: 'The car charges as soon as it plugs in, at the day’s peak. The battery runs empty early in the evening and waits for the sun.',
   with: 'The car charges from 01:00 to 05:00, the cheapest hours. The battery covers the house all evening, tops up at 03:00 and covers the morning.'
 };
@@ -59,9 +66,9 @@ if (chart) {
     lanes.append(row);
     return cells;
   };
-  const carCells = lane('Car');
-  const batteryCells = lane('Battery');
-  const sunCells = lane('Sun');
+  const carCells = lane(sv ? 'Bil' : 'Car');
+  const batteryCells = lane(sv ? 'Batteri' : 'Battery');
+  const sunCells = lane(sv ? 'Sol' : 'Sun');
   const axis = el('div', 'axis');
   axis.append(el('span'));
   hours.forEach((hour, i) => axis.append(Object.assign(el('span'), { textContent: i % 4 === 0 ? String(hour).padStart(2, '0') : '' })));
@@ -86,8 +93,8 @@ if (chart) {
       const e = 1 - Math.pow(1 - t, 3);
       shown.cost = from.cost + (to.cost - from.cost) * e;
       shown.avg = from.avg + (to.avg - from.avg) * e;
-      cost.textContent = shown.cost.toFixed(2);
-      avg.textContent = shown.avg.toFixed(2);
+      cost.textContent = decimal(shown.cost.toFixed(2));
+      avg.textContent = decimal(shown.avg.toFixed(2));
       if (t < 1) tween = requestAnimationFrame(step);
     };
     tween = requestAnimationFrame(step);
@@ -371,12 +378,12 @@ $$('[data-assistant]').forEach(link => link.addEventListener('click', () => {
 $$('.copy').forEach(button => button.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText($(button.dataset.copy).textContent);
-    button.textContent = 'Copied';
+    button.textContent = sv ? 'Kopierat' : 'Copied';
     button.classList.add('done');
   } catch {
-    button.textContent = 'Select it';
+    button.textContent = sv ? 'Markera den' : 'Select it';
   }
-  setTimeout(() => { button.textContent = 'Copy'; button.classList.remove('done'); }, 1800);
+  setTimeout(() => { button.textContent = sv ? 'Kopiera' : 'Copy'; button.classList.remove('done'); }, 1800);
 }));
 
 /* The app tour: Now drawn live, then the app's own screens, one at a time */
@@ -401,9 +408,20 @@ if (tour) {
 }
 
 /* Waitlist and news sign-up */
-const words = {
+const words = sv ? {
+  gateway: 'Du står på listan. Vi mejlar när det går att beställa.',
+  news: 'Tack. Nästa nyhet om FTW kommer till dig via mejl.',
+  check: 'Kolla e-postadressen.',
+  sending: 'Skickar',
+  closed: 'Anmälan är stängd just nu. Gå med i Discord, eller mejla support@sourceful.energy.',
+  offline: 'Kunde inte nå FTW. Kolla din anslutning och försök igen.'
+} : {
   gateway: 'You’re on the list. We’ll email you when orders open.',
-  news: 'Thanks. The next FTW news will reach you by email.'
+  news: 'Thanks. The next FTW news will reach you by email.',
+  check: 'Check the email address.',
+  sending: 'Sending',
+  closed: 'Sign-up is closed right now. Join the Discord, or email support@sourceful.energy.',
+  offline: 'Could not reach FTW. Check your connection and try again.'
 };
 $$('form.signup').forEach(form => form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -411,7 +429,7 @@ $$('form.signup').forEach(form => form.addEventListener('submit', async event =>
   const email = form.elements.email;
   status.className = 'form-status';
   if (!email.value.trim() || !email.checkValidity()) {
-    status.textContent = 'Check the email address.';
+    status.textContent = words.check;
     status.classList.add('err');
     email.focus();
     return;
@@ -421,8 +439,8 @@ $$('form.signup').forEach(form => form.addEventListener('submit', async event =>
   // Sourceful's braille indicator while the request runs; it holds still under Reduce Motion.
   const frames = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
   let frame = 0;
-  status.textContent = `${frames[0]} Sending`;
-  const spin = still ? 0 : setInterval(() => { status.textContent = `${frames[++frame % frames.length]} Sending`; }, 80);
+  status.textContent = `${frames[0]} ${words.sending}`;
+  const spin = still ? 0 : setInterval(() => { status.textContent = `${frames[++frame % frames.length]} ${words.sending}`; }, 80);
   try {
     const response = await fetch('/api/signup', {
       method: 'POST',
@@ -436,12 +454,10 @@ $$('form.signup').forEach(form => form.addEventListener('submit', async event =>
       return;
     }
     const { error } = await response.json().catch(() => ({}));
-    status.textContent = error === 'invalid_email'
-      ? 'Check the email address.'
-      : 'Sign-up is closed right now. Join the Discord, or email support@sourceful.energy.';
+    status.textContent = error === 'invalid_email' ? words.check : words.closed;
     status.classList.add('err');
   } catch {
-    status.textContent = 'Could not reach FTW. Check your connection and try again.';
+    status.textContent = words.offline;
     status.classList.add('err');
   } finally {
     clearInterval(spin);

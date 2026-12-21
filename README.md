@@ -61,6 +61,18 @@ films' own YouTube thumbnails, made in srcfl/sourceful-studio
 (`product/ftw-updates/ep/<date>/thumb.jpg`). Add each new update there, newest
 first, with its date, length and language.
 
+`/sv/` (`sv/index.html`) is the home page in Swedish, part for part. Change
+both pages together: `tests/sv-home.test.mjs` checks that they have the same
+parts in the same order, the same MCP address, install line and sign-up lists,
+that every link and #part reaches a page, that the Swedish page links Swedish
+pages where they exist, and that its figures come from the model with a
+decimal comma. `home.js`, `dial.mjs`, `phone.mjs` and `demo-home.mjs` read the
+page's `lang`; on `sv` they use the app's own Swedish words (the `sv.lproj`
+strings in srcfl/ftw-app). Outside a browser they stay English, so the tests
+see the English words. The app tour's other screens are English screenshots.
+Every Swedish page leads home to `/sv/`, and the English home page links to it
+as Svenska.
+
 Now on the home page is not a recording. `phone.mjs` draws it live in a
 drawn iPhone 17 Pro, in the app's points, with the app's ring rules ported to
 `ring.mjs` from `Flow.swift` and `FlowDiagram.swift`. The layout, the strip
@@ -121,10 +133,10 @@ an AI assistant) and then the phone. Keep them plain text pages that an
 assistant can read and follow. The home page's hero, its row of ways and
 "Get FTW" lead there, and `/claude` redirects to `/start#assistant`.
 
-Both start pages and the home page say how many drivers the
+Both start pages and both home pages say how many drivers the
 [device catalog](https://srcfl.github.io/device-drivers/) confirms on real
 hardware ("6 of 91"). Read the numbers from the catalog's counts and change
-all three together; `tests/start-page.test.mjs` keeps them equal and checks
+all four together; `tests/start-page.test.mjs` keeps them equal and checks
 the install line, the Home Assistant button and the MCP address on each page.
 
 `404.html` answers every unknown path with a 404. Without it, Cloudflare
@@ -150,8 +162,8 @@ first screen comes from `PairingTests` (`-FTWStartOver YES`), the devices from
 
 `/devices` and `/sv/devices` list every make FTW works with, by kind, with
 what FTW does with each (controls or reads) and whether control is confirmed
-on real hardware. The home page's section 03 shows the same makes as a wall,
-with three steps to start. `devices/make.mjs` draws all three from
+on real hardware. Section 03 of both home pages shows the same makes as a wall,
+with three steps to start. `devices/make.mjs` draws all four from
 `devices/catalog.json`, a snapshot of the
 [device catalog](https://srcfl.github.io/device-drivers/drivers.json) that keeps
 only what the pages show. To take a new snapshot and redraw:
@@ -208,6 +220,7 @@ after a failed native install.
 - Home Assistant app: https://github.com/srcfl/ftw/blob/master/docs/home-assistant-app.md
   (the button uses https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsrcfl%2Fhome-assistant-addons)
 - Linux installer: https://ftw.energy/install.sh (a redirect; see Installation copy)
+- Home page: https://ftw.energy/ and https://ftw.energy/sv/
 - Get started: https://ftw.energy/start and https://ftw.energy/sv/start
 - ChatGPT integration and its availability: `/chatgpt`
 - Anonymous project statistics: https://stats.ftw.energy/

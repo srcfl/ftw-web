@@ -145,12 +145,14 @@ export function list(snap, lang) {
 }
 
 // The home page's wall: makers by kind, the ones FTW controls first.
-export function wall(snap) {
+export function wall(snap, lang = 'en') {
   const groups = rows(snap);
+  const name = m => (lang === 'sv' ? makerNamesSv[m] ?? m : m);
+  const confirmed = { en: 'Confirmed on real hardware', sv: 'Bekräftad på riktig hårdvara' }[lang];
   return kinds.map(k => {
     const makers = groups[k.key];
-    const names = makers.map(r => `<li class="${r.controls ? 'controls' : 'reads'}">${esc(r.maker)}${r.verified ? '<b title="Confirmed on real hardware">✓</b>' : ''}</li>`).join('');
-    return `<div class="wall-kind"><p class="meta">${k.en} · ${makers.length}</p><ul>${names}</ul></div>`;
+    const names = makers.map(r => `<li class="${r.controls ? 'controls' : 'reads'}">${esc(name(r.maker))}${r.verified ? `<b title="${confirmed}">✓</b>` : ''}</li>`).join('');
+    return `<div class="wall-kind"><p class="meta">${k[lang]} · ${makers.length}</p><ul>${names}</ul></div>`;
   }).join('\n            ');
 }
 
@@ -168,7 +170,8 @@ export const makerCount = snap => new Set(snap.drivers.flatMap(d => d.makers)).s
 export const pages = {
   'devices.html': snap => [['list', list(snap, 'en')]],
   'sv/devices.html': snap => [['list', list(snap, 'sv')]],
-  'index.html': snap => [['wall', wall(snap)], ['counts', `${makerCount(snap)} makers · ${snap.totals.drivers} drivers`]]
+  'index.html': snap => [['wall', wall(snap)], ['counts', `${makerCount(snap)} makers · ${snap.totals.drivers} drivers`]],
+  'sv/index.html': snap => [['wall', wall(snap, 'sv')], ['counts', `${makerCount(snap)} tillverkare · ${snap.totals.drivers} drivrutiner`]]
 };
 
 // Each page as the snapshot draws it.

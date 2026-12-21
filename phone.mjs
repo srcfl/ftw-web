@@ -1,7 +1,7 @@
 // The iPhone app's Now screen, drawn live on the home page with the app's ring (ring.mjs)
 // and the simulated home (demo-home.mjs), and the same flow at page scale behind it.
-import { drawRing, ringFill, ringStrength, ringEase, waveSpeed, spots, HALF, Follow } from './ring.mjs?v=works-with-1';
-import { reading, nodes, figure, strip } from './demo-home.mjs?v=works-with-1';
+import { drawRing, ringFill, ringStrength, ringEase, waveSpeed, spots, HALF, Follow } from './ring.mjs?v=svenska-1';
+import { reading, nodes, figure, strip } from './demo-home.mjs?v=svenska-1';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const colors = { solar: '#ffe14d', gives: '#ffb000', stores: '#18d9ff', grid: '#ff5fa8', car: '#b69cff' };
@@ -17,7 +17,13 @@ const STRIP = { width: 370, plot: 342, batteryY: 3, carY: 13, lane: 6, priceTop:
 STRIP.priceBottom = STRIP.priceTop + STRIP.priceHeight;
 STRIP.hoursTop = STRIP.priceBottom + 3;
 STRIP.height = STRIP.hoursTop + 13;
-const titles = { solar: 'Solar', battery: 'Battery', grid: 'Grid', car: 'Car' };
+// The words in the page's language: on /sv/ the app's own Swedish (Localizable.strings,
+// Plan.strings and the Swedish screens).
+const sv = globalThis.document?.documentElement.lang === 'sv';
+const W = sv
+  ? { site: 'Demohem', state: 'DEMO · SIMULERAT HEM', usage: 'Förbrukning', goal: 'Model Y · 80 % till 07:00 på vardagar', next: 'NÄSTA 12 H · INKL. MOMS', now: 'ÖRE NU', tabs: ['Nu', 'Plan', 'Historik', 'Inställningar'] }
+  : { site: 'Demo home', state: 'DEMO · SIMULATED HOME', usage: 'Usage', goal: 'Model Y · 80 % by 07:00 on weekdays', next: 'NEXT 12 H · TOTAL INCL. VAT', now: 'ÖRE NOW', tabs: ['Now', 'Plan', 'History', 'Settings'] };
+const titles = sv ? { solar: 'Sol', battery: 'Batteri', grid: 'Elnät', car: 'Bil' } : { solar: 'Solar', battery: 'Battery', grid: 'Grid', car: 'Car' };
 
 const icon = {
   solar: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg>',
@@ -48,17 +54,17 @@ const screen = `
     <svg class="wifi" viewBox="0 0 17 12"><path d="M8.5 2.2c2.6 0 5 1 6.8 2.7l1.3-1.4A11.5 11.5 0 0 0 8.5.3 11.5 11.5 0 0 0 .4 3.5l1.3 1.4A9.6 9.6 0 0 1 8.5 2.2Zm0 3.8c1.6 0 3 .6 4.1 1.6l1.3-1.4a7.8 7.8 0 0 0-10.8 0l1.3 1.4C5.5 6.6 6.9 6 8.5 6Zm0 3.7c.6 0 1.1.2 1.5.6L8.5 12 7 10.3c.4-.4.9-.6 1.5-.6Z" fill="currentColor"/></svg>
     <svg class="cell" viewBox="0 0 28 13"><rect x="0.6" y="0.6" width="23.8" height="11.8" rx="3.6" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.2"/><rect x="2.4" y="2.4" width="20.2" height="8.2" rx="2.2" fill="currentColor"/><path d="M26 4.4v4.2a2.2 2.2 0 0 0 0-4.2Z" fill="currentColor" fill-opacity=".45"/></svg>
   </div>
-  <div class="now-head"><p class="now-site">Demo home</p><p class="now-state"><i></i>DEMO · SIMULATED HOME</p></div>
+  <div class="now-head"><p class="now-site">${W.site}</p><p class="now-state"><i></i>${W.state}</p></div>
   <canvas class="ring-halo"></canvas><canvas class="ring-near"></canvas><canvas class="ring-core"></canvas>
   ${['solar', 'battery', 'grid', 'car'].map(node).join('')}
-  <div class="now-hub"><b>0</b><span>W</span><span>Usage</span></div>
-  <div class="now-plug">${icon.car}<p><b>Model Y · 80 % by 07:00 on weekdays</b><span class="now-plug-word"></span></p>${icon.chevron}</div>
+  <div class="now-hub"><b>0</b><span>W</span><span>${W.usage}</span></div>
+  <div class="now-plug">${icon.car}<p><b>${W.goal}</b><span class="now-plug-word"></span></p>${icon.chevron}</div>
   <div class="now-next">
-    <p class="now-next-head"><span>NEXT 12 H · TOTAL INCL. VAT</span><span><b class="now-price">0</b> ÖRE NOW ${icon.chevron}</span></p>
+    <p class="now-next-head"><span>${W.next}</span><span><b class="now-price">0</b> ${W.now} ${icon.chevron}</span></p>
   </div>
   <svg class="now-strip" viewBox="0 0 ${STRIP.width} ${STRIP.height}" aria-hidden="true"></svg>
   <div class="now-pass">${'<div><p class="now-pass-title"></p><p class="now-pass-value"></p><p class="now-pass-sub"></p></div>'.repeat(3)}</div>
-  <nav class="tabbar" aria-hidden="true">${tabs.map(([name, path], i) => `<span${i === 0 ? ' class="on"' : ''}><svg viewBox="0 0 24 24">${path}</svg>${name}</span>`).join('')}</nav>
+  <nav class="tabbar" aria-hidden="true">${tabs.map(([, path], i) => `<span${i === 0 ? ' class="on"' : ''}><svg viewBox="0 0 24 24">${path}</svg>${W.tabs[i]}</span>`).join('')}</nav>
   <span class="home-bar"></span>`;
 
 // One clock for every phone and every flow behind them, so they show the same reading.
