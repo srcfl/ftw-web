@@ -20,8 +20,8 @@ test('the box pages show the setup as eight numbered steps in order', () => {
 // The words are the app's own (NodeWords in srcfl/ftw-app), so an owner finds them on the screen.
 test('the box pages name the buttons as the app shows them', () => {
   const words = {
-    'box.html': ['Discover FTW box', 'Set Up', 'Automatically Share', 'Add', 'Measures the whole home', 'Turn on the plan', 'Later'],
-    'sv/box.html': ['Hitta FTW-box', 'Lägg till', 'Mäter hela hemmet', 'Slå på planen', 'Senare']
+    'box.html': ['Discover FTW box', 'Set Up', 'Automatically Share', 'Add a device', 'Add', 'Add a device by hand', 'Measures the whole home', 'Turn on the plan', 'Later'],
+    'sv/box.html': ['Hitta FTW-box', 'Lägg till en enhet', 'Lägg till', 'Lägg till en enhet för hand', 'Mäter hela hemmet', 'Slå på planen', 'Senare']
   };
   for (const [page, labels] of Object.entries(words)) {
     const html = read(page);

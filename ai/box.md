@@ -4,7 +4,7 @@
 
 Template: AI-QR v1
 Language: en
-Updated: 2026-12-18
+Updated: 2026-12-21
 Canonical Markdown: https://ftw.energy/ai/box.md
 HTML: https://ftw.energy/ai/box
 Owner's page: https://ftw.energy/box
@@ -47,7 +47,7 @@ What the box page and the start page say it does:
 - More settings are at `http://ftw.local:8080` on the home network.
 - The owner's page, with the eight steps and the app's screens, is [Your FTW box](/box). Those pictures show a simulated home.
 
-Needs FTW Energy 1.2.1 or later, on iOS 26 or Android 13 or later, and FTW 0.198 or later on the box.
+Needs FTW Energy 1.2.4 or later, on iOS 26 or Android 13 or later, and FTW 0.198 or later on the box.
 
 FTW code uses AGPL-3.0-only with a narrow Energyplan combination permission. The Energyplan worker has its own license. See [llms.txt](/llms.txt).
 
@@ -55,7 +55,7 @@ FTW code uses AGPL-3.0-only with a narrow Energyplan combination permission. The
 
 Before the box is plugged in:
 
-- The FTW Energy app, from the [App Store](https://apps.apple.com/app/ftw-energy/id6822024949) (iOS 26 or later) or [Google Play](https://play.google.com/store/apps/details?id=energy.ftw.app) (Android 13 or later). The box page asks for app version 1.2.1 or later. Get the app before plugging the box in. The box can be found for a minute and a half after it starts.
+- The FTW Energy app, from the [App Store](https://apps.apple.com/app/ftw-energy/id6822024949) (iOS 26 or later) or [Google Play](https://play.google.com/store/apps/details?id=energy.ftw.app) (Android 13 or later). The box page asks for app version 1.2.4 or later. Get the app before plugging the box in. The box can be found for a minute and a half after it starts.
 - Bluetooth on.
 - The phone on the Wi-Fi the box will use.
 - A network cable from the router to the box, when one is available. The box page calls that the best setup: it is steadier than Wi-Fi, and the Wi-Fi step is skipped. Connect the cable first, then the power.
@@ -82,7 +82,7 @@ More settings, after the box is on the network, are at `http://ftw.local:8080` o
    Expected: the phone is paired. The passkey is saved on the phone. Pairing accepts the FTW Cloud terms.
 5. **No cable? Wi-Fi.** iPhone: tap **Automatically Share**. Android: type the name and password. The password stays between the phone and the box. Do not type it into chat or into a URL.
    Expected: the box joins the Wi-Fi. With a cable in step 2, this step does not apply.
-6. **Add your devices.** Tap **Add** for what is the owner's. Leave **Measures the whole home** on for the grid meter.
+6. **Add your devices.** The home opens and asks for them. Tap **Add a device**, then **Add** for what is the owner's. Leave **Measures the whole home** on for the grid meter. A device the search does not find can be named with **Add a device by hand**.
    Expected: the owner's devices are added. The grid meter is the one marked as measuring the whole home.
 7. **Turn on the plan.** With a battery: answer three questions, then **Turn on the plan**. Or choose **Later**. The app offers the plan only where a battery can be controlled. The box page does not name the three questions.
    Expected: the plan is on, or the owner chose Later. Until the plan is on, the box only measures and controls nothing.
@@ -165,4 +165,5 @@ Never post a pairing code, a picture of the pairing QR, or a key in a public cha
 
 ## Changelog
 
+- 2026-12-21 — Step 6 follows the app from version 1.2.4: the home opens and asks for its devices, the owner taps Add a device, and a device the search does not find can be added by hand.
 - 2026-12-18 — Initial page (AI-QR v1), in English. Security boundaries, identity, prerequisites, Bluetooth onboarding in the FTW app, the local page at http://ftw.local:8080, MCP and assistant tools, verification, troubleshooting and support. Facts are from the public pages in this repository (box, start, devices, ChatGPT, support, privacy, plugin terms) and from the repository docs. No error codes are listed, because the site does not publish them.
