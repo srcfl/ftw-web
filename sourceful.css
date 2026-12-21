@@ -361,6 +361,16 @@ html { scroll-padding-top: 84px; }
 .doc .box-steps h2 span { margin-right: 8px; color: var(--signal); font: 500 12px/1.4 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0; }
 .doc .box-steps p { margin: 0; font-size: 14px; line-height: 1.45; overflow-wrap: break-word; }
 .doc .box-legal { margin: 18px 0 0; color: var(--muted); font-size: 12px; }
+/* /box in two parts: the setup, which ends when the home opens, and what the owner does in the home after it. */
+.doc .box-steps .done { grid-column: span 3; display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: center; padding: 16px 20px 16px 18px; border-left: 4px solid var(--confirmed); background: #edf8f0; }
+.doc .box-steps .done .shot { margin-bottom: 0; }
+.doc .box-steps .done h2 { font-size: 20px; }
+.doc .box-steps .done h2 span { color: #1b7a3d; font-size: 15px; }
+.doc .box-steps .done p + p { margin-top: 6px; }
+.doc .box-then { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; margin: 36px 0 18px; padding-top: 30px; border-top: 1px solid var(--line); }
+.doc .box-then .part h2 { margin: 0 0 10px; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; letter-spacing: -0.02em; }
+.doc .box-then .part p { margin: 0; max-width: 36ch; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.doc .box-then .box-steps { grid-template-columns: repeat(3, 1fr); margin: 0; }
 .doc .box-more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 48px; }
 .doc .box-more h2 { margin: 26px 0 10px; font-size: 19px; }
 .doc .box-more li { font-size: 15px; line-height: 1.5; }
@@ -373,11 +383,16 @@ html { scroll-padding-top: 84px; }
   .doc .box-steps .prep { grid-column: 1 / -1; width: 100%; max-width: 560px; margin-inline: auto; }
   .doc .box-steps .best { grid-template-columns: 1fr; gap: 8px; border-left: 0; border-top: 4px solid var(--signal); }
   .doc .box-steps .best .rj45 { margin-inline: auto; }
+  .doc .box-steps .done { grid-column: 1 / -1; width: 100%; max-width: 560px; margin-inline: auto; border-left: 0; border-top: 4px solid var(--confirmed); text-align: left; }
+  .doc .box-then { grid-template-columns: 1fr; text-align: center; }
+  .doc .box-then .part p { margin-inline: auto; }
 }
 @media (max-width: 620px) {
   .box { padding: 32px 0 56px; }
   .doc .box-steps { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
   .doc .box-steps .shot { max-width: 140px; border-radius: 15px; }
+  .doc .box-steps .done { grid-template-columns: 110px 1fr; gap: 14px; padding: 14px; }
+  .doc .box-then .box-steps { grid-template-columns: repeat(2, 1fr); }
   .doc .box-more { grid-template-columns: 1fr; }
 }
 

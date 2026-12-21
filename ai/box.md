@@ -82,7 +82,7 @@ More settings, after the box is on the network, are at `http://ftw.local:8080` o
    Expected: the phone is paired. The passkey is saved on the phone. Pairing accepts the FTW Cloud terms.
 5. **No cable? Wi-Fi.** iPhone: tap **Automatically Share**. Android: type the name and password. The password stays between the phone and the box. Do not type it into chat or into a URL.
    Expected: the box joins the Wi-Fi. With a cable in step 2, this step does not apply.
-6. **Add your devices.** Setup is done after step 5: the home opens and asks for its devices. Tap **Add a device** and the box looks for them, then **Add** for what is the owner's. Leave **Measures the whole home** on for the grid meter. A device the search does not find can be named with **Add a device by hand**.
+6. **Add your devices.** Not a step of the setup. Setup is done after step 5: the home opens and asks for its devices. Steps 6 to 8 are done in the home, then or later. Tap **Add a device** and the box looks for them, then **Add** for what is the owner's. Leave **Measures the whole home** on for the grid meter. A device the search does not find can be named with **Add a device by hand**.
    Expected: the owner's devices are added. The grid meter is the one marked as measuring the whole home.
 7. **Turn on the plan.** With a battery: answer three questions, then **Turn on the plan**. Or choose **Later**. The app offers the plan only where a battery can be controlled. The box page does not name the three questions.
    Expected: the plan is on, or the owner chose Later. Until the plan is on, the box only measures and controls nothing.
