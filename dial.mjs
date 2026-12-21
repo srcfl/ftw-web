@@ -6,7 +6,7 @@
 // ring in three inks by the thirds of the turn's prices. The sun is a thin arc inside the
 // band with an orb where it is strongest, the car a dotted violet arc with its goal.
 // This file holds the numbers and the words; home.js draws them.
-import { hours, withPlan, battery } from './savings-model.mjs?v=works-with-1';
+import { hours, withPlan, battery } from './savings-model.mjs?v=svenska-1';
 
 // The example's now: 23:00, so the turn holds the car's night, the battery's top-up at
 // 03:00, its morning run and tomorrow's sun.
@@ -24,9 +24,17 @@ export const FADE_FLOOR = 0.25;
 // The car's goal, as on Now: 80 % by 07:00.
 export const CAR_GOAL = 80;
 
+// The words in the page's language: on /sv/ the app's own Swedish (Dial.strings), with a
+// decimal comma. Outside a browser, as in the tests, the words are English.
+const sv = globalThis.document?.documentElement.lang === 'sv';
+const W = sv
+  ? { now: 'NU', next: 'NÄSTA', tomorrow: 'I MORGON', charges: 'LADDAR', discharges: 'LADDAR UR', waits: 'VILAR', car: 'BIL', to: 'TILL', sun: 'SOL' }
+  : { now: 'NOW', next: 'NEXT', tomorrow: 'TOMORROW', charges: 'CHARGES', discharges: 'DISCHARGES', waits: 'WAITS', car: 'CAR', to: 'TO', sun: 'SUN' };
+const decimal = text => (sv ? text.replace('.', ',') : text);
+
 const pad = n => String(n).padStart(2, '0');
 const clock = h => `${pad(Math.floor(h) % 24)}:${pad(Math.round((h % 1) * 60))}`;
-const kw = w => `${w.toFixed(1)} KW`;
+const kw = w => `${decimal(w.toFixed(1))} KW`;
 const percent = p => `${Math.round(p)} %`;
 
 // Clockwise from twelve: an hour on a twelve-hour clock.
@@ -97,7 +105,7 @@ export const scale = Array.from({ length: QUARTERS + 1 }, (_, i) => ({ along: i 
   .filter(m => m.along >= RIM_GAP && m.along <= TURN - RIM_GAP);
 
 // "NOW" just past the seam and "+12 H" an hour short of its end, as the app sets them.
-export const startWord = { text: 'NOW', angle: clockAngle(NOW + 12 / 60) };
+export const startWord = { text: W.now, angle: clockAngle(NOW + 12 / 60) };
 export const endWord = { text: '+12 H', angle: clockAngle(NOW + 12 - 54 / 60) };
 
 // The hours where a clock has figures, at the top, the right, the foot and the left,
@@ -115,18 +123,18 @@ const tomorrowSun = sunRuns.find(run => quarters[run.first].tomorrow);
 export const tomorrowWord = tomorrowSun && (() => {
   const mid = (quarters[tomorrowSun.first].at + quarters[tomorrowSun.last].at + 0.25) / 2;
   const half = mid % 1 === 0 ? mid - 0.5 : Math.floor(mid) + 0.5;
-  return { text: 'TOMORROW', angle: clockAngle(half) };
+  return { text: W.tomorrow, angle: clockAngle(half) };
 })();
 
 // What the battery does, in the app's one pair of words.
-export const act = q => ({ stores: 'CHARGES', gives: 'DISCHARGES', waits: 'WAITS' })[q.kind];
+export const act = q => ({ stores: W.charges, gives: W.discharges, waits: W.waits })[q.kind];
 export const tint = q => ({ stores: 'stores', gives: 'gives', waits: 'ink' })[q.kind];
 
 // The middle with no finger down: what the battery does now, and next and from when.
 const next = quarters.find(q => q.kind !== quarters[0].kind);
 export const rest = [
-  { label: 'NOW', text: act(quarters[0]), tint: tint(quarters[0]) },
-  next ? { label: 'NEXT', text: `${act(next)} ${next.time}`, tint: tint(next) } : { label: 'NEXT', text: '–', tint: 'faint' }
+  { label: W.now, text: act(quarters[0]), tint: tint(quarters[0]) },
+  next ? { label: W.next, text: `${act(next)} ${next.time}`, tint: tint(next) } : { label: W.next, text: '–', tint: 'faint' }
 ];
 
 // The middle under a finger: what the plan does then with the battery's level, and the
@@ -134,9 +142,9 @@ export const rest = [
 export function under(q) {
   const first = { label: '', text: `${act(q)} · ${percent(q.level)}`, tint: tint(q) };
   let second;
-  if (q.car) second = { label: 'CAR', text: q.carGoal ? `TO ${percent(q.carGoal)}` : 'CHARGES', tint: 'car' };
-  else if (q.sun >= 0.05) second = { label: 'SUN', text: `~${kw(q.sun)}`, tint: 'solar' };
-  else second = { label: 'SUN', text: '–', tint: 'faint' };
+  if (q.car) second = { label: W.car, text: q.carGoal ? `${W.to} ${percent(q.carGoal)}` : W.charges, tint: 'car' };
+  else if (q.sun >= 0.05) second = { label: W.sun, text: `~${kw(q.sun)}`, tint: 'solar' };
+  else second = { label: W.sun, text: '–', tint: 'faint' };
   return [first, second];
 }
 

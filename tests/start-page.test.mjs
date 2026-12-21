@@ -60,8 +60,8 @@ test('every page that gives the MCP address gives the home page\'s', () => {
   }
 });
 
-test('the home page and both start pages state the same count of drivers confirmed on hardware', () => {
-  const counts = ['index.html', ...startPages].map(page => {
+test('both home pages and both start pages state the same count of drivers confirmed on hardware', () => {
+  const counts = ['index.html', 'sv/index.html', ...startPages].map(page => {
     const found = [...read(page).matchAll(/<span data-catalog>(\d+) (?:of|av) (\d+)<\/span>/g)].map(m => `${m[1]}/${m[2]}`);
     assert.equal(found.length, 1, `${page} states the count once`);
     return found[0];

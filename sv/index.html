@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="sv" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FTW | Ditt hems energi, planerad för att kosta mindre</title>
+  <meta name="description" content="FTW planerar ditt batteri, din bil och dina solceller efter elpriset och vädret, och styr dem från en liten dator hemma. Öppen källkod, gratis app för iPhone och Android.">
+  <meta name="apple-itunes-app" content="app-id=6822024949">
+  <meta name="keywords" content="FTW, energistyrning, HEMS, energiplanerare, Energyplan, spara på elen, ladda elbil, hembatteri, solceller, öppen källkod, Raspberry Pi, Home Assistant, iPhone, MCP, Claude, ChatGPT, Grok, Cursor, Codex">
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="Sourceful Energy">
+  <meta name="theme-color" content="#05080f">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://ftw.energy/sv/">
+  <link rel="alternate" hreflang="en" href="https://ftw.energy/">
+  <link rel="alternate" hreflang="sv" href="https://ftw.energy/sv/">
+
+  <meta property="og:title" content="FTW | Ditt hems energi, planerad för att kosta mindre">
+  <meta property="og:description" content="En lokal energiplanerare för ditt batteri, din bil och dina solceller. Öppen källkod, live i telefonen och redo för Claude, ChatGPT och Grok.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ftw.energy/sv/">
+  <meta property="og:image" content="https://ftw.energy/assets/ftw-ios-now-ring.webp">
+  <meta property="og:site_name" content="FTW">
+  <meta property="og:locale" content="sv_SE">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FTW | Ditt hems energi, planerad för att kosta mindre">
+  <meta name="twitter:description" content="En lokal energiplanerare för ditt batteri, din bil och dina solceller. Öppen källkod, live i telefonen, redo för AI.">
+  <meta name="twitter:image" content="https://ftw.energy/assets/ftw-ios-now-ring.webp">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/home.css?v=vision-1">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "FTW",
+    "inLanguage": "sv",
+    "applicationCategory": "UtilitiesApplication",
+    "applicationSubCategory": "Energistyrning för hemmet",
+    "operatingSystem": "Linux, Raspberry Pi OS, Home Assistant OS, iOS",
+    "url": "https://ftw.energy/sv/",
+    "downloadUrl": "https://github.com/srcfl/ftw/releases",
+    "softwareHelp": "https://github.com/srcfl/ftw/blob/master/SUPPORT.md",
+    "license": "https://github.com/srcfl/ftw/blob/master/LICENSE",
+    "description": "En lokal energikärna och planerare för människor, appar och AI-agenter. Core mäter, planerar och styr utrustning som stöds, med kod under AGPLv3 och en separat licensierad Energyplan-worker.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "maintainer": { "@type": "Organization", "name": "Sourceful Energy", "url": "https://www.sourceful.energy/" }
+  }
+  </script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#content">Till innehållet</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="FTW start"><img src="/brand/svg/ftw-mark.svg" alt="FTW" class="brand-mark" width="56" height="30"></a>
+      <nav class="nav-links" aria-label="Huvudmeny">
+        <a href="#savings">Spara</a><a href="#planner">Planen</a><a href="#equipment">Utrustning</a><a href="#ai">AI</a><a href="#app">Appen</a><a href="#start">Skaffa FTW</a><a href="#vision">Vision</a><a href="#videos">Filmer</a><a href="#community">Discord</a><a href="/" hreflang="en" lang="en">English</a>
+        <a class="nav-cta" href="https://app.ftw.energy/">Prova demon <span aria-hidden="true">↗</span></a>
+      </nav>
+      <details class="mobile-nav"><summary>Meny</summary><nav aria-label="Mobilmeny">
+        <a href="#savings">Så sparar FTW</a><a href="#planner">Energiplaneraren</a><a href="#equipment">Fungerar med din utrustning</a><a href="#ai">Claude, ChatGPT, Grok</a><a href="#app">Appen</a><a href="#start">Skaffa FTW eller en box</a><a href="#vision">Vision och färdplan</a><a href="#videos">Filmer</a><a href="#news">Nyheter</a><a href="#community">Discord</a><a href="/" hreflang="en" lang="en">English</a>
+      </nav></details>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="project-state">FTW · Öppen källkod · I App Store och på Google Play</p>
+          <h1>Ditt hems energi, planerad för att kosta mindre.</h1>
+          <p class="hero-lede">FTW körs på en liten dator i ditt hem, boxen. Den planerar ditt batteri, din bil och dina solceller efter elpriset och vädret, och styr dem sedan. Följ allt live i telefonen. Fråga din AI varför.</p>
+          <p class="hero-need"><span>Du behöver</span>Home Assistant OS eller en 64-bitars Linux-dator som alltid är på, och <a href="/sv/start#need">utrustning som FTW stöder</a>.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://app.ftw.energy/">Prova demon live <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="/sv/start">Skaffa FTW <span aria-hidden="true">→</span></a>
+          </div>
+          <dl class="project-facts">
+            <div><dt>Körs</dt><dd>Hemma, även offline</dd></div>
+            <div><dt>Planerar</dt><dd>Batteri, bil, sol</dd></div>
+            <div><dt>Core</dt><dd>Öppen, AGPLv3</dd></div>
+            <div><dt>Fungerar med</dt><dd>Home Assistant, Claude, ChatGPT</dd></div>
+          </dl>
+        </div>
+        <figure class="hero-shot">
+          <div class="iphone" role="img" aria-label="Nu-skärmen i FTW-appen för iPhone, för ett simulerat hem. Sol, batteri, elnät och bil sitter runt en ring; ljuslinjer löper in mot hemmet för el som kommer in och bort från det för el som går ut.">
+            <span class="key key-action"></span><span class="key key-up"></span><span class="key key-down"></span><span class="key key-side"></span><span class="key key-camera"></span>
+            <div class="bezel"><div class="screen" data-now><img src="/assets/ftw-ios-now-ring.webp" alt="FTW-appen, Nu-skärmen" width="600" height="1305"></div><span class="island"></span></div>
+          </div>
+          <figcaption>FTW för iPhone · Nu · Ritad live med appens ring · Simulerat hem</figcaption>
+        </figure>
+      </div>
+      <nav class="wrap routes" aria-label="Sätt att börja">
+        <a href="/sv/start#home-assistant"><span>Home Assistant</span>Lägg till FTW (beta) <b aria-hidden="true">→</b></a>
+        <a href="/sv/start#linux"><span>Linux-dator</span>Kör en installationsrad <b aria-hidden="true">→</b></a>
+        <a href="/sv/start#assistant"><span>Claude · ChatGPT</span>Ställ in med en assistent <b aria-hidden="true">→</b></a>
+        <a href="/sv/start#phone"><span>iPhone · Android</span>Lägg till telefonen <b aria-hidden="true">→</b></a>
+      </nav>
+    </section>
+
+    <section class="spread spread-ground" id="savings">
+      <div class="wrap">
+        <div class="lead">
+          <div class="rail"><p class="section-kicker">01 · Spara</p><p class="meta">Exempeldag · Simulerat hem · Svenska priser</p><p class="glyphs" id="price-glyphs" role="img" aria-label="Exempeldagens priser från 16:00, som blockstaplar: höga på kvällen, lägst runt 03:00, höga igen på morgonen"></p></div>
+          <div class="body">
+            <h2>Samma energi. <em>Billigare</em> timmar.</h2>
+            <p class="section-intro">Elen kan kosta dubbelt så mycket klockan sex på kvällen som klockan tre på natten. FTW flyttar det som kan vänta till de billiga timmarna och använder din egen sol först. Du sätter målen. FTW väljer tiderna.</p>
+          </div>
+        </div>
+
+        <div class="example">
+          <div class="example-top">
+            <div class="toggle" role="radiogroup" aria-label="Jämför exempeldagen">
+              <button type="button" role="radio" aria-checked="true" data-mode="without">Ladda direkt</button>
+              <button type="button" role="radio" aria-checked="false" data-mode="with">Med FTW:s plan</button>
+            </div>
+            <p class="meta">Exempeldag · Simulerat hem</p>
+          </div>
+          <div class="example-body">
+            <div class="day-chart" id="day-chart" role="img" aria-label="En exempeldag från 16:00 till 16:00. Utan plan laddar bilen klockan 17 och 18, när elen kostar mest. Med FTW:s plan laddar den från 01:00 till 05:00, när elen kostar minst.">
+              <noscript><p class="small-note">Diagrammet behöver JavaScript. Kort sagt: utan plan laddar bilen klockan 17 och 18, de dyraste timmarna. Med FTW:s plan laddar den från 01:00 till 05:00, de billigaste.</p></noscript>
+            </div>
+            <div class="readout" aria-live="polite">
+              <p class="meta">Dagen kostar</p>
+              <p class="readout-cost"><span id="cost">64,66</span> <small>kr</small></p>
+              <p class="readout-line">Snittpris <b id="avg">2,22</b> kr/kWh</p>
+              <p class="readout-saved" id="saved" hidden>Sparar <b>26,31 kr</b>, 41 %</p>
+              <p class="readout-story" id="story">Bilen laddar så fort den kopplas in, när priset är som högst. Batteriet tar slut tidigt på kvällen och väntar på solen.</p>
+            </div>
+          </div>
+          <ul class="legend" aria-label="Förklaring">
+            <li><i class="k-price"></i>Pris per timme</li><li><i class="k-buy"></i>Köpt från nätet</li><li><i class="k-car"></i>Bilen laddar</li><li><i class="k-stores"></i>Batteriet laddar</li><li><i class="k-gives"></i>Batteriet laddar ur</li><li><i class="k-sun"></i>Sol</li>
+          </ul>
+        </div>
+
+        <div class="ledger">
+          <div><p class="meta"><i class="k-car"></i>Bil</p><div><h3>Den laddar när elen är billig.</h3><p>Ställ in 80 % till 07:00 och koppla in. FTW väljer de billigaste timmarna fram till dess. I exemplet står det för det mesta av besparingen.</p></div></div>
+          <div><p class="meta"><i class="k-stores"></i>Batteri</p><div><h3>Det köper billigt och tar topparna.</h3><p>Ett batteri på 20 kWh driver huset hela kvällen. Det laddar med billig nattel eller överbliven sol och laddar ur när priset stiger. Förlusterna räknas, så det laddar bara när prisskillnaden täcker dem.</p></div></div>
+          <div><p class="meta"><i class="k-sun"></i>Sol</p><div><h3>Din solel stannar hemma.</h3><p>FTW använder den först i huset, bilen och batteriet, i stället för att sälja den billigt och köpa tillbaka den dyrare.</p></div></div>
+          <div><p class="meta"><i class="k-buy"></i>Gränser</p><div><h3>Ingen timme går över din gräns.</h3><p>Ange huvudsäkring och en gräns för hur mycket el du köper per timme, så håller FTW varje timme under dem. Med effekttariff planerar den runt de timmar som din avgift räknas på.</p></div></div>
+        </div>
+        <p class="fine">Exemplet använder påhittade men typiska svenska priser, ett batteri på 20 kWh, en laddbox på 11 kW och en bil som behöver 22 kWh till 07:00. Köpt el kostar 90 öre/kWh extra i skatt och avgifter; såld el ger spotpriset. Båda körningarna börjar och slutar med batteriet ungefär halvfullt. Det är inget uppmätt resultat: vad du sparar beror på ditt elavtal, din utrustning och dina vanor. I appen visar Historik vad varje dag kostade, och vad den sparade jämfört med ett hem utan solceller och batteri.</p>
+      </div>
+    </section>
+
+    <section class="spread spread-raised" id="planner">
+      <div class="wrap">
+        <div class="lead">
+          <div class="rail"><p class="section-kicker">02 · Energiplaneraren</p><p class="meta">Energyplan · Core · Steg om 15 minuter</p></div>
+          <div class="body">
+            <h2>En plan för hela <em>hemmet.</em></h2>
+            <p class="section-intro">Energyplan, FTW:s planerare, ser framåt i steg om 15 minuter. Den väger in priser, prognosen för din solel, hur ditt hem brukar använda el och när bilen ska vara klar. När något ändras planerar den om. Core kontrollerar varje steg innan en enhet rör sig.</p>
+          </div>
+        </div>
+        <div class="pipeline">
+          <div class="stage">
+            <p class="meta"><span>1</span>In</p>
+            <ul class="check-list">
+              <li>Priser, timme för timme</li>
+              <li>Solprognos för ditt tak</li>
+              <li>Hemmets vanliga förbrukning</li>
+              <li>Mål för bilen, som 80 % till 07:00</li>
+              <li>Huvudsäkring och timgräns</li>
+            </ul>
+          </div>
+          <div class="stage stage-plan">
+            <p class="meta"><span>2</span>Energyplan</p>
+            <svg class="dial" id="dial" viewBox="0 0 420 420" role="img" aria-label="Exempeldagens kommande tolv timmar som appen ritar sin plan, en klocka med tolv timmar per varv: ett band där batteriet laddar i cyan och laddar ur i guld, en grå ring för priset, mörkare när det är dyrare, lila prickar där bilen laddar och en gul båge för morgondagens sol."></svg>
+            <p class="small-note">Exempeldagens kommande tolv timmar, som appen ritar sin plan. Cyan: batteriet laddar. Guld: det laddar ur. Lila prickar: bilen laddar. Gult: solen. Grå ring: priset, mörkare när det är dyrare.</p>
+          </div>
+          <div class="stage">
+            <p class="meta"><span>3</span>Core kontrollerar</p>
+            <ul class="check-list">
+              <li>Säkring och timgräns håller</li>
+              <li>Batteriet håller sig inom sitt spann</li>
+              <li>Mätvärdena är färska</li>
+              <li>Varje enhet klarar det</li>
+            </ul>
+            <p class="small-note">Gamla mätvärden stoppar styrningen. Ingen plan når en enhet okontrollerad.</p>
+          </div>
+          <div class="stage">
+            <p class="meta"><span>4</span>Ut</p>
+            <p class="receipt" aria-label="Varje kommando visar sitt kvitto: skickat, mottaget, uppmätt, bekräftat"><span>Skickat</span><span>Mottaget</span><span>Uppmätt</span><span>Bekräftat</span></p>
+            <p class="small-note">Lita på det du läser, inte på det du skickade. FTW kontrollerar att varje enhet gjorde det den blev ombedd att göra.</p>
+          </div>
+        </div>
+        <div class="points">
+          <div><h3>Lär sig ditt hem.</h3><p>Prognoserna för sol och förbrukning fungerar från första dagen och blir bättre med dina egna mätvärden. Inga ritningar av taket behövs.</p></div>
+          <div><h3>Planerar om vid varje ändring.</h3><p>Nya priser, ett moln, en bil som kopplas in eller ett nytt mål: den nya planen följer inom några minuter.</p></div>
+          <div><h3>Säger när det inte går.</h3><p>Om säkringen eller timgränsen gör ett mål för bilen omöjligt, visar planen hur mycket som fattas.</p></div>
+          <div><h3>Du väljer stil.</h3><p>Från försiktig till djärv: hur mycket FTW litar på prognosen. Ladda nu kräver ett tryck, och planen anpassar sig.</p></div>
+        </div>
+        <p class="links"><a class="text-link" href="https://github.com/srcfl/ftw/blob/master/VISION.md" hreflang="en">Läs produktvisionen, på engelska ↗</a><a class="text-link" href="https://srcfl.github.io/device-drivers/" hreflang="en">Kolla din utrustning ↗</a></p>
+      </div>
+    </section>
+
+    <section class="spread spread-ground" id="equipment">
+      <div class="wrap">
+        <div class="lead">
+          <div class="rail"><p class="section-kicker">03 · Fungerar med</p><p class="meta"><!-- devices:counts -->
+    73 tillverkare · 91 drivrutiner
+    <!-- /devices:counts --></p></div>
+          <div class="body">
+            <h2>Din utrustning, <em>tillsammans.</em></h2>
+            <p class="section-intro">FTW läser av och styr växelriktare, batterier, laddboxar, bilar, värmepumpar och elmätare, de flesta över ditt eget nätverk. Blanda märken och årgångar: en plan styr dem alla.</p>
+          </div>
+        </div>
+        <div class="wall">
+          <!-- devices:wall -->
+    <div class="wall-kind"><p class="meta">Växelriktare och batterier · 26</p><ul><li class="reads">AlphaESS</li><li class="controls">ATMOCE</li><li class="controls">Deye</li><li class="controls">Ferroamp<b title="Bekräftad på riktig hårdvara">✓</b></li><li class="controls">Fox ESS<b title="Bekräftad på riktig hårdvara">✓</b></li><li class="reads">Fronius</li><li class="reads">GoodWe</li><li class="reads">Growatt</li><li class="reads">Hoymiles</li><li class="reads">Huawei</li><li class="controls">Konja</li><li class="reads">Kostal</li><li class="reads">KSTAR</li><li class="controls">Pixii</li><li class="reads">SAJ</li><li class="controls">Sigenergy</li><li class="controls">SMA<b title="Bekräftad på riktig hårdvara">✓</b></li><li class="reads">Sofar Solar</li><li class="controls">SolarEdge</li><li class="reads">SolaX</li><li class="controls">Solinteg</li><li class="controls">Solis</li><li class="reads">sonnen</li><li class="controls">Sungrow<b title="Bekräftad på riktig hårdvara">✓</b></li><li class="reads">VARTA</li><li class="reads">Victron Energy</li></ul></div>
+            <div class="wall-kind"><p class="meta">Laddboxar · 16</p><ul><li class="controls">ABB</li><li class="controls">Alfen</li><li class="controls">Ambibox</li><li class="controls">CTEK</li><li class="controls">Easee<b title="Bekräftad på riktig hårdvara">✓</b></li><li class="controls">Etrel</li><li class="controls">Ferroamp</li><li class="controls">go-e</li><li class="controls">HardyBarth</li><li class="controls">KEBA</li><li class="controls">Mennekes</li><li class="controls">OpenEVSE</li><li class="controls">Schrack</li><li class="reads">Tesla</li><li class="reads">Wallbox</li><li class="controls">Zaptec</li></ul></div>
+            <div class="wall-kind"><p class="meta">Bilar · 3</p><ul><li class="reads">Valfri bil via Home Assistant</li><li class="controls">Tesla</li><li class="reads">Volkswagen Group</li></ul></div>
+            <div class="wall-kind"><p class="meta">Värmepumpar · 3</p><ul><li class="reads">myUplink</li><li class="controls">NIBE</li><li class="controls">Panasonic</li></ul></div>
+            <div class="wall-kind"><p class="meta">Elmätare · 29</p><ul><li class="reads">ABB</li><li class="reads">Accuenergy</li><li class="reads">Acrel</li><li class="reads">Aidon</li><li class="reads">Österrikiska elmätare</li><li class="reads">Belgiska elmätare</li><li class="reads">Carlo Gavazzi</li><li class="reads">Chint</li><li class="reads">Circutor</li><li class="reads">Nederländska elmätare (P1)</li><li class="reads">Eastron</li><li class="reads">ESPHome</li><li class="reads">Fronius</li><li class="reads">Iskraemeco</li><li class="reads">Janitza</li><li class="reads">Kaifa</li><li class="reads">Kamstrup</li><li class="reads">Landis+Gyr</li><li class="reads">NES</li><li class="reads">Remne Technologies</li><li class="reads">Sagemcom</li><li class="reads">Sanxing</li><li class="reads">Schneider Electric</li><li class="reads">Shelly</li><li class="reads">Siemens</li><li class="reads">Socomec</li><li class="reads">Sourceful Zap<b title="Bekräftad på riktig hårdvara">✓</b></li><li class="reads">Tibber</li><li class="reads">Zuidwijk</li></ul></div>
+    <!-- /devices:wall -->
+        </div>
+        <p class="fine wall-key"><span class="key-controls">Ljus</span>: FTW styr den. <span class="key-reads">Grå</span>: FTW läser av den. <b>✓</b>: styrningen är bekräftad på riktig hårdvara. Alla laddboxar som talar OCPP 1.6J eller 2.0.1 går också att ansluta, utan drivrutin. <a href="/sv/devices">Alla märken och modeller →</a></p>
+        <ol class="easy" aria-label="Så börjar du">
+          <li><span>1</span><h3>Installera FTW.</h3><p>En knapp i Home Assistant, eller en rad på en Linux-dator.</p></li>
+          <li><span>2</span><h3>Låt den hitta dina enheter.</h3><p>Installationsguiden letar på ditt nätverk och testar varje enhet. Behöver en enhet något påslaget, som Modbus TCP, säger den det.</p></li>
+          <li><span>3</span><h3>Skanna, så är den igång.</h3><p>Skanna parkopplingskoden med FTW-appen. Planen är på från början. En FTW-box behöver ingen kod: <a href="/sv/box">appen hittar den</a>.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="spread spread-raised" id="ai">
+      <div class="wrap">
+        <div class="lead">
+          <div class="rail"><p class="section-kicker">04 · AI</p><p class="meta">MCP · FTW-pluginet · Ditt godkännande</p></div>
+          <div class="body">
+            <h2>Fråga ditt hem, i den assistent du redan <em>använder.</em></h2>
+            <p class="section-intro">FTW-pluginet kopplar Claude, ChatGPT, Grok, Cursor och Codex till ditt hem genom en och samma MCP-adress. Fråga varför batteriet laddar, om bilen hinner bli klar, eller få hjälp att ställa in en ny box.</p>
+          </div>
+        </div>
+        <div class="ai-layout">
+          <div class="connect">
+            <p class="meta">MCP-adressen, samma för alla assistenter</p>
+            <div class="address"><code id="mcp-url">https://cloud.ftw.energy/mcp?profile=public</code><button type="button" class="copy" data-copy="#mcp-url">Kopiera</button></div>
+            <div class="tabs" role="tablist" aria-label="Välj assistent">
+              <button type="button" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="true">Claude</button>
+              <button type="button" role="tab" id="tab-chatgpt" aria-controls="panel-chatgpt" aria-selected="false" tabindex="-1">ChatGPT</button>
+              <button type="button" role="tab" id="tab-grok" aria-controls="panel-grok" aria-selected="false" tabindex="-1">Grok</button>
+              <button type="button" role="tab" id="tab-cursor" aria-controls="panel-cursor" aria-selected="false" tabindex="-1">Cursor</button>
+              <button type="button" role="tab" id="tab-claude-code" aria-controls="panel-claude-code" aria-selected="false" tabindex="-1">Claude Code</button>
+              <button type="button" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1">Codex</button>
+            </div>
+            <div class="panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude"><ol><li>Öppna <b>Customize → Connectors</b> på claude.ai eller i datorappen.</li><li>Välj <b>+</b> och sedan <b>Add custom connector</b>. Klistra in adressen och behåll den rekommenderade inloggningen. Med Team eller Enterprise lägger en ägare till den under <b>Organization settings</b>.</li><li>Logga in på FTW Cloud och godkänn sedan Claude i FTW.</li></ol></div>
+            <div class="panel" role="tabpanel" id="panel-chatgpt" aria-labelledby="tab-chatgpt" hidden><ol><li>FTW finns ännu inte i ChatGPT:s plugin-katalog.</li><li>Till dess öppnar du <b>Plugins</b> på webben, väljer <b>+</b> och sedan <b>Add custom MCP server</b>, och klistrar in adressen. I en Business-arbetsyta lägger en administratör till den. Med Pro kan ChatGPT läsa men inte styra.</li><li>Logga in på FTW Cloud och godkänn sedan ChatGPT i FTW.</li></ol><p class="small-note"><a href="/sv/chatgpt">Mer om FTW för ChatGPT →</a></p></div>
+            <div class="panel" role="tabpanel" id="panel-grok" aria-labelledby="tab-grok" hidden><ol><li>Öppna <b>Connectors</b> på grok.com, välj <b>New Connector</b> och sedan <b>Custom</b>, och klistra in adressen. I Grok Bot ber du den ansluta FTW på adressen och godkänner dess kort.</li><li>Logga in på FTW Cloud och godkänn sedan Grok i FTW.</li></ol></div>
+            <div class="panel" role="tabpanel" id="panel-cursor" aria-labelledby="tab-cursor" hidden><ol><li>Lägg till adressen som MCP-server i Cursors inställningar.</li><li>Eller kopiera <a href="https://github.com/srcfl/ftw-plugin">pluginet</a> till <code>~/.cursor/plugins/local/ftw</code> och ladda om fönstret.</li><li>Logga in på FTW Cloud och godkänn sedan Cursor i FTW.</li></ol></div>
+            <div class="panel" role="tabpanel" id="panel-claude-code" aria-labelledby="tab-claude-code" hidden><ol><li>Lägg till pluginet, med dess färdigheter för installation och energi:<div class="cmd"><code id="cc-1">/plugin marketplace add srcfl/ftw-plugin</code><button type="button" class="copy" data-copy="#cc-1">Kopiera</button></div><div class="cmd"><code id="cc-2">/plugin install ftw@ftw</code><button type="button" class="copy" data-copy="#cc-2">Kopiera</button></div></li><li>Eller bara servern:<div class="cmd"><code id="cc-3">claude mcp add --transport http -s user ftw "https://cloud.ftw.energy/mcp?profile=public"</code><button type="button" class="copy" data-copy="#cc-3">Kopiera</button></div></li><li>Godkänn Claude Code i FTW.</li></ol></div>
+            <div class="panel" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" hidden><ol><li>Lägg till pluginet:<div class="cmd"><code id="cx-1">codex plugin marketplace add srcfl/ftw-plugin</code><button type="button" class="copy" data-copy="#cx-1">Kopiera</button></div><div class="cmd"><code id="cx-2">codex plugin add ftw@ftw</code><button type="button" class="copy" data-copy="#cx-2">Kopiera</button></div></li><li>Eller bara servern: <code>codex mcp add ftw --url "https://cloud.ftw.energy/mcp?profile=public"</code>, och sedan <code>codex mcp login ftw</code>.</li><li>Godkänn Codex i FTW.</li></ol></div>
+            <p class="small-note">Kräver en aktuell FTW-beta med FTW Cloud påslaget. Ingen FTW än? <a href="/sv/start#assistant">Installera den först och anslut sedan</a>.</p>
+          </div>
+
+          <div class="transcript" id="chat" aria-label="Ett exempelsamtal med en assistent som är ansluten till FTW">
+            <p class="meta">Exempel · Från exempeldagen ovan</p>
+            <div class="turn"><span>Du</span><p>Varför laddar batteriet nu? Elen är inte gratis klockan tre på natten.</p></div>
+            <div class="turn turn-tool"><span>FTW</span><p>läser planen · läser priserna · läser live</p></div>
+            <div class="turn"><span>Assistent</span><p>Det här är nattens billigaste timme, 1,26 kr/kWh. FTW laddar batteriet med 3,6 kWh nu och använder det från 06:00 till 09:00, när priset stiger till 2,35. Det lönar sig även efter förlusterna. Bilen laddar från 01:00 till 05:00 och har sina 22 kWh till 07:00.</p></div>
+            <div class="turn"><span>Du</span><p>Kan du börja ladda bilen nu i stället?</p></div>
+            <div class="turn"><span>Assistent</span><p>Det kan jag, om du tillåter styrning. FTW ber dig godkänna det i telefonen. Det gäller i några minuter, håller sig under din säkring, och sedan tar planen över igen.</p></div>
+          </div>
+        </div>
+        <div class="service-list">
+          <div><span>01</span><p><strong>Du godkänner varje assistent.</strong>I telefonen med Face ID, eller på boxens egen sida med huslösenordet. Avsluta åtkomsten när du vill.</p></div>
+          <div><span>02</span><p><strong>Att läsa är inte att styra.</strong>Assistenter läser som standard. Styrning är en egen behörighet som gäller i några minuter, inom gränser som din box sätter. Styrning som varar längre väntar på ditt ja. Att ändra inställningar är ännu en egen behörighet.</p></div>
+          <div><span>03</span><p><strong>Boxen bestämmer.</strong>Core kontrollerar varje begäran. Om assistenten, FTW Cloud eller internet försvinner, fortsätter ditt hem att fungera.</p></div>
+        </div>
+        <p class="fine">FTW Cloud och företaget som driver din assistent kan läsa det du låter assistenten läsa. <a href="/sv/privacy#assistants">Så fungerar åtkomst och integritet</a> · <a href="/sv/plugin-terms">Villkor för pluginet</a> · <a href="https://github.com/srcfl/ftw-plugin">Pluginets källkod</a> · <a href="/llms.txt" hreflang="en">llms.txt</a> · <a href="/ai" hreflang="en">För agenter</a> · Bygg ditt eget: <a href="https://github.com/srcfl/ftw/blob/master/docs/adr/0011-agent-led-setup.md" hreflang="en">agentåtkomst i Core ↗</a></p>
+      </div>
+    </section>
+
+    <section class="spread spread-ground" id="app">
+      <div class="wrap app-layout">
+        <div class="tour" id="tour">
+          <div class="iphone" aria-hidden="true">
+            <span class="key key-action"></span><span class="key key-up"></span><span class="key key-down"></span><span class="key key-side"></span><span class="key key-camera"></span>
+            <div class="bezel"><div class="screen">
+              <div class="slide is-on" data-slide="0" data-now><img src="/assets/ftw-ios-now-ring.webp" alt="FTW-appen, Nu-skärmen" width="600" height="1305" loading="lazy"></div>
+              <img class="slide" data-slide="1" src="/assets/ftw-ios-plan.webp" alt="FTW-appen, Plan-skärmen" width="600" height="1305" loading="lazy">
+              <img class="slide" data-slide="2" src="/assets/ftw-ios-car.webp" alt="FTW-appen, Bil-skärmen" width="600" height="1305" loading="lazy">
+              <img class="slide" data-slide="3" src="/assets/ftw-ios-history.webp" alt="FTW-appen, Historik-skärmen" width="600" height="1305" loading="lazy">
+              <img class="slide" data-slide="4" src="/assets/ftw-ios-price.webp" alt="FTW-appen, Pris-skärmen" width="600" height="1305" loading="lazy">
+            </div><span class="island"></span></div>
+          </div>
+          <p class="meta">Nu ritas live · Övriga skärmar från appen, på engelska · Simulerat hem</p>
+        </div>
+        <div class="app-copy">
+          <p class="section-kicker">05 · Appen</p>
+          <h2>Ljus betyder <em>live.</em></h2>
+          <p class="section-intro">FTW Energy för iPhone och Android öppnar direkt på ditt hem. Bara det som är live just nu lyser. Historiken och planen står still, så att du aldrig tar ett gammalt värde för ett nytt.</p>
+          <ol class="tour-steps" aria-label="Appens skärmar">
+            <li><button type="button" data-slide="0" aria-pressed="true"><span>Nu</span>En ring av ljus visar vart elen flödar, just nu. En rad säger om FTW styr.</button></li>
+            <li><button type="button" data-slide="1" aria-pressed="false"><span>Plan</span>De kommande tolv timmarna som en klocka: pris, sol, batteri och bil.</button></li>
+            <li><button type="button" data-slide="2" aria-pressed="false"><span>Bil</span>Välj nivå och tid. Eller tryck på Ladda nu.</button></li>
+            <li><button type="button" data-slide="3" aria-pressed="false"><span>Historik</span>Dag, vecka, månad och år: vad ditt hem producerade, använde och sparade.</button></li>
+            <li><button type="button" data-slide="4" aria-pressed="false"><span>Pris</span>Timme för timme, med det billigaste fönstret utmärkt.</button></li>
+          </ol>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://apps.apple.com/se/app/ftw-energy/id6822024949">Hämta i App Store <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=energy.ftw.app">Hämta på Google Play <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://app.ftw.energy/">Öppna webbappen <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="small-note">Gratis. På iPhone krävs iOS 26 eller senare, med app för Apple Watch, widgetar och Live Activity. På Android krävs Android 13 eller senare. Du uppdaterar boxen från appen; inget uppdateras av sig självt. För att visa ditt hem behöver appen <a href="#start">FTW igång där</a>. Till dess visar appen och webbappen ett simulerat hem.</p>
+          <p class="small-note">FTW Cloud bär appens anslutning till boxen, krypterad hela vägen. Medan FTW Cloud är på skickar boxen också en läsbar kopia av ditt hem dit, för snabbare vyer, widgetar och notiser. Boxen fungerar utan den. <a href="/sv/privacy">Integritet</a></p>
+          <p class="small-note">Skärmarna visar version 1.1, som lägger till År och topptimmar i Historik. Den är i beta nu: fråga i <a href="https://discord.gg/25xcBzQaux">Discord</a> om du vill vara med.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread spread-raised" id="start">
+      <div class="wrap">
+        <div class="lead">
+          <div class="rail"><p class="section-kicker">06 · Skaffa FTW</p><p class="meta">Fri programvara · Home Assistant · Linux</p></div>
+          <div class="body">
+            <h2>Kör den på det du <em>har.</em></h2>
+            <p class="section-intro">FTW körs på Home Assistant OS eller valfri 64-bitars Linux-dator: en Raspberry Pi 3 eller nyare, en minidator, en gammal bärbar dator.</p>
+            <p class="need">Du behöver utrustning som stöds på ditt hemnätverk och en dator som alltid är på. Se <a href="#equipment">vad FTW fungerar med</a>, eller sök efter din växelriktare, ditt batteri, din laddbox eller elmätare i <a href="https://srcfl.github.io/device-drivers/" hreflang="en">enhetskatalogen</a>. <!-- Read from the catalog's counts, generated from device-drivers 77cfcda on 28 Nov 2026. -->Den listar 91 drivrutiner, och 39 av dem kan styra en enhet. <span data-catalog>6 av 91</span> är hittills bekräftade på riktig hårdvara: växelriktare från Sungrow, Fox ESS, Ferroamp och SMA, laddboxar från Easee och elmätaren Sourceful Zap.</p>
+            <p class="need beta"><strong>FTW är i öppen beta.</strong> En ny version kommer flera gånger i veckan. Det finns ingen stabil version än. <a href="/sv/start">Alla sätt att börja, på en sida →</a></p>
+          </div>
+        </div>
+        <div class="paths">
+          <article id="home-assistant">
+            <span class="cap-number">Väg 01</span>
+            <h3>Home Assistant</h3>
+            <p>Knappen lägger till FTW:s arkiv i din Home Assistant. Installera <strong>FTW (beta)</strong> och starta den. Den öppnas inne i Home Assistant, från <strong>Öppna webbgränssnittet</strong> eller sidofältet.</p>
+            <a class="btn btn-primary" href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsrcfl%2Fhome-assistant-addons">Lägg till i Home Assistant <span aria-hidden="true">↗</span></a>
+            <p class="small-note">Kräver Home Assistant OS. FTW:s effekt, energi och plan syns som entiteter i Home Assistant, med totalvärden för energipanelen. <a href="https://github.com/srcfl/ftw/blob/master/docs/setup-guide/home-assistant-sv.md">Steg för steg</a></p>
+          </article>
+          <article id="linux">
+            <span class="cap-number">Väg 02</span>
+            <h3>En Linux-dator</h3>
+            <p>Kör den här raden på datorn och öppna sedan adressen som den skriver ut.</p>
+            <div class="cmd"><code id="install-line"><span>curl -fsSL</span> <span>https://ftw.energy/install.sh</span> <span>| bash -s --</span> <span>--fresh-host</span></code><button type="button" class="copy" data-copy="#install-line">Kopiera</button></div>
+            <p class="small-note">Raden installerar den senaste versionen på en 64-bitars Linux-dator med systemd som inte har FTW, till exempel Raspberry Pi OS Lite (64-bit), Debian eller Ubuntu. <a href="https://github.com/srcfl/ftw/blob/master/docs/setup-guide/install-sv.md">Steg för steg</a></p>
+          </article>
+        </div>
+        <div class="service-list start-next">
+          <div><span>Appen</span><p><strong>Lägg sedan till appen.</strong>FTW Energy visar ditt hem live när FTW körs där. Gratis i <a href="https://apps.apple.com/se/app/ftw-energy/id6822024949">App Store</a> och på <a href="https://play.google.com/store/apps/details?id=energy.ftw.app">Google Play</a>.</p></div>
+          <div id="box"><span>En box</span><div class="waitlist">
+            <p><strong>Vill du hellre ha en box som är färdig för FTW? Skriv upp dig på väntelistan.</strong> Har du redan en? <a href="/sv/box">Kom igång med din box</a>.</p>
+            <form class="signup signup-line" data-list="gateway" novalidate>
+              <label class="visually-hidden" for="gw-email">E-post</label>
+              <input id="gw-email" name="email" type="email" autocomplete="email" placeholder="du@exempel.se" required>
+              <label class="visually-hidden" for="gw-country">Land, om du vill</label>
+              <select id="gw-country" name="country">
+                <option value="">Land, om du vill</option>
+                <option value="SE">Sverige</option><option value="NO">Norge</option><option value="DK">Danmark</option><option value="FI">Finland</option><option value="DE">Tyskland</option><option value="NL">Nederländerna</option><option value="EU">Annat land i EU</option><option value="XX">Utanför EU</option>
+              </select>
+              <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="btn btn-primary" type="submit">Skriv upp mig</button>
+              <p class="form-status" role="status"></p>
+            </form>
+            <p class="small-note">Vi mejlar när det går att beställa. Ingen betalning nu. Vi använder din adress bara till den här väntelistan. <a href="/sv/privacy#email">Integritet</a></p>
+          </div></div>
+        </div>
+        <div class="install-notes">
+          <p>Kör du redan FTW? <a href="https://github.com/srcfl/ftw/blob/master/docs/setup-guide/update-sv.md">Följ guiden för byte och uppdatering</a>. De gamla versionerna 2.x och 3.x får inga fler uppdateringar.</p>
+          <details><summary>Flyttar du en äldre installation?</summary><p>Spara en hel säkerhetskopia och dina gamla data. På en Raspberry Pi behåller du det gamla SD-kortet och använder ett nytt. Det går inte än att flytta gamla inställningar och historik med hjälp av en guide. Stoppa den gamla FTW, och se till att den inte startar igen, innan en ny styr samma utrustning. Om installationen vägrar på grund av de gamla filerna, följ guiden innan du provar något annat.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread spread-ground" id="vision">
+      <div class="wrap">
+        <div class="lead">
+          <div class="rail"><p class="section-kicker">07 · Vision</p><p class="meta">Vision · Färdplan · Öppet på GitHub</p></div>
+          <div class="body">
+            <h2>Vart FTW är på <em>väg.</em></h2>
+            <p class="section-intro">FTW får hemmets energiutrustning att arbeta tillsammans. Den körs hemma, planerar framåt, styr efter det den mäter och visar vad som verkligen hände. Visionen anger riktningen. Färdplanen namnger arbetet och vilka bevis varje steg kräver.</p>
+          </div>
+        </div>
+        <div class="points vision-points">
+          <div><h3>En smal kärna.</h3><p>Core, energiplaneraren och drivrutinerna: den svåra delen, som ett hem måste kunna lita på varje dag. Dit går arbetet. Allt som är skräddarsytt ligger ovanpå, i din egen agent, Home Assistant eller Homey.</p></div>
+          <div><h3>Fråga din egen AI.</h3><p>Ställ in och felsök ditt hem genom att fråga din egen assistent, med de rättigheter du ger den. Boxens egna sidor förblir kompletta för den som hellre klickar. Appen är för vardagen.</p></div>
+          <div><h3>Lita på det du läser, inte på det du skickade.</h3><p>För varje enhet som FTW styr svarar appen på en fråga: gör den det FTW bad om? Ett skickat kommando är inget bevis. Färska mätvärden är det.</p></div>
+          <div><h3>En plan för gammalt och nytt.</h3><p>En äldre växelriktare, ett nyare batteri och en laddbox från en tredje tillverkare går på samma plan. Stödet anger vilka modeller och kommandon som är bekräftade.</p></div>
+          <div><h3>Till nytta från första dagen.</h3><p>FTW tar reda på vad din utrustning kan rapportera och frågar bara efter det den inte kan. Du bekräftar huvudsäkringen, och FTW behöver en fungerande elmätare innan den styr något.</p></div>
+          <div><h3>Energi, inte komfort.</h3><p>Din värme bestämmer hur varmt ditt hem är. En värmepump som berättar för FTW vad den kommer att använda låter FTW planera elen runt den. Den vägen in finns inte än.</p></div>
+        </div>
+        <div class="roadmap">
+          <p class="meta">På färdplanen · Mål, inte datum</p>
+          <div class="service-list">
+            <div><span>Laddning</span><p><strong>Laddning utan extra steg.</strong>Koppla in, öppna appen, välj nivå, se planen. Mål för vardagar, Ladda nu och en varning när ett mål är i fara, som fungerar tillsammans på riktiga laddboxar.</p></div>
+            <div><span>Första dagen</span><p><strong>En säker start för ett nytt hem.</strong>Blandad utrustning når automatisk styrning med lite inmatning, och ett kvitto på vad FTW kontrollerade.</p></div>
+            <div><span>Bevis</span><p><strong>Ett spår från begäran till resultat.</strong>Vad som begärdes, vad enheten gjorde och vad som mättes, för dig och för en assistent som du tillåter.</p></div>
+            <div><span>Besparing</span><p><strong>En rättvis jämförelse.</strong>Vad FTW sparar jämfört med samma hem med vanlig egenförbrukning, där det syns vilka data som saknas.</p></div>
+            <div><span>Senare</span><p><strong>Planer från andra system.</strong>En värmepump eller ett system för hemautomation berättar för FTW vad det planerar att använda, och energiplanen räknar med det.</p></div>
+          </div>
+        </div>
+        <p class="fine">Ett mål är klart när beviset finns för den aktuella versionen. Fredrik bestämmer ordningen. Sourceful granskar och underhåller arbetet, och vem som helst kan föreslå en ändring i en issue eller i Discord. Visionen säger vart FTW är på väg; den påstår inte att allt redan finns.</p>
+        <p class="links"><a class="text-link" href="https://github.com/srcfl/ftw/blob/master/VISION.md" hreflang="en">Läs visionen, på engelska ↗</a><a class="text-link" href="https://github.com/srcfl/ftw/blob/master/docs/roadmap.md" hreflang="en">Läs färdplanen, på engelska ↗</a><a class="text-link" href="https://discord.gg/25xcBzQaux">Prata om den i Discord ↗</a></p>
+      </div>
+    </section>
+
+    <section class="spread spread-raised" id="videos">
+      <div class="wrap">
+        <div class="lead">
+          <div class="rail"><p class="section-kicker">08 · Filmer</p><p class="meta">Uppdateringar till communityn · På YouTube</p></div>
+          <div class="body">
+            <h2>Det nya, på <em>film.</em></h2>
+            <p class="section-intro">Då och då visar Fredrik communityn vad som har ändrats i FTW, och varför. Korta klipp från varje uppdatering kommer sedan på YouTube, Facebook och Instagram.</p>
+          </div>
+        </div>
+        <ul class="films">
+          <li><a href="https://www.youtube.com/watch?v=kh9cLLzBXPM">
+            <img src="/assets/ftw-film-wrapped-2026.webp" alt="Omslaget till FTW Wrapped 2026: Fredrik i tomteluva höjer ett glas" width="1280" height="720" loading="lazy">
+            <p class="meta">20 dec 2026 · 14 min · På svenska, engelsk text</p>
+            <h3>FTW Wrapped 2026 <span aria-hidden="true">↗</span></h3>
+            <p>En juluppdatering. Apparnas kod är öppen nu, och uppdateringen bjuder på snöläge, 43 betor, din egen AI, last per fas och var FTW drar gränsen.</p>
+          </a></li>
+          <li><a href="https://www.youtube.com/watch?v=7X7ePo17rR8" hreflang="en">
+            <img src="/assets/ftw-film-update-01.webp" alt="Omslaget till FTW Community Update #1: Fredrik lovar att fatta sig mycket, mycket kort" width="1280" height="720" loading="lazy">
+            <p class="meta">1 dec 2026 · 12 min · På engelska</p>
+            <h3>FTW Community Update #1 <span aria-hidden="true">↗</span></h3>
+            <p>En mycket, mycket kort historik över FTW: var det kom ifrån, vad som är nytt, vad som kommer härnäst, och tack till alla som bygger det.</p>
+          </a></li>
+        </ul>
+        <div class="follow">
+          <div><p class="meta">Följ FTW</p><p class="small-note">Nya klipp går ut i kanalerna hos Sourceful, som underhåller FTW. Inläggen på Facebook och Instagram är på svenska.</p></div>
+          <ul class="community-links">
+            <li><a href="https://www.youtube.com/playlist?list=PLZ9l34X5MU_w"><strong>YouTube</strong><span>Alla filmer och klipp om FTW ↗</span></a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61566870425552"><strong>Facebook</strong><span>Sourceful Energy ↗</span></a></li>
+            <li><a href="https://www.instagram.com/sourcefulenergy/"><strong>Instagram</strong><span>@sourcefulenergy ↗</span></a></li>
+            <li><a href="#news"><strong>Nyhetsbrev</strong><span>Ett kort mejl när något nytt släpps ↓</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread spread-ground" id="news">
+      <div class="wrap news-layout">
+        <div>
+          <p class="section-kicker">09 · Nyheter</p>
+          <h2>Det här är <em>nytt.</em></h2>
+          <ul class="news">
+            <li><time datetime="2026-12-20">20 dec</time><p><strong>FTW Wrapped 2026</strong>, en juluppdatering till communityn, finns på YouTube, på svenska med engelsk text. <a href="#videos">Se den ↓</a></p></li>
+            <li><time datetime="2026-12-11">11 dec</time><p><strong>FTW Energy för Android</strong> finns på Google Play, gratis för Android 13 eller senare. <a href="https://play.google.com/store/apps/details?id=energy.ftw.app">Google Play ↗</a></p></li>
+            <li><time datetime="2026-11-29">29 nov</time><p><strong>FTW 0.174 beta</strong> visar var dagens besparing landar vid midnatt om planen håller. Historik får året och varje dags topptimme; med effekttariff markerar den de timmar som din avgift räknas på. <a href="https://github.com/srcfl/ftw/releases/tag/v0.174.0-beta.1" hreflang="en">Versionsnyheter ↗</a></p></li>
+            <li><time datetime="2026-11-28">28 nov</time><p><strong>FTW 0.171 beta</strong> installeras med en rad, testar varje enhet när du lägger till den och slår på planen från början. I Home Assistant dyker entiteterna upp av sig själva, med totalvärden för energipanelen. <a href="https://github.com/srcfl/ftw/releases/tag/v0.171.0-beta.1" hreflang="en">Versionsnyheter ↗</a></p></li>
+            <li><time datetime="2026-11-22">22 nov</time><p><strong>FTW Energy 1.0</strong> finns i App Store, gratis för iPhone och Apple Watch. <a href="https://apps.apple.com/se/app/ftw-energy/id6822024949">App Store ↗</a></p></li>
+            <li><time datetime="2026-11-17">17 nov</time><p><strong>Uppdatera från telefonen.</strong> Appen visar när en nyare FTW är klar och vad den innehåller, och uppdaterar boxen med ett tryck. <a href="https://github.com/srcfl/ftw/releases/tag/v0.165.0-beta.1" hreflang="en">Versionsnyheter ↗</a></p></li>
+            <li><time datetime="2026-10-26">26 okt</time><p><strong>FTW-pluginet</strong> fungerar i Claude, ChatGPT, Grok, Cursor och Codex, genom en och samma MCP-adress. <a href="#ai">Anslut din ↓</a></p></li>
+          </ul>
+          <p class="links"><a class="text-link" href="https://github.com/srcfl/ftw/releases" hreflang="en">Alla versioner ↗</a><a class="text-link" href="https://github.com/srcfl/ftw/blob/master/docs/roadmap.md" hreflang="en">Färdplan ↗</a></p>
+        </div>
+        <div class="newsletter">
+          <p class="meta">Nyhetsbrev</p>
+          <h3>Få nyheterna i mejlen.</h3>
+          <p>Ett kort mejl när något nytt släpps: funktioner, betor och boxen. Avsluta när du vill.</p>
+          <form class="signup" data-list="news" novalidate>
+            <label class="meta" for="news-email">E-post</label>
+            <input id="news-email" name="email" type="email" autocomplete="email" placeholder="du@exempel.se" required>
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-primary" type="submit">Anmäl mig</button>
+            <p class="form-status" role="status"></p>
+          </form>
+          <p class="small-note">Vi använder din adress bara till nyheter om FTW. <a href="/sv/privacy#email">Integritet</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="spread spread-raised community" id="community">
+      <div class="wrap community-layout">
+        <div class="community-intro">
+          <p class="section-kicker">10 · Community</p>
+          <h2>Prata med dem som <em>bygger</em> FTW.</h2>
+          <p>Be om hjälp, visa hur du har det hemma och berätta vad vi ska bygga härnäst. Ägare och utvecklare finns i samma Discord, på svenska och engelska.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://discord.gg/25xcBzQaux">Discord på svenska <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://discord.gg/UK2ygPBu8N" hreflang="en">FTW:s Discord på engelska <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div>
+          <ul class="community-links">
+            <li><a href="https://github.com/srcfl/ftw" hreflang="en"><strong>GitHub</strong><span>Kod, issues och versioner ↗</span></a></li>
+            <li><a href="https://srcfl.github.io/device-drivers/" hreflang="en"><strong>Enhetskatalogen</strong><span>Hitta din utrustning ↗</span></a></li>
+            <li><a href="https://github.com/srcfl/ftw/blob/master/CONTRIBUTING.md" hreflang="en"><strong>Bidra</strong><span>Rätta en drivrutin, skicka en PR ↗</span></a></li>
+            <li><a href="https://stats.ftw.energy/" hreflang="en"><strong>Projektstatistik</strong><span>Anonyma totaler från boxar med FTW Cloud ↗</span></a></li>
+          </ul>
+          <p class="small-note">FTW:s kod använder AGPLv3 med Energyplan-tillståndet. Den separata Energyplan-workern är gratis för privata hushåll; kommersiell användning av workern kräver en licens från Sourceful. <a href="https://github.com/srcfl/ftw/blob/master/LICENSING.md" hreflang="en">Licenser</a> · <a href="https://github.com/srcfl/ftw/blob/master/SUPPORT.md" hreflang="en">Support för community och företag</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-main">
+    <div class="footer-brand"><img src="/brand/svg/ftw-mark.svg" alt="FTW" class="brand-mark" width="56" height="30"><span>Ditt hems energi, planerad hemma.<br>Byggd för människor och agenter.</span></div>
+    <div class="footer-links">
+      <div><span>Använd FTW</span><a href="/sv/start">Kom igång</a><a href="/sv/devices">Fungerar med</a><a href="https://apps.apple.com/se/app/ftw-energy/id6822024949">App för iPhone</a><a href="https://play.google.com/store/apps/details?id=energy.ftw.app">App för Android</a><a href="https://app.ftw.energy/">Webbapp</a><a href="#home-assistant">Home Assistant</a><a href="#ai">AI-assistenter</a><a href="#box">Väntelista för boxen</a></div>
+      <div><span>Projekt</span><a href="https://github.com/srcfl/ftw" hreflang="en">GitHub</a><a href="https://github.com/srcfl/ftw/releases" hreflang="en">Versioner</a><a href="https://srcfl.github.io/device-drivers/" hreflang="en">Enhetskatalogen</a><a href="#vision">Vision</a><a href="https://github.com/srcfl/ftw/blob/master/docs/roadmap.md" hreflang="en">Färdplan</a><a href="https://discord.gg/25xcBzQaux">Discord</a></div>
+      <div><span>Följ</span><a href="#videos">Filmer</a><a href="https://www.youtube.com/playlist?list=PLZ9l34X5MU_w">YouTube</a><a href="https://www.facebook.com/profile.php?id=61566870425552">Facebook</a><a href="https://www.instagram.com/sourcefulenergy/">Instagram</a><a href="https://discord.gg/25xcBzQaux">Discord</a><a href="#news">Nyhetsbrev</a></div>
+      <div><span>Hjälp och villkor</span><a href="https://github.com/srcfl/ftw#documentation" hreflang="en">Dokumentation</a><a href="/sv/support">Support för appen</a><a href="/sv/privacy">Integritet</a><a href="/sv/plugin-terms">Villkor för pluginet</a><a href="https://github.com/srcfl/ftw/blob/master/LICENSING.md" hreflang="en">Licenser</a><a href="https://github.com/srcfl/ftw/blob/master/TRADEMARKS.md" hreflang="en">Varumärken</a></div>
+    </div>
+  </div><div class="wrap footer-bottom"><span>© Sourceful Labs AB och FTW:s bidragsgivare</span><a class="sourceful-mark" href="https://www.sourceful.energy/"><img src="https://design.sourceful.energy/assets/sourceful-squircle.svg" alt="Sourceful Energy" height="22"></a></div></footer>
+  <script src="/navigation.js?v=1" defer></script>
+  <script type="module" src="/home.js?v=svenska-1"></script>
+</body>
+</html>

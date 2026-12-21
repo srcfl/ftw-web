@@ -14,7 +14,7 @@ test('the pages are what the catalog snapshot draws', () => {
 
 test('the drivers count on every page is the snapshot\'s', () => {
   const { drivers, hardware_verified: verified } = snap.totals;
-  for (const page of ['index.html', 'devices.html', 'sv/devices.html', 'start.html', 'sv/start.html']) {
+  for (const page of ['index.html', 'sv/index.html', 'devices.html', 'sv/devices.html', 'start.html', 'sv/start.html']) {
     const found = [...read(page).matchAll(/<span data-catalog>(\d+) (?:of|av) (\d+)<\/span>/g)].map(m => `${m[1]}/${m[2]}`);
     assert.ok(found.length, `${page} states the count`);
     for (const f of found) assert.equal(f, `${verified}/${drivers}`, page);

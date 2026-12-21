@@ -36,6 +36,7 @@ FTW code uses AGPL-3.0-only with a narrow Energyplan combination permission. Com
 ## Key pages
 
 - [Home](/): FTW, the app, the ways to install, assistants, the box waitlist, the vision and roadmap, and the videos.
+- [Home in Swedish](/sv/): The same home page in Swedish. Get started, Your FTW box, Works with, FTW for ChatGPT, App support, Privacy and Plugin terms also have Swedish pages under /sv/.
 - [Get started](/start): What a home needs, then Home Assistant, a Linux computer, a ready box or an AI assistant.
 - [Your FTW box](/box): The eight setup steps, in the app's own words.
 - [Works with](/devices): Every make FTW works with.
