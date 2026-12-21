@@ -53,6 +53,14 @@ devices are added from there.
 The store badges on that page are Apple's and Google's own, unchanged but for
 the empty edge around Google's.
 
+The Vision part of the home page sums up `VISION.md` and `docs/roadmap.md`
+in srcfl/ftw. Keep its goals marked as goals; when the roadmap changes, change
+the list. The Videos part links to YouTube and embeds nothing, so a visit
+loads nothing from Google. Its covers (`ftw-film-*.webp`, 1280 × 720) are the
+films' own YouTube thumbnails, made in srcfl/sourceful-studio
+(`product/ftw-updates/ep/<date>/thumb.jpg`). Add each new update there, newest
+first, with its date, length and language.
+
 Now on the home page is not a recording. `phone.mjs` draws it live in a
 drawn iPhone 17 Pro, in the app's points, with the app's ring rules ported to
 `ring.mjs` from `Flow.swift` and `FlowDiagram.swift`. The layout, the strip

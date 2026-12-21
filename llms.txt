@@ -6,6 +6,8 @@
 
 FTW is a fast local energy core for people, agents and other software. It runs on Home Assistant OS, or on any 64-bit Linux computer with systemd: a Raspberry Pi 3 or newer, a mini PC or an old laptop. The home page, the FTW Energy app for iPhone, Apple Watch and Android, and the web app at https://app.ftw.energy/ show the home. The Home Assistant app is named FTW (beta). New betas come several times a week. See [Get started](/start).
 
+FTW's [vision](https://github.com/srcfl/ftw/blob/master/VISION.md) sets its direction, and the [roadmap](https://github.com/srcfl/ftw/blob/master/docs/roadmap.md) names the work and the evidence each step needs. Neither says that a goal has shipped. Updates to the community are films on YouTube, in the playlist [FTW: open source, built with the community](https://www.youtube.com/playlist?list=PLZ9l34X5MU_w).
+
 ## FTW Box
 
 The FTW Box is a small computer set up for FTW, ready to plug in. It is not on sale yet; the home page has a [waitlist](/#box). An owner who already has one sets it up from the FTW Energy app over Bluetooth: plug in (a network cable first, when there is one), tap Discover FTW box, pair, add devices and, where a battery can be controlled, turn on the plan. Until the plan is on, the box only measures. It keeps running without the internet. The Wi-Fi password goes from the phone to the box and never to FTW Cloud. More settings are on the home network at `http://ftw.local:8080`. The page for an owner is [Your FTW box](/box). The page for agents is [FTW Box](/ai/box.md).
@@ -33,7 +35,7 @@ FTW code uses AGPL-3.0-only with a narrow Energyplan combination permission. Com
 
 ## Key pages
 
-- [Home](/): FTW, the app, the ways to install, assistants and the box waitlist.
+- [Home](/): FTW, the app, the ways to install, assistants, the box waitlist, the vision and roadmap, and the videos.
 - [Get started](/start): What a home needs, then Home Assistant, a Linux computer, a ready box or an AI assistant.
 - [Your FTW box](/box): The eight setup steps, in the app's own words.
 - [Works with](/devices): Every make FTW works with.
