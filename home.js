@@ -1,6 +1,7 @@
-import { hours, withoutPlan, withPlan } from '/savings-model.mjs?v=svenska-1';
-import { mountNow, mountFlow } from '/phone.mjs?v=svenska-1';
-import * as D from '/dial.mjs?v=svenska-1';
+import { hours, withoutPlan, withPlan } from '/savings-model.mjs?v=app-1';
+import { mountNow, mountFlow } from '/phone.mjs?v=app-1';
+import { nodes, figure } from '/demo-home.mjs?v=app-1';
+import * as D from '/dial.mjs?v=app-1';
 
 // The page's language: /sv/ is the same page in Swedish, with a decimal comma.
 const sv = document.documentElement.lang === 'sv';
@@ -24,11 +25,35 @@ function whenSeen(element, callback, threshold = 0.35) {
 // The receipt and the example conversation play once they are on screen.
 $$('.receipt, .transcript').forEach(element => whenSeen(element, () => element.classList.add('in'), 0.3));
 
-// The app's Now, drawn live in the hero, with its flow running behind the phone.
+// The app's Now, drawn live in the hero, with its flow running behind the phone and the
+// four kinds of energy read out round it: the same reading, each second, in its colour.
 const heroScreen = $('.hero [data-now]');
 if (heroScreen) {
-  mountNow(heroScreen);
+  const kinds = Object.fromEntries($$('.hero [data-kind]').map(box => [box.dataset.kind, box]));
+  mountNow(heroScreen, r => {
+    for (const item of nodes(r)) {
+      const box = kinds[item.id];
+      if (!box) continue;
+      const [value, unit] = figure(item.kw);
+      $('b', box).textContent = value;
+      $('.kind-figure span', box).textContent = unit;
+      $('.kind-word', box).textContent = item.word;
+      box.style.setProperty('--tone', `var(--${item.tone})`);
+    }
+  });
   mountFlow($('.hero'), heroScreen);
+}
+
+// The menu marks the part of the page in view, as the app's tab bar marks its screen.
+const menuLinks = $$('.nav-links a[href^="#"]');
+const parts = menuLinks.map(link => $(link.getAttribute('href'))).filter(Boolean);
+if ('IntersectionObserver' in window && parts.length) {
+  const mark = id => menuLinks.forEach(link => link.toggleAttribute('aria-current', link.getAttribute('href') === id));
+  const spy = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) mark(`#${entry.target.id}`);
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  parts.forEach(part => spy.observe(part));
+  spy.observe($('.hero'));
 }
 
 /* The example day */
@@ -147,14 +172,6 @@ if (chart) {
   show('without');
   // Once on screen, show the plan after a moment, unless the reader got there first.
   whenSeen(chart, () => setTimeout(() => { if (!touched) show('with'); }, still ? 0 : 1400), 0.5);
-}
-
-// The example day's prices as the app's eight block levels.
-const glyphs = $('#price-glyphs');
-if (glyphs) {
-  const prices = withoutPlan.rows.map(row => row.price);
-  const low = Math.min(...prices), high = Math.max(...prices);
-  glyphs.textContent = prices.map(price => '▁▂▃▄▅▆▇█'[Math.round(((price - low) / (high - low)) * 7)]).join('');
 }
 
 /* The plan dial: the example day, drawn the way the app draws it (dial.mjs) */

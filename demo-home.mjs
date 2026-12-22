@@ -2,7 +2,7 @@
 // four moments, one reading a second. Positive kW comes into the home, negative leaves it.
 // The grid covers whatever the rest leave, so every reading balances; while the plan holds
 // the grid at zero, the battery follows the house instead, as FTW's control does.
-import { hours, spot, fees, load, withPlan, battery as pack } from './savings-model.mjs?v=svenska-1';
+import { hours, spot, fees, load, withPlan, battery as pack } from './savings-model.mjs?v=app-1';
 
 // The words in the page's language: on /sv/ the app's own Swedish (Localizable.strings and
 // Plan.strings), with a decimal comma. Outside a browser, as in the tests, they are English.

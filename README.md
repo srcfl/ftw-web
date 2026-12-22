@@ -90,20 +90,26 @@ and words from the same example day, `home.js` draws it, and
 `tests/dial.test.mjs` holds it to the app's rules. Its words stand at 11 px
 or more, so its stage is the widest of the four.
 
-The home page uses the iPhone app's dark palette and its colour per kind of
-energy (`ftw-app`, `Theme.xcassets`), set in Satoshi with JetBrains Mono
-labels. The layout borrows from Sourceful's editorial design
-(https://design.sourceful.energy/DESIGN.md): a label rail beside the text,
-ruled lists, square corners and hairlines. Keep it free of generic template
-marks: no glows, gradients, rounded cards, pill buttons, scroll fades or
-grey second halves in headings. Light belongs to the app's ring: inside the
-iPhone, and as thin arcs of the same flow round the phone, running in toward
-it for power coming into the home and out for power leaving, with the phone's
-reading. Motion must show something, such as the ring, the example day, the
-plan dial, the receipt or the app tour. `home.css` holds the home page's
-styles and `home.js` runs it, respecting Reduce Motion: the ring holds still
-with a chevron for direction and the arcs stop. The other pages keep
-`sourceful.css`.
+The home page speaks the FTW app's own design language, so the site and the
+app feel like one product (`ftw-app`: the webapp's `tokens.css` and the iPhone
+app's `Theme.swift`). It takes the app's dark surfaces, raised cards with the
+app's corners (18, 14 and 10 px), pill buttons with the main one in inverse
+video, the app's labels (an icon and a word in the energy's colour) and a
+floating menu in the shape of the app's tab bar, which moves to the bottom on
+a phone and marks the part in view. Type is Inter, as in the webapp: one
+heading voice and few sizes, with JetBrains Mono only for code, the chart's
+scale and the small kicker over each part. Colour means a kind of energy or a
+state, never decoration. The hero is the app's Now screen at page size: the
+phone in the middle and the four kinds of energy read out round it, from the
+same simulated home as the phone. Keep it free of glows, gradients, scroll
+fades and grey second halves in headings. Light belongs to the app's ring:
+inside the iPhone, and as thin arcs of the same flow round the phone, running
+in toward it for power coming into the home and out for power leaving, with
+the phone's reading. Motion must show something, such as the ring, the
+example day, the plan dial, the receipt or the app tour. `home.css` holds the
+home page's styles and `home.js` runs it, respecting Reduce Motion: the ring
+holds still with a chevron for direction and the arcs stop. The other pages
+keep `sourceful.css`.
 
 Sourceful maintains the product; Fredrik owns its direction. PRs are welcome,
 preferably based on [issues](https://github.com/srcfl/ftw-web/issues). Share a

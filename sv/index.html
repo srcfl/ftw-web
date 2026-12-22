@@ -28,12 +28,10 @@
   <meta name="twitter:image" content="https://ftw.energy/assets/ftw-ios-now-ring.webp">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/home.css?v=vision-1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/home.css?v=app-1">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 
   <script type="application/ld+json">
@@ -58,10 +56,10 @@
 <body class="home">
   <a class="skip-link" href="#content">Till innehållet</a>
   <header class="site-header">
-    <div class="wrap nav">
+    <div class="nav">
       <a class="brand" href="#top" aria-label="FTW start"><img src="/brand/svg/ftw-mark.svg" alt="FTW" class="brand-mark" width="56" height="30"></a>
       <nav class="nav-links" aria-label="Huvudmeny">
-        <a href="#savings">Spara</a><a href="#planner">Planen</a><a href="#equipment">Utrustning</a><a href="#ai">AI</a><a href="#app">Appen</a><a href="#start">Skaffa FTW</a><a href="#vision">Vision</a><a href="#videos">Filmer</a><a href="#community">Discord</a><a href="/" hreflang="en" lang="en">English</a>
+        <a class="tab" href="#savings">Spara</a><a class="tab" href="#planner">Planen</a><a href="#equipment">Utrustning</a><a href="#ai">AI</a><a class="tab" href="#app">Appen</a><a class="tab" href="#start">Skaffa FTW</a><a href="#vision">Vision</a><a href="#videos">Filmer</a><a href="#community">Discord</a><a href="/" hreflang="en" lang="en">English</a>
         <a class="nav-cta" href="https://app.ftw.energy/">Prova demon <span aria-hidden="true">↗</span></a>
       </nav>
       <details class="mobile-nav"><summary>Meny</summary><nav aria-label="Mobilmeny">
@@ -72,22 +70,21 @@
 
   <main id="content">
     <section class="hero" id="top">
-      <div class="wrap hero-layout">
-        <div class="hero-copy">
-          <p class="project-state">FTW · Öppen källkod · I App Store och på Google Play</p>
-          <h1>Ditt hems energi, planerad för att kosta mindre.</h1>
-          <p class="hero-lede">FTW körs på en liten dator i ditt hem, boxen. Den planerar ditt batteri, din bil och dina solceller efter elpriset och vädret, och styr dem sedan. Följ allt live i telefonen. Fråga din AI varför.</p>
-          <p class="hero-need"><span>Du behöver</span>Home Assistant OS eller en 64-bitars Linux-dator som alltid är på, och <a href="/sv/start#need">utrustning som FTW stöder</a>.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://app.ftw.energy/">Prova demon live <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost" href="/sv/start">Skaffa FTW <span aria-hidden="true">→</span></a>
-          </div>
-          <dl class="project-facts">
-            <div><dt>Körs</dt><dd>Hemma, även offline</dd></div>
-            <div><dt>Planerar</dt><dd>Batteri, bil, sol</dd></div>
-            <div><dt>Core</dt><dd>Öppen, AGPLv3</dd></div>
-            <div><dt>Fungerar med</dt><dd>Home Assistant, Claude, ChatGPT</dd></div>
-          </dl>
+      <div class="wrap hero-top"><a class="brand" href="#top" aria-label="FTW start"><img src="/brand/svg/ftw-mark.svg" alt="FTW" class="brand-mark" width="56" height="30"></a></div>
+      <div class="wrap hero-head">
+        <a class="chip" href="#videos"><b>Ny film</b>FTW Wrapped 2026 <span aria-hidden="true">↓</span></a>
+        <h1>Ditt hems energi, planerad för att kosta mindre.</h1>
+        <p class="hero-lede">FTW körs på en liten dator i ditt hem, boxen. Den planerar ditt batteri, din bil och dina solceller efter elpriset och vädret, och styr dem sedan. Följ allt live i telefonen. Fråga din AI varför.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://app.ftw.energy/">Prova demon live <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="/sv/start">Skaffa FTW <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero-need"><span>Du behöver</span>Home Assistant OS eller en 64-bitars Linux-dator som alltid är på, och <a href="/sv/start#need">utrustning som FTW stöder</a>.</p>
+      </div>
+      <div class="wrap hero-stage">
+        <div class="kinds" aria-hidden="true">
+          <div class="kind" data-kind="solar" style="--tone: var(--solar)"><p class="kind-name"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg>Sol</p><p class="kind-figure"><b>0</b><span>W</span></p><p class="kind-word">Vilar</p></div>
+          <div class="kind" data-kind="grid" style="--tone: var(--grid)"><p class="kind-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 1.5 4.5 13.6h6.6L9.8 22.5l9.7-12.3h-6.7z" fill="currentColor"/></svg>Elnät</p><p class="kind-figure"><b>9,6</b><span>kW</span></p><p class="kind-word">Köper</p></div>
         </div>
         <figure class="hero-shot">
           <div class="iphone" role="img" aria-label="Nu-skärmen i FTW-appen för iPhone, för ett simulerat hem. Sol, batteri, elnät och bil sitter runt en ring; ljuslinjer löper in mot hemmet för el som kommer in och bort från det för el som går ut.">
@@ -96,7 +93,18 @@
           </div>
           <figcaption>FTW för iPhone · Nu · Ritad live med appens ring · Simulerat hem</figcaption>
         </figure>
+        <div class="kinds kinds-right" aria-hidden="true">
+          <div class="kind" data-kind="battery" style="--tone: var(--stores)"><p class="kind-name"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="1.5" y="6.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.6" y="8.6" width="14" height="6.8" rx="1.4" fill="currentColor"/><path d="M25.5 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Batteri</p><p class="kind-figure"><b>3,6</b><span>kW</span></p><p class="kind-word">Laddar · 11 %</p></div>
+          <div class="kind" data-kind="car" style="--tone: var(--car)"><p class="kind-name"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M5.6 9.2 7.5 5.2A2.6 2.6 0 0 1 9.8 3.8h8.4a2.6 2.6 0 0 1 2.3 1.4l1.9 4 1.4.4a1.6 1.6 0 0 1 1.2 1.6v6.2a1.4 1.4 0 0 1-1.4 1.4h-.9v1.5a1.5 1.5 0 0 1-3 0v-1.5H8.3v1.5a1.5 1.5 0 0 1-3 0v-1.5h-.9A1.4 1.4 0 0 1 3 17.4v-6.2a1.6 1.6 0 0 1 1.2-1.6z" fill="currentColor"/></svg>Bil</p><p class="kind-figure"><b>5,6</b><span>kW</span></p><p class="kind-word">Laddar · 66 %</p></div>
+        </div>
       </div>
+      <dl class="wrap project-facts">
+        <div><dt>Körs</dt><dd>Hemma, även offline</dd></div>
+        <div><dt>Planerar</dt><dd>Batteri, bil, sol</dd></div>
+        <div><dt>Core</dt><dd>Öppen, AGPLv3</dd></div>
+        <div><dt>Fungerar med</dt><dd>Home Assistant, Claude, ChatGPT</dd></div>
+        <div><dt>Appen</dt><dd>iPhone, Android</dd></div>
+      </dl>
       <nav class="wrap routes" aria-label="Sätt att börja">
         <a href="/sv/start#home-assistant"><span>Home Assistant</span>Lägg till FTW (beta) <b aria-hidden="true">→</b></a>
         <a href="/sv/start#linux"><span>Linux-dator</span>Kör en installationsrad <b aria-hidden="true">→</b></a>
@@ -108,7 +116,7 @@
     <section class="spread spread-ground" id="savings">
       <div class="wrap">
         <div class="lead">
-          <div class="rail"><p class="section-kicker">01 · Spara</p><p class="meta">Exempeldag · Simulerat hem · Svenska priser</p><p class="glyphs" id="price-glyphs" role="img" aria-label="Exempeldagens priser från 16:00, som blockstaplar: höga på kvällen, lägst runt 03:00, höga igen på morgonen"></p></div>
+          <div class="rail"><p class="section-kicker">Spara</p></div>
           <div class="body">
             <h2>Samma energi. <em>Billigare</em> timmar.</h2>
             <p class="section-intro">Elen kan kosta dubbelt så mycket klockan sex på kvällen som klockan tre på natten. FTW flyttar det som kan vänta till de billiga timmarna och använder din egen sol först. Du sätter målen. FTW väljer tiderna.</p>
@@ -141,10 +149,10 @@
         </div>
 
         <div class="ledger">
-          <div><p class="meta"><i class="k-car"></i>Bil</p><div><h3>Den laddar när elen är billig.</h3><p>Ställ in 80 % till 07:00 och koppla in. FTW väljer de billigaste timmarna fram till dess. I exemplet står det för det mesta av besparingen.</p></div></div>
-          <div><p class="meta"><i class="k-stores"></i>Batteri</p><div><h3>Det köper billigt och tar topparna.</h3><p>Ett batteri på 20 kWh driver huset hela kvällen. Det laddar med billig nattel eller överbliven sol och laddar ur när priset stiger. Förlusterna räknas, så det laddar bara när prisskillnaden täcker dem.</p></div></div>
-          <div><p class="meta"><i class="k-sun"></i>Sol</p><div><h3>Din solel stannar hemma.</h3><p>FTW använder den först i huset, bilen och batteriet, i stället för att sälja den billigt och köpa tillbaka den dyrare.</p></div></div>
-          <div><p class="meta"><i class="k-buy"></i>Gränser</p><div><h3>Ingen timme går över din gräns.</h3><p>Ange huvudsäkring och en gräns för hur mycket el du köper per timme, så håller FTW varje timme under dem. Med effekttariff planerar den runt de timmar som din avgift räknas på.</p></div></div>
+          <div><p class="label tone-car"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M5.6 9.2 7.5 5.2A2.6 2.6 0 0 1 9.8 3.8h8.4a2.6 2.6 0 0 1 2.3 1.4l1.9 4 1.4.4a1.6 1.6 0 0 1 1.2 1.6v6.2a1.4 1.4 0 0 1-1.4 1.4h-.9v1.5a1.5 1.5 0 0 1-3 0v-1.5H8.3v1.5a1.5 1.5 0 0 1-3 0v-1.5h-.9A1.4 1.4 0 0 1 3 17.4v-6.2a1.6 1.6 0 0 1 1.2-1.6z" fill="currentColor"/></svg>Bil</p><div><h3>Den laddar när elen är billig.</h3><p>Ställ in 80 % till 07:00 och koppla in. FTW väljer de billigaste timmarna fram till dess. I exemplet står det för det mesta av besparingen.</p></div></div>
+          <div><p class="label tone-stores"><svg viewBox="0 0 28 24" aria-hidden="true"><rect x="1.5" y="6.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.6" y="8.6" width="14" height="6.8" rx="1.4" fill="currentColor"/><path d="M25.5 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Batteri</p><div><h3>Det köper billigt och tar topparna.</h3><p>Ett batteri på 20 kWh driver huset hela kvällen. Det laddar med billig nattel eller överbliven sol och laddar ur när priset stiger. Förlusterna räknas, så det laddar bara när prisskillnaden täcker dem.</p></div></div>
+          <div><p class="label tone-solar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg>Sol</p><div><h3>Din solel stannar hemma.</h3><p>FTW använder den först i huset, bilen och batteriet, i stället för att sälja den billigt och köpa tillbaka den dyrare.</p></div></div>
+          <div><p class="label tone-grid"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 1.5 4.5 13.6h6.6L9.8 22.5l9.7-12.3h-6.7z" fill="currentColor"/></svg>Gränser</p><div><h3>Ingen timme går över din gräns.</h3><p>Ange huvudsäkring och en gräns för hur mycket el du köper per timme, så håller FTW varje timme under dem. Med effekttariff planerar den runt de timmar som din avgift räknas på.</p></div></div>
         </div>
         <p class="fine">Exemplet använder påhittade men typiska svenska priser, ett batteri på 20 kWh, en laddbox på 11 kW och en bil som behöver 22 kWh till 07:00. Köpt el kostar 90 öre/kWh extra i skatt och avgifter; såld el ger spotpriset. Båda körningarna börjar och slutar med batteriet ungefär halvfullt. Det är inget uppmätt resultat: vad du sparar beror på ditt elavtal, din utrustning och dina vanor. I appen visar Historik vad varje dag kostade, och vad den sparade jämfört med ett hem utan solceller och batteri.</p>
       </div>
@@ -153,7 +161,7 @@
     <section class="spread spread-raised" id="planner">
       <div class="wrap">
         <div class="lead">
-          <div class="rail"><p class="section-kicker">02 · Energiplaneraren</p><p class="meta">Energyplan · Core · Steg om 15 minuter</p></div>
+          <div class="rail"><p class="section-kicker">Energiplaneraren</p></div>
           <div class="body">
             <h2>En plan för hela <em>hemmet.</em></h2>
             <p class="section-intro">Energyplan, FTW:s planerare, ser framåt i steg om 15 minuter. Den väger in priser, prognosen för din solel, hur ditt hem brukar använda el och när bilen ska vara klar. När något ändras planerar den om. Core kontrollerar varje steg innan en enhet rör sig.</p>
@@ -204,7 +212,7 @@
     <section class="spread spread-ground" id="equipment">
       <div class="wrap">
         <div class="lead">
-          <div class="rail"><p class="section-kicker">03 · Fungerar med</p><p class="meta"><!-- devices:counts -->
+          <div class="rail"><p class="section-kicker">Fungerar med</p><p class="meta"><!-- devices:counts -->
     73 tillverkare · 91 drivrutiner
     <!-- /devices:counts --></p></div>
           <div class="body">
@@ -233,7 +241,7 @@
     <section class="spread spread-raised" id="ai">
       <div class="wrap">
         <div class="lead">
-          <div class="rail"><p class="section-kicker">04 · AI</p><p class="meta">MCP · FTW-pluginet · Ditt godkännande</p></div>
+          <div class="rail"><p class="section-kicker">AI</p></div>
           <div class="body">
             <h2>Fråga ditt hem, i den assistent du redan <em>använder.</em></h2>
             <p class="section-intro">FTW-pluginet kopplar Claude, ChatGPT, Grok, Cursor och Codex till ditt hem genom en och samma MCP-adress. Fråga varför batteriet laddar, om bilen hinner bli klar, eller få hjälp att ställa in en ny box.</p>
@@ -262,10 +270,10 @@
 
           <div class="transcript" id="chat" aria-label="Ett exempelsamtal med en assistent som är ansluten till FTW">
             <p class="meta">Exempel · Från exempeldagen ovan</p>
-            <div class="turn"><span>Du</span><p>Varför laddar batteriet nu? Elen är inte gratis klockan tre på natten.</p></div>
+            <div class="turn turn-you"><span>Du</span><p>Varför laddar batteriet nu? Elen är inte gratis klockan tre på natten.</p></div>
             <div class="turn turn-tool"><span>FTW</span><p>läser planen · läser priserna · läser live</p></div>
             <div class="turn"><span>Assistent</span><p>Det här är nattens billigaste timme, 1,26 kr/kWh. FTW laddar batteriet med 3,6 kWh nu och använder det från 06:00 till 09:00, när priset stiger till 2,35. Det lönar sig även efter förlusterna. Bilen laddar från 01:00 till 05:00 och har sina 22 kWh till 07:00.</p></div>
-            <div class="turn"><span>Du</span><p>Kan du börja ladda bilen nu i stället?</p></div>
+            <div class="turn turn-you"><span>Du</span><p>Kan du börja ladda bilen nu i stället?</p></div>
             <div class="turn"><span>Assistent</span><p>Det kan jag, om du tillåter styrning. FTW ber dig godkänna det i telefonen. Det gäller i några minuter, håller sig under din säkring, och sedan tar planen över igen.</p></div>
           </div>
         </div>
@@ -294,7 +302,7 @@
           <p class="meta">Nu ritas live · Övriga skärmar från appen, på engelska · Simulerat hem</p>
         </div>
         <div class="app-copy">
-          <p class="section-kicker">05 · Appen</p>
+          <p class="section-kicker">Appen</p>
           <h2>Ljus betyder <em>live.</em></h2>
           <p class="section-intro">FTW Energy för iPhone och Android öppnar direkt på ditt hem. Bara det som är live just nu lyser. Historiken och planen står still, så att du aldrig tar ett gammalt värde för ett nytt.</p>
           <ol class="tour-steps" aria-label="Appens skärmar">
@@ -319,7 +327,7 @@
     <section class="spread spread-raised" id="start">
       <div class="wrap">
         <div class="lead">
-          <div class="rail"><p class="section-kicker">06 · Skaffa FTW</p><p class="meta">Fri programvara · Home Assistant · Linux</p></div>
+          <div class="rail"><p class="section-kicker">Skaffa FTW</p></div>
           <div class="body">
             <h2>Kör den på det du <em>har.</em></h2>
             <p class="section-intro">FTW körs på Home Assistant OS eller valfri 64-bitars Linux-dator: en Raspberry Pi 3 eller nyare, en minidator, en gammal bärbar dator.</p>
@@ -372,7 +380,7 @@
     <section class="spread spread-ground" id="vision">
       <div class="wrap">
         <div class="lead">
-          <div class="rail"><p class="section-kicker">07 · Vision</p><p class="meta">Vision · Färdplan · Öppet på GitHub</p></div>
+          <div class="rail"><p class="section-kicker">Vision</p></div>
           <div class="body">
             <h2>Vart FTW är på <em>väg.</em></h2>
             <p class="section-intro">FTW får hemmets energiutrustning att arbeta tillsammans. Den körs hemma, planerar framåt, styr efter det den mäter och visar vad som verkligen hände. Visionen anger riktningen. Färdplanen namnger arbetet och vilka bevis varje steg kräver.</p>
@@ -404,7 +412,7 @@
     <section class="spread spread-raised" id="videos">
       <div class="wrap">
         <div class="lead">
-          <div class="rail"><p class="section-kicker">08 · Filmer</p><p class="meta">Uppdateringar till communityn · På YouTube</p></div>
+          <div class="rail"><p class="section-kicker">Filmer</p></div>
           <div class="body">
             <h2>Det nya, på <em>film.</em></h2>
             <p class="section-intro">Då och då visar Fredrik communityn vad som har ändrats i FTW, och varför. Korta klipp från varje uppdatering kommer sedan på YouTube, Facebook och Instagram.</p>
@@ -439,7 +447,7 @@
     <section class="spread spread-ground" id="news">
       <div class="wrap news-layout">
         <div>
-          <p class="section-kicker">09 · Nyheter</p>
+          <p class="section-kicker">Nyheter</p>
           <h2>Det här är <em>nytt.</em></h2>
           <ul class="news">
             <li><time datetime="2026-12-20">20 dec</time><p><strong>FTW Wrapped 2026</strong>, en juluppdatering till communityn, finns på YouTube, på svenska med engelsk text. <a href="#videos">Se den ↓</a></p></li>
@@ -471,7 +479,7 @@
     <section class="spread spread-raised community" id="community">
       <div class="wrap community-layout">
         <div class="community-intro">
-          <p class="section-kicker">10 · Community</p>
+          <p class="section-kicker">Community</p>
           <h2>Prata med dem som <em>bygger</em> FTW.</h2>
           <p>Be om hjälp, visa hur du har det hemma och berätta vad vi ska bygga härnäst. Ägare och utvecklare finns i samma Discord, på svenska och engelska.</p>
           <div class="hero-actions">
@@ -502,6 +510,6 @@
     </div>
   </div><div class="wrap footer-bottom"><span>© Sourceful Labs AB och FTW:s bidragsgivare</span><a class="sourceful-mark" href="https://www.sourceful.energy/"><img src="https://design.sourceful.energy/assets/sourceful-squircle.svg" alt="Sourceful Energy" height="22"></a></div></footer>
   <script src="/navigation.js?v=1" defer></script>
-  <script type="module" src="/home.js?v=svenska-1"></script>
+  <script type="module" src="/home.js?v=app-1"></script>
 </body>
 </html>
