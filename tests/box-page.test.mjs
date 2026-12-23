@@ -17,11 +17,12 @@ test('the box pages show the setup as eight numbered steps in order', () => {
   }
 });
 
-// The words are the app's own (NodeWords in srcfl/ftw-app), so an owner finds them on the screen.
+// The words are the app's own (NodeWords in srcfl/ftw-app) and, from step 6, those of the guide on the
+// box's page (web/setup in srcfl/ftw), so an owner finds them on the screen.
 test('the box pages name the buttons as the app shows them', () => {
   const words = {
-    'box.html': ['Discover FTW box', 'Set Up', 'Automatically Share', 'Add a device', 'Add', 'Add a device by hand', 'Measures the whole home', 'Turn on the plan', 'Later'],
-    'sv/box.html': ['Hitta FTW-box', 'Lägg till en enhet', 'Lägg till', 'Lägg till en enhet för hand', 'Mäter hela hemmet', 'Slå på planen', 'Senare']
+    'box.html': ['Discover FTW box', 'Set Up', 'Automatically Share', "Open the box's page", 'Scan network', 'Use', 'Add and test', 'Find your device', 'Start FTW'],
+    'sv/box.html': ['Hitta FTW-box', 'Öppna boxens sida', 'Scan network', 'Use', 'Add and test', 'Find your device', 'Start FTW']
   };
   for (const [page, labels] of Object.entries(words)) {
     const html = read(page);
@@ -29,8 +30,8 @@ test('the box pages name the buttons as the app shows them', () => {
   }
 });
 
-// From app 1.2.4 the setup ends when the home opens: the devices are added from the home, not as a step
-// of pairing. Step 6 shows that home, and the page says which version the steps are of.
+// The setup ends when the home opens. From app 1.2.5 the app adds no device: the home asks for them and
+// opens the box's own page. Step 6 shows that home, and the page says which version the steps are of.
 test('the box pages show the home asking for its devices, after the setup', () => {
   for (const [page, picture, done] of [
     ['box.html', '/assets/ftw-box-ask.webp', 'Setup is done and your home opens.'],
@@ -41,18 +42,18 @@ test('the box pages show the home asking for its devices, after the setup', () =
     assert.ok(step.includes(`<img src="${picture}"`), `${page}: step 6 shows the home that asks`);
     assert.ok(step.includes(done), `${page}: step 6 says the setup is done`);
     assert.ok(!html.includes('ftw-box-devices'), `${page}: the old devices step is gone`);
-    assert.match(html, /1\.2\.4/, `${page} says which version the steps are of`);
+    assert.match(html, /1\.2\.5/, `${page} says which version the steps are of`);
   }
   assert.ok(!existsSync(at('assets/ftw-box-devices.webp')) && !existsSync(at('assets/ftw-box-devices-sv.webp')));
 });
 
 // A box is on the air for 90 seconds after it starts (Awake in FTW's go/internal/nearby), and controls
-// nothing until its owner turns on the plan.
+// nothing until its owner starts FTW.
 test('the box pages say how long a box can be found, and that it measures before it controls', () => {
   assert.match(read('box.html'), /a minute and a half after it starts/);
   assert.match(read('sv/box.html'), /en och en halv minut efter att den har startat/);
-  assert.match(read('box.html'), /Until you turn on the plan, the box only measures/);
-  assert.match(read('sv/box.html'), /Tills du slår på planen mäter boxen bara/);
+  assert.match(read('box.html'), /Until you tap Start FTW, the box only measures/);
+  assert.match(read('sv/box.html'), /Tills du trycker på Start FTW mäter boxen bara/);
 });
 
 test('the pictures on the box pages are there, whole screens at their stated size', () => {
