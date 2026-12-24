@@ -4,7 +4,7 @@
 
 Template: AI-QR v1
 Language: en
-Updated: 2026-12-21
+Updated: 2026-12-23
 Canonical Markdown: https://ftw.energy/ai/box.md
 HTML: https://ftw.energy/ai/box
 Owner's page: https://ftw.energy/box
@@ -28,7 +28,7 @@ Other limits from the public site:
 - The Wi-Fi name and password go straight from the phone to the box over an encrypted Bluetooth connection. They do not go to FTW Cloud or to Sourceful.
 - Reading does not grant control. Control, setup and changing settings are separate grants. The owner chooses each one and can end it.
 - Core on the box checks every command. The assistant connection cannot install software on the host.
-- Anyone on the home network can open `http://ftw.local:8080`. Treat that page as the box's own settings, not as a public API.
+- `http://ftw.local:8080` is the box's own page on the home network. Anyone on that network can see its live numbers. Once the owner has chosen a house password, changing settings or letting an assistant in takes that password. Treat that page as the box's own settings, not as a public API.
 - Mains wiring, meters, fuses and other work that needs an electrician stay with a qualified electrician. This page does not replace the manufacturer's instructions.
 
 ## Identity
@@ -40,14 +40,14 @@ The ready box is not on sale yet. The home page has a [waitlist](/#box). This pa
 What the box page and the start page say it does:
 
 - The owner sets it up from the FTW Energy app. The app finds the box over Bluetooth. An FTW box needs no pairing code for that first setup.
-- Until the owner turns on the plan, the box only measures. The app offers the plan only where a battery can be controlled. With the plan on, FTW charges the battery when power is cheap and uses it when power costs more. It never sells from the battery unless the owner allows it.
+- Until the owner starts FTW, the box only measures. **Start FTW** is the last step of the guide on the box's page; where an assistant set the box up instead, the app's Settings has **Turn on the plan**. Either is offered only where a battery can be controlled. With the plan on, FTW charges the battery when power is cheap and uses it when power costs more. It never sells from the battery unless the owner allows it.
 - The box keeps running without the internet.
 - It connects to FTW Cloud so the app can reach it. Pairing accepts the FTW Cloud terms. [Privacy](/privacy) says what FTW Cloud gets.
 - The box page says the box updates by itself: Sourceful sends the updates, and can log in to the box to help the owner or look after it. The app support page also describes a manual path: in the app, open **Settings**, then **FTW on your box**, read what is new and choose **Update FTW**. That page says nothing updates by itself from that step.
 - More settings are at `http://ftw.local:8080` on the home network.
-- The owner's page, with the eight steps and the app's screens, is [Your FTW box](/box). The plan and the home in those pictures are simulated.
+- The owner's page, with the eight steps and the app's screens, is [Your FTW box](/box). The devices and the home in those pictures are simulated.
 
-Needs FTW Energy 1.2.1 or later, on iOS 26 or Android 13 or later, and FTW 0.198 or later on the box. The steps are as in version 1.2.4; before it, the app adds the devices as part of the setup, right after pairing.
+Needs FTW Energy 1.2.5 or later, on iOS 26 or Android 13 or later, and FTW 0.205.1 or later on the box. The steps are as in version 1.2.5; before it, the app adds the devices itself.
 
 FTW code uses AGPL-3.0-only with a narrow Energyplan combination permission. The Energyplan worker has its own license. See [llms.txt](/llms.txt).
 
@@ -55,7 +55,7 @@ FTW code uses AGPL-3.0-only with a narrow Energyplan combination permission. The
 
 Before the box is plugged in:
 
-- The FTW Energy app, from the [App Store](https://apps.apple.com/app/ftw-energy/id6822024949) (iOS 26 or later) or [Google Play](https://play.google.com/store/apps/details?id=energy.ftw.app) (Android 13 or later). The box page asks for app version 1.2.1 or later. Get the app before plugging the box in. The box can be found for a minute and a half after it starts.
+- The FTW Energy app, from the [App Store](https://apps.apple.com/app/ftw-energy/id6822024949) (iOS 26 or later) or [Google Play](https://play.google.com/store/apps/details?id=energy.ftw.app) (Android 13 or later). The box page asks for app version 1.2.5 or later. Get the app before plugging the box in. The box can be found for a minute and a half after it starts.
 - Bluetooth on.
 - The phone on the Wi-Fi the box will use.
 - A network cable from the router to the box, when one is available. The box page calls that the best setup: it is steadier than Wi-Fi, and the Wi-Fi step is skipped. Connect the cable first, then the power.
@@ -66,11 +66,11 @@ The one-line Linux installer on [Get started](/start#linux) is for a computer th
 
 ## Onboarding
 
-The ready box is onboarded in the FTW Energy app over Bluetooth. The steps below are the eight steps on [Your FTW box](/box), in the app's words. Expected outcomes are what that page says the owner should reach. They are not new checks.
+The ready box is onboarded in the FTW Energy app over Bluetooth. The steps below are the eight steps on [Your FTW box](/box), in the app's words and, from step 6, the box page's own. Expected outcomes are what that page says the owner should reach. They are not new checks.
 
 On a new box the owner can also choose **Set up with ChatGPT or Claude instead** on the first page. That is the assistant path on [Get started](/start#assistant). It still needs the owner to accept the FTW Cloud terms and to approve the assistant. It is not a substitute for the security boundaries above.
 
-More settings, after the box is on the network, are at `http://ftw.local:8080` on the home network. Anyone on that network can open it.
+More settings, after the box is on the network, are at `http://ftw.local:8080` on the home network. Changing them takes the house password, once the owner has chosen one.
 
 1. **Get the app.** Install FTW Energy. Turn on Bluetooth, and be on the Wi-Fi the box will use.
    Expected: the app is installed, Bluetooth is on, and the phone is on the Wi-Fi the box will join.
@@ -82,11 +82,11 @@ More settings, after the box is on the network, are at `http://ftw.local:8080` o
    Expected: the phone is paired. The passkey is saved on the phone. Pairing accepts the FTW Cloud terms.
 5. **No cable? Wi-Fi.** iPhone: tap **Automatically Share**. Android: type the name and password. The password stays between the phone and the box. Do not type it into chat or into a URL.
    Expected: the box joins the Wi-Fi. With a cable in step 2, this step does not apply.
-6. **Add your devices.** Setup is done after step 5: the home opens and asks for its devices. Tap **Add a device** and the box looks for them, then **Add** for what is the owner's. Leave **Measures the whole home** on for the grid meter. A device the search does not find can be named with **Add a device by hand**.
-   Expected: the owner's devices are added. The grid meter is the one marked as measuring the whole home.
-7. **Turn on the plan.** With a battery: answer three questions, then **Turn on the plan**. Or choose **Later**. The app offers the plan only where a battery can be controlled. The box page does not name the three questions.
-   Expected: the plan is on, or the owner chose Later. Until the plan is on, the box only measures and controls nothing.
-8. **See your home.** Solar, battery, grid and car, live.
+6. **Add your devices.** Setup is done after step 5: the home opens and asks for its devices. The app adds none itself. The owner taps **Open the box's page**, and the box's guide opens in the browser, on the home Wi-Fi: country and main fuse, then **Scan network**, **Use** for what is the owner's, and **Add and test**. Leave **Measures house grid power** on for the grid meter. A device the scan does not find can be looked up under **Find your device** and given its address.
+   Expected: each device the owner added says Connected. The grid meter is the one that measures house grid power.
+7. **Start FTW.** Still in the guide: the electricity prices, a house password the owner chooses, then **Start FTW**. That password stays with the owner: do not ask for it in chat. With a battery whose size the owner gave, FTW now plans when it charges. With none, the box measures. Where an assistant set the box up there is no guide, and the app's Settings has **Turn on the plan**.
+   Expected: FTW is started. Until then, the box only measures and controls nothing.
+8. **See your home.** Back in the app: solar, battery, grid and car, live.
    Expected: the app shows the home live. The box page says the owner is done.
 
 ## MCP, API and assistants
@@ -123,7 +123,7 @@ The box page's check is the last step: the app shows solar, battery, grid and ca
 From the app support page, a reading the owner can trust is a current one:
 
 - Every reading shows how old it is. Grey, dated values come from the phone while the app reconnects. A time or an age next to a reading means that age, not a fresh measurement.
-- The grid meter is the device added with **Measures the whole home** left on.
+- The grid meter is the device added with **Measures house grid power** left on.
 - A device that does not appear may still need to be opened for the network, such as Modbus TCP on an inverter. [Works with](/devices) lists the makes.
 - **Can't reach your box** means the box is off or offline, or the phone has no connection. The app keeps trying and shows the last readings with their age.
 - **Your box is starting** means the box is restarting after an update. The app support page says this takes a few minutes, and the app reconnects on its own.
@@ -165,5 +165,6 @@ Never post a pairing code, a picture of the pairing QR, or a key in a public cha
 
 ## Changelog
 
+- 2026-12-23 — The steps follow the app from version 1.2.5: the app adds no device. The home asks for its devices and opens the box's own page, where the guide adds them and Start FTW starts FTW.
 - 2026-12-21 — The steps follow the app from version 1.2.4: setup ends when the home opens, after pairing and Wi-Fi. The home then asks for its devices, the owner taps Add a device, and a device the search does not find can be added by hand.
 - 2026-12-18 — Initial page (AI-QR v1), in English. Security boundaries, identity, prerequisites, Bluetooth onboarding in the FTW app, the local page at http://ftw.local:8080, MCP and assistant tools, verification, troubleshooting and support. Facts are from the public pages in this repository (box, start, devices, ChatGPT, support, privacy, plugin terms) and from the repository docs. No error codes are listed, because the site does not publish them.

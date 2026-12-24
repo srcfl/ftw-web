@@ -107,7 +107,7 @@ test('the box page follows the nine AI-QR sections, security first, in HTML and 
     'claim codes',
     'Discover FTW box',
     'a minute and a half',
-    'Measures the whole home',
+    'Measures house grid power',
     'https://cloud.ftw.energy/mcp?profile=public',
     'http://ftw.local:8080',
     'support@sourceful.energy',
@@ -119,6 +119,7 @@ test('the box page follows the nine AI-QR sections, security first, in HTML and 
     'does not publish error codes',
     'Set Up',
     'Automatically Share',
+    'Start FTW',
     'Turn on the plan'
   ];
   for (const [file, html] of [['ai/box.md', false], ['ai/box.html', true]]) {
