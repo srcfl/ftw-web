@@ -426,15 +426,15 @@ if (tour) {
 
 /* Waitlist and news sign-up */
 const words = sv ? {
-  gateway: 'Du står på listan. Vi mejlar när det går att beställa.',
-  news: 'Tack. Nästa nyhet om FTW kommer till dig via mejl.',
+  gateway: 'Kolla inkorgen och bekräfta, om du inte redan står på listan. Sedan mejlar vi när det går att beställa.',
+  news: 'Kolla inkorgen och bekräfta, om du inte redan står på listan. Sedan kommer nästa nyhet om FTW via mejl.',
   check: 'Kolla e-postadressen.',
   sending: 'Skickar',
   closed: 'Anmälan är stängd just nu. Gå med i Discord, eller mejla support@sourceful.energy.',
   offline: 'Kunde inte nå FTW. Kolla din anslutning och försök igen.'
 } : {
-  gateway: 'You’re on the list. We’ll email you when orders open.',
-  news: 'Thanks. The next FTW news will reach you by email.',
+  gateway: 'Check your inbox and confirm, unless you’re already on the list. Then we’ll email you when orders open.',
+  news: 'Check your inbox and confirm, unless you’re already on the list. Then the next FTW news will reach you by email.',
   check: 'Check the email address.',
   sending: 'Sending',
   closed: 'Sign-up is closed right now. Join the Discord, or email support@sourceful.energy.',
